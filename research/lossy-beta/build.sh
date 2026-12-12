@@ -8,6 +8,7 @@ set -eu -o pipefail
 here=$(cd "$(dirname "$0")" && pwd); out=$(mkdir -p "$3" && cd "$3" && pwd); a=$out/assets; mkdir -p "$a"
 python3 "$here/extract_assets.py" "$1" "$2" "$a"
 cp "$here"/prepass/*.dxil "$a/"
+python3 "$here/use_exact_overrides.py" "$a" "$here/../../windows/prebuilt/fsr4-overrides" > "$out/overrides.log"      # exact's bit-exact model-pass rewrites
 s=$here/shaders
 dxc() { local t=$1 o=$2 f=$3; shift 3; (cd "$s" && LD_LIBRARY_PATH=$DXC/lib "$DXC/bin/dxc" -T "$t" -E main -HV 2021 -O3 "$@" -Fo "$a/$o" "$s/$f") > "$out/dxc.log" 2>&1 || { cat "$out/dxc.log"; exit 1; }; }
 K="-D U1 -D HSCB -D SMP -D SMPUP -D SMPHALF -D RMASK -D G1 -D G1H -D EDGEH"      # skipped-frame pass: ghost fix, particle rule, rule bits, plate fix, edge history
