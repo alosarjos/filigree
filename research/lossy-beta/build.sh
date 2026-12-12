@@ -40,7 +40,7 @@ while read -r f; do
 done < "$here/order.txt"
 printf '  .p2align 4\n  .globl nsassets\nnsassets:\n%s  .quad 0, 0, 0\n' "$tab" >> "$S"
 "$MINGW/x86_64-w64-mingw32-clang" -c "$S" -o "$out/assets.o"
-"$MINGW/x86_64-w64-mingw32-clang++" -O2 -s -std=c++17 -shared -static -DVNAME='"4.1.2-beta3-cyboman"' -DCYBOCAP -DANYR -I"$here" -I"$FFXSDK/api/include" -I"$FFXSDK/api/include/dx12" -I"$FFXSDK/upscalers/include" \
+"$MINGW/x86_64-w64-mingw32-clang++" -O2 -s -std=c++17 -shared -static -DVNAME='"4.1.2-beta3-cyboman"' -DCYBOCAP -DANYR ${CXXEXTRA:-} -I"$here" -I"$FFXSDK/api/include" -I"$FFXSDK/api/include/dx12" -I"$FFXSDK/upscalers/include" \
   -o "$out/amd_fidelityfx_upscaler_dx12.dll" "$here/fsr4_lossy_beta.cpp" "$out/assets.o" -ld3d12 -ldxguid -luser32
 cp "$out/amd_fidelityfx_upscaler_dx12.dll" "$out/cyboman.asi"
 echo "$i pieces embedded: $out/amd_fidelityfx_upscaler_dx12.dll (+ cyboman.asi, the same file)"
