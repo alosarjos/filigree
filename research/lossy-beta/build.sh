@@ -10,19 +10,22 @@ python3 "$here/extract_assets.py" "$1" "$2" "$a"
 cp "$here"/prepass/*.dxil "$a/"
 python3 "$here/use_exact_overrides.py" "$a" "$here/../../windows/prebuilt/fsr4-overrides" > "$out/overrides.log"      # exact's bit-exact model-pass rewrites
 s=$here/shaders
-dxc() { local t=$1 o=$2 f=$3; shift 3; (cd "$s" && LD_LIBRARY_PATH=$DXC/lib "$DXC/bin/dxc" -T "$t" -E main -HV 2021 -O3 "$@" -Fo "$a/$o" "$s/$f") > "$out/dxc.log" 2>&1 || { cat "$out/dxc.log"; exit 1; }; }
+dxc() { local t=$1 o=$2 f=$3; shift 3; (cd "$s" && LD_LIBRARY_PATH=$DXC/lib "$DXC/bin/dxc" -T "$t" -E main -HV 2021 -O3 ${DXCEXTRA:-} "$@" -Fo "$a/$o" "$s/$f") > "$out/dxc.log" 2>&1 || { cat "$out/dxc.log"; exit 1; }; }
 K="-D U1 -D HSCB -D SMP -D SMPUP -D SMPHALF -D RMASK -D G1 -D G1H -D EDGEH"      # skipped-frame pass: ghost fix, particle rule, rule bits, plate fix, edge history
 for nl in "" NL; do n=${nl:+-D NL}      # NL: non-linear color input (color used as is)
   dxc cs_6_4 T${nl:+_nl}.dxil tonemap.hlsl $n
   for dm in "" DM; do x=${nl:+_nl}${dm:+_dm}; m=${dm:+-D DMVF_A}      # DMVF_A: display-resolution motion vectors, read at each output pixel
     dxc cs_6_4 F_d5$x.dxil final.hlsl -D D5 -D HSCB -D EDGEH $n $m
     dxc cs_6_4 F_ptd$x.dxil final.hlsl -D PT -D D5 -D HSCB -D EDGEH $n $m
+    dxc cs_6_4 Fm_d5$x.dxil final.hlsl -D MOTION -D D5 -D HSCB -D EDGEH $n $m      # with the motion rules
+    dxc cs_6_4 Fm_ptd$x.dxil final.hlsl -D MOTION -D PT -D D5 -D HSCB -D EDGEH $n $m
     dxc cs_6_4 F_fast$x.dxil final_up.hlsl -D FAST -D HSCB -D EDGEH $n $m
     dxc cs_6_4 F$x.dxil final_up.hlsl -D HSCB -D EDGEH $n $m
     dxc cs_6_4 Fk_d5$x.dxil final_skipped.hlsl -D D5 $K $n $m
     dxc cs_6_4 Fk_ptd$x.dxil final_skipped.hlsl -D PT -D D5 $K $n $m
   done
 done
+dxc cs_6_4 MD.dxil motion_depth.hlsl      # what the motion rules compare the history with
 dxc cs_6_4 MVD.dxil motion_display.hlsl      # display-resolution motion -> render-size motion
 dxc cs_6_4 MVJ.dxil motion_jitter.hlsl       # jitter-cancelled motion -> the motion the passes expect
 dxc cs_6_4 FW_d5.dxil features_skipped.hlsl -D D5 -D UF -D UFF

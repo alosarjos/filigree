@@ -18,17 +18,32 @@ RWTexture2D<float4> uH16 : register(u10);
 #if defined(UMF)
 Texture2D<float> tMask : register(t10);      // (2026-12-03) the uncovered mask (UM.hlsl), half the output size per axis
 #endif
-cbuffer CB : register(b1) { float4 c0, c1, c2, c3; uint4 c4; float4 c5; float4 c6, c7, c8; };      // FSR 4's frame constants; c4 = out w, out h, reset, render w; c5 = asuint(render h), pre exposure, previous pre exposure, 0; c8 = own (inverted depth)
+cbuffer CB : register(b1) { float4 c0, c1, c2, c3; uint4 c4; float4 c5; float4 c6, c7, c8;
+#ifdef MOTION
+  float4 mr, md, me;      // motion rules, 0 = off: ThinHistory, Uncovered, LineLock, Steady; md = last frame's render size, whether its depth and line counters are there, Outlines; me.x = sharpening follows (it takes uOut tone-mapped); me.yz = last render size / output size. Green stands for brightness throughout (about 1 us per instruction at 4K)
+#endif
+};      // FSR 4's frame constants; c4 = out w, out h, reset, render w; c5 = asuint(render h), pre exposure, previous pre exposure, 0; c8 = own (inverted depth)
 static const float G = -3.2654933929443359375;
 static float kk; static float2 KU;
+#ifdef MOTION
+Texture2D<float4> tDN : register(t10), tDP : register(t11);      // motion_depth.hlsl, this frame's and the last one's
+#endif
 // (12-04, non-linear color, ctx flag 0x100): -D NL = AMD's non-linear form: color used as is (no log, no exposure, no inverse at the output)
 #if defined(NL)
 #define NLX k = 1.0; pe = 1.0;
+#ifdef MOTION
+float3 tm(float3 c) { return clamp(c, -4.0, 4.0); }
+#else
 float3 tm(float3 c) { return c; }
+#endif
 float3 itm(float3 v) { return v; }
 #else
 #define NLX
+#ifdef MOTION
+float3 tm(float3 c) { return clamp(log2(c * kk + 1.0) * 0.08137547969818115234375, 0.0, 4.0); }      // 4 is above every finite color: an infinite sample (overflowed glint) would end as NaN in the rules, shown as black
+#else
 float3 tm(float3 c) { return max(log2(c * kk + 1.0) * 0.08137547969818115234375, 0.0); }
+#endif
 float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.0) * 0.006666666828095912933349609375, 0.0); }
 #endif
 
@@ -51,6 +66,9 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
   float4 q = tHeads.SampleLevel(smp, (X + 0.5) / OUTS, 0.0);
   float e1 = exp2(q.x), e2 = exp2(-q.x), A = 2.0 / (exp2(-q.y) + 1.0), B = 2.0 / (exp2(-q.z) + 1.0), al = 1.0 / (exp2(-q.w) + 1.0), rho = ((e1 - e2) / (e2 + e1)) * 2.0 * A * B, A2 = A * A, B2 = B * B;
   int2 r = int2(round(j)), f0 = int2(floor(j)), mx = RDi - 1; float3 cs = 0.0, fs = 0.0, lo_ = 1e9, hi_ = -1e9; float cw = 0.0, fw = 0.0, wm = 0.0; float2 IS = OUTS / REN;
+#ifdef MOTION
+  float ln = 0.0, miss = 0.0, lock = 0.0, dt = 0.0;
+#endif
 #ifdef QW
   // (2026-12-05) QW: the 9 tap weights from per-row / per-column terms (computed once), the 2x2 weights separable (exp2(a) * exp2(b)); same kernel, last-bit rounding differs
   float2 g0q = float2(r) - j; float3 gXq = g0q.x + float3(-1.0, 0.0, 1.0), gYq = g0q.y + float3(-1.0, 0.0, 1.0), dXq = gXq * KU.x, dYq = gYq * KU.y;
@@ -86,11 +104,23 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
 #elif defined(DMVF_B)
   float2 mv = tMVD.Load(int3(clamp(int2((float2(bp) + 0.5) / S), int2(0, 0), int2(OUTS) - 1), 0)).xy * c2.xy * (REN / OUTS); bool ok = !(any(isnan(mv)) || any(isinf(mv)) || any(mv > 1e6)); if (!ok) mv = 0.0;      // (12-04) display-res motion at the output pixel of the nearest-depth render pixel
 #else
-  float2 mv = tMV.Load(int3(bp, 0)).xy * c2.xy; bool ok = !(any(isnan(mv)) || any(isinf(mv)) || any(mv > 1e6)); if (!ok) mv = 0.0;
+  float2 mv = tMV.Load(int3(bp, 0)).xy * c2.xy;
+#ifdef MOTION
+  bool ok = all(abs(mv) < 1e6); if (!ok) mv = 0.0;      // false for NaN too
+#else
+  bool ok = !(any(isnan(mv)) || any(isinf(mv)) || any(mv > 1e6)); if (!ok) mv = 0.0;
+#endif
+#endif
+#ifdef MOTION
+  float v0 = best * (inv ? 1024.0 : -1024.0) + (inv ? 0.0 : 1024.0); float4 dn = md.z > 0.0 ? tDN.Load(int3(r0, 0)) : 0.0;
+  // Outlines: a nearer thing with its own motion lies beside this pixel and the samples may have missed it here (a cable thinner than a sample). If the last frame had it where its motion comes from, the pixel follows it
+  [branch] if (md.w > 0.0 && ok && dn.x < 0.0 && v0 < -dn.x * 0.9) {
+    float bv = -dn.x; int e = int(dn.w); float2 mN = tMV.Load(int3(clamp(r0 + int2(e % 3, e / 3) - 1, 0, mx), 0)).xy * c2.xy, hN = X + mN * OUTS;
+    if (all(hN >= 0.0) && all(hN <= OUTS - 1.0)) { float zp = tDP.Load(int3((hN + 0.5) * me.yz, 0)).z; if (zp * 1.1 >= bv && zp <= bv * 1.1) { mv = mN; v0 = bv; } } }
 #endif
   float2 hp = select(abs(mv) <= 0.03125 / OUTS, float2(0.0, 0.0), mv) * OUTS + X; bool inside = ok && all(hp >= 0.0) && all(hp <= OUTS - 1.0); bool reset = c4.z != 0; float3 pre = reset ? cur : 0.0;
   if (ok && !reset) {
-    float3 hc = 0.0;
+    float3 hc = 0.0; float4 side = 0.0; float la = 0.0;
 #if defined(EDGEH)
     { float2 hpS = clamp(hp, 0.0, OUTS - 1.0);      // (12-04, dark edge line) history just off-screen: the nearest edge history, as the AMD prepass clamps (was black)
       float2 u = hpS + 0.5, fl = floor(u - 0.5), cp = fl + 0.5, qq = u - cp, hh = qq * 0.5, q2 = qq * qq, q15 = qq * 1.5, w0 = ((1.0 - hh) * qq - 0.5) * qq, w2 = ((2.0 - q15) * qq + 0.5) * qq, w3 = (hh - 0.5) * q2, w12 = ((q15 - 2.5) * q2 + 1.0) + w2;
@@ -116,12 +146,48 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
       #elif defined(H1)
       hc = T(u.x / OUTS.x, u.y / OUTS.y);
       #else
+#ifdef MOTION
+      float4 t4 = tHist.SampleLevel(smp, float2(u1.x, u1.y), 0.0); la = t4.a; float3 tc = t4.rgb, tl = T(u0.x, u1.y), tr = T(u3.x, u1.y), tt = T(u1.x, u0.y), tb = T(u1.x, u3.y);
+      { float wc = w12.x * w12.y, wl = w0.x * w12.y, wr = w3.x * w12.y, wt = w12.x * w0.y, wb = w12.x * w3.y; hc = (tc * wc + tl * wl + tr * wr + tt * wt + tb * wb) / (w12.x + w12.y - wc); }      // the five weights' sum: each axis' weights add up to 1
+      // a line in the history: its middle stands out from both sides (the taps lie 1 to 2 pixels away)
+      side = float4(tl.g, tr.g, tt.g, tb.g); { float4 x = tc.g - side; dt = clamp((x.x + x.y + x.z + x.w) * (qq.x - q2.x + qq.y - q2.y) * 0.03, -0.1, 0.1); ln = saturate((max(x.x * x.y > 0.0 ? min(abs(x.x), abs(x.y)) : 0.0, x.z * x.w > 0.0 ? min(abs(x.z), abs(x.w)) : 0.0) - 0.02) * 40.0); }
+#else
       hc = (T(u1.x, u1.y) * w12.x + T(u0.x, u1.y) * w0.x + T(u3.x, u1.y) * w3.x) * w12.y + (T(u1.x, u0.y) * w12.x + T(u0.x, u0.y) * w0.x + T(u3.x, u0.y) * w3.x) * w0.y + (T(u1.x, u3.y) * w12.x + T(u0.x, u3.y) * w0.x + T(u3.x, u3.y) * w3.x) * w3.y;
+#endif
       #endif
     }
+#ifdef MOTION
+#ifdef NL
+    float3 h0 = hc;
+#else
+    float er = k / pe; float3 h0 = max(log2(exp2(max(hc, 0.0) * 12.28870391845703125) * er + (1.0 - er)) * 0.08137547969818115234375, 0.0);      // tm(itm(hc) / pe) in fewer operations; 0 when an exposure is broken
+#endif
+    bool bare = false, same = false;
+    // what the last frame showed at the history position, against what lies here now
+    if (md.z > 0.0 && inside) { float4 dp = tDP.Load(int3((hp + 0.5) * me.yz, 0)); bool thick = dp.y > v0 * 1.1;
+      bare = (dp.z > v0 * 1.1 || abs(dp.x) > max(abs(dn.x), v0) * 1.1) && (dp.x < 0.0 || thick);      // something nearer stood there and has moved off (a thin thing that moves along and that the samples missed has not)
+      same = !bare && v0 >= dp.y * 0.9 && v0 <= abs(dp.x) * 1.1; }
+    if (bare && mr.y > 0.0) al = 0.0;      // Uncovered: no trust in a history that shows something else
+    miss = max(max(h0.g - hi_.g, lo_.g - h0.g), 0.0);      // how far the history lies outside the nine new samples
+    bool own = md.w > 0.0 && same && dn.x < 0.0 && v0 >= -dn.x * 0.9;
+    [branch] if (own || (mr.z > 0.0 && ln > 0.0)) {
+      // the history beside this place, on its four sides, agrees with the new samples or not (not after a change of light)
+      side += h0.g - hc.g; bool4 fits = and(side >= lo_.g - 0.01, side <= hi_.g + 0.01);
+      // Outlines: the last frame's depth confirms this nearer thing with its own motion, so the history keeps at least 0.7 (the network, on its coarse grid, gives thin moving things less)
+      if (own && ((fits.x && fits.y) || (fits.z && fits.w))) al = max(al, 0.7);
+      // LineLock: a line the samples showed on at least two frames is kept while they miss it. Counter 0..3 in the history's 4th channel (/3): one up when they show it, one down when they don't (rain and sparks never get there)
+      if (mr.z > 0.0 && ln > 0.0 && any(fits)) { float n = md.z > 0.0 ? ceil(la * 3.0 - 0.25) : 0.0;
+        if (n >= 2.0 && same && dn.x >= 0.0) al += (1.0 - al) * saturate(miss * 40.0) * ln;
+        if (!bare) lock = clamp(n + (miss < 0.01 ? 1.0 : -1.0), 0.0, 3.0) / 3.0; } }
+    pre = h0 * (1.0 - wm) + wm * cur;
+    // ThinHistory: the clamp below only beside different motion and on broken values (infinite, or black from a NaN); elsewhere it cuts lines thinner than a sample out of the history whenever the samples miss them
+    if (c6.x > 0.0 && (!same || mr.x == 0.0 || miss > 0.6 || h0.g <= 0.0) && any(abs(mv * OUTS) > 0.25)) pre = min(max(pre, lo_ - c6.x), hi_ + c6.x);
+  }
+#else
     pre = tm(itm(hc) / pe) * (1.0 - wm) + wm * cur;
     if (c6.x > 0.0 && any(abs(mv * OUTS) > 0.25)) pre = min(max(pre, lo_ - c6.x), hi_ + c6.x);      // ghosts next to moving objects: history held to the new frame's 3x3 colors
   }
+#endif
 #ifdef UMF
   if (ok && !reset && c6.x > 0.0 && tMask.Load(int3(P / 2, 0)) > 0.5) al *= 0.5;      // (2026-12-03, ghost outline B) half trust in just-uncovered history on full frames, from the 2x2-block mask
 #endif
@@ -161,6 +227,8 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
   // (exact in the 2 bits FastHistory's 10-bit history keeps there); 0 where the history position is new, off screen or reset. Read by the skipped frame's firefly cap.
   float ha = 0.0;
   if (ok && !reset && inside) { float ap = round(tHist.Load(int3(clamp(int2(round(hp)), 0, int2(OUTS) - 1), 0)).a * 3.0); ha = all(abs(hn - pre) < 0.03) ? min(ap + 1.0, 3.0) / 3.0 : 0.0; }
+#elif defined(MOTION)
+  float ha = lock;
 #else
   float ha = hn.x;
 #endif
@@ -172,6 +240,11 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
   uHist[P] = float4(hn * (1.0 - EPS), ha);
 #else
   uHist[P] = float4(hn, ha);
+#endif
+#ifdef MOTION
+  // Steady: the picture takes the new samples one frame later than the history does, so what they change back on the next frame is never shown. Not in flat areas (they follow the light at once) nor where the history is far outside the samples. dt: the detail that reading the history between its pixels has just blurred away (0 on whole pixels)
+  hn = lerp(hn, pre + dt, ok && !reset ? mr.w * al * saturate((hi_.g - lo_.g) * 20.0 - 0.84) * saturate(1.4 - miss * 40.0) : 0.0);
+  if (me.x > 0.0) { uOut[P] = float4(hn * (1.0 - c5.w), 0.0); return; }      // as the history is stored: the sharpening pass reads it instead
 #endif
   uOut[P] = float4(clamp(itm(hn) / k, 0.0, 64000.0), 1.0);
 }

@@ -104,3 +104,12 @@ l2u.dxil
 l3u.dxil
 H_lite_up.dxil
 weights_lite_up.bin
+Fm_d5.dxil
+Fm_d5_nl.dxil
+Fm_d5_dm.dxil
+Fm_d5_nl_dm.dxil
+Fm_ptd.dxil
+Fm_ptd_nl.dxil
+Fm_ptd_dm.dxil
+Fm_ptd_nl_dm.dxil
+MD.dxil
