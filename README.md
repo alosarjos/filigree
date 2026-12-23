@@ -240,6 +240,7 @@ Everything that was measured and tried on the way is in **[docs/research/](docs/
 | [3. Detail](docs/research/3-detail.md) | Sharper and closer to the reference: ten leads, four rules, and training the last layers |
 | [Test method](docs/research/test-method.md) | Scenes, metrics, pass criteria and how far to trust them |
 | [Related work](docs/research/related-work.md) | What cyboman, NoExcuse-SR, AMD and NVIDIA tried and learned |
+| [For cyboman](docs/FOR-CYBOMAN.md) | What was changed in cyboman's beta 3, commit by commit, and which parts could go back into it |
 
 The data is in [`docs/data/`](docs/data).
 
