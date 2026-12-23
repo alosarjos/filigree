@@ -1,10 +1,10 @@
 # Notice
 
-fsr4-override is an **unofficial, modified build of [cyboman's FSR 4 beta 3](https://github.com/zgauthier2000/fsr4-shader-performance-overrides)**. It is not provided or endorsed by cyboman,
-AMD, OptiScaler or the Proton Wineland project. Please report its bugs in [this repository](https://github.com/alosarjos/fsr4-override/issues), not to them.
+Filigree (called fsr4-override until 0.0.1) is an **unofficial, modified build of [cyboman's FSR 4 beta 3](https://github.com/zgauthier2000/fsr4-shader-performance-overrides)**. It is not provided or endorsed by cyboman,
+AMD, OptiScaler or the Proton Wineland project. Please report its bugs in [this repository](https://github.com/alosarjos/filigree/issues), not to them.
 
 The code of this project is under the **GNU General Public License, version 2 or later** (`LICENSE`, or `LICENSE.txt` in the release archives), like the project it
-derives from. The source of the upscaler in every release, with the scripts that build it, is the tag of the same version in <https://github.com/alosarjos/fsr4-override>. The parts whose source is
+derives from. The source of the upscaler in every release, with the scripts that build it, is the tag of the same version in <https://github.com/alosarjos/filigree>. The parts whose source is
 elsewhere, or that their author published only in compiled form, are listed under "Where the rest of the source is".
 
 ## Files in the release archives
@@ -34,8 +34,9 @@ in the first commit of this repository. Changes by alosarjos; the git history ha
 | 2026-12-12 | Extra compiler flags for diagnostic builds | `build.sh` |
 | 2026-12-22 | The five motion rules | `fsr4_lossy_beta.cpp`, `shaders/final.hlsl`, `shaders/motion_depth.hlsl` (new), `build.sh`, `order.txt` |
 | 2026-12-23 | The four detail rules | `fsr4_lossy_beta.cpp`, `shaders/final.hlsl`, `shaders/sharpen.hlsl` (new), `build.sh`, `order.txt` |
+| 2026-12-23 | The `Preset` setting: `fast`, `medium` or `quality` | `fsr4_lossy_beta.cpp` |
 
-The version name the DLL reports is still cyboman's, `4.1.2-beta3-cyboman`. This build is recognised by the line `ini: motion rules: …` in `cyboman-fsr4.log`.
+The version name the DLL reports is still cyboman's, `4.1.2-beta3-cyboman`. This build is recognised by the line `Filigree: preset …` in `cyboman-fsr4.log`.
 
 ## Third-party parts
 

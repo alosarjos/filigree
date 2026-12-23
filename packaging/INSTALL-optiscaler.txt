@@ -1,5 +1,5 @@
-FSR4-OVERRIDE @VERSION@ - package for OptiScaler (Windows and Linux)
-https://github.com/alosarjos/fsr4-override
+FILIGREE @VERSION@ - package for OptiScaler (Windows and Linux)
+https://github.com/alosarjos/filigree
 
 Unofficial build of cyboman's FSR 4 beta 3. Not made or endorsed by cyboman, AMD or OptiScaler: report bugs
 in the repository above, not to them.
@@ -26,12 +26,19 @@ C. ASI plugin (OptiScaler builds that let plugins register an upscaler): copy cy
    new folder plugins\cyboman\. Set LoadAsiPlugins=true in OptiScaler.ini and pick "cyboman-asi" in the
    upscaler list.
 
+VERSIONS
+One build holds three versions; "Preset" in cyboman-fsr4.ini picks one (it is not the game's own quality mode):
+  quality  the default: sharper, and thin detail is steadier in motion
+  medium   steadier thin detail in motion, without the extra sharpness (what fsr4-override 0.0.1 was)
+  fast     cyboman's beta 3 as it is, with faster model passes
+Restart the game after a change.
+
 CHECK
 The version name in OptiScaler is still cyboman's, 4.1.2-beta3-cyboman. This build writes the line
-"ini: motion rules: thin history 1, ..." to cyboman-fsr4.log, next to the ini; cyboman's own does not.
+"Filigree: preset quality" (or medium, or fast) to cyboman-fsr4.log, next to the ini; cyboman's own does not.
 
 SETTINGS
-The "Cyboman" tab, or cyboman-fsr4.ini when the tab is not shown; the tab wins. The five motion rules are in the
-ini only. This ini picks the Full model (Model=full), where cyboman's default is Lite.
+The "Cyboman" tab, or cyboman-fsr4.ini when the tab is not shown; the tab wins. The versions and the nine rules
+are in the ini only. This ini picks the Full model (Model=full), where cyboman's default is Lite.
 
 Licenses and origin of every file: NOTICE.md and LICENSE.txt.

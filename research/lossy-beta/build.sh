@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Modified for fsr4-override by alosarjos, 2026-12-12 and 2026-12-22; see NOTICE.md.
+# Modified for Filigree by alosarjos, 2026-12-12 and 2026-12-22; see NOTICE.md.
 # BETA: code, shaders, weights, file layout, settings and names may still change until it is out of beta.
 #
 # build.sh <AMD FSR 4.1.1 DLL> <4.1.2l-exact DLL> <out dir> : builds amd_fidelityfx_upscaler_dx12.dll of Cyboman FSR 4 beta 3 (cyboman.asi is the same file).

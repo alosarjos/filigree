@@ -6,7 +6,7 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "${1:-$root/dist}"
 shopt -s nullglob
-proton=(fsr4-override-*-proton-wineland.tar.xz) opti=(fsr4-override-*-optiscaler.7z) all=(*)
+proton=(filigree-*-proton-wineland.tar.xz) opti=(filigree-*-optiscaler.7z) all=(*)
 [[ ${#proton[@]} == 1 && ${#opti[@]} == 1 && ${#all[@]} == 3 && $(wc -l < SHA256SUMS) == 2 ]] || { echo "unexpected files: ${all[*]}" >&2; exit 1; }
 sha256sum -c SHA256SUMS
 export LC_ALL=C

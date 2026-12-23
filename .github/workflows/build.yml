@@ -43,7 +43,7 @@ jobs:
         run: scripts/check-archives.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: fsr4-override-${{ steps.version.outputs.version }}
+          name: filigree-${{ steps.version.outputs.version }}
           path: dist/
           if-no-files-found: error
           compression-level: 0
@@ -70,4 +70,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" dist/* --prerelease --verify-tag \
-            --title "fsr4-override ${GITHUB_REF_NAME#v}" --notes-file "docs/releases/$GITHUB_REF_NAME.md"
+            --title "Filigree ${GITHUB_REF_NAME#v}" --notes-file "docs/releases/$GITHUB_REF_NAME.md"

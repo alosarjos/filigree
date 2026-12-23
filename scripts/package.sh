@@ -7,7 +7,7 @@ version=${1:?usage: package.sh <version>}
 root=$(cd "$(dirname "$0")/.." && pwd)
 dl=$root/downloads b=$root/build stage=$root/build/stage dist=$root/dist
 epoch=${SOURCE_DATE_EPOCH:-$(git -C "$root" log -1 --format=%ct)}
-proton=$stage/proton-wineland/fsr4-override opti=$stage/optiscaler
+proton=$stage/proton-wineland/filigree opti=$stage/optiscaler
 rm -rf "$stage" "$dist"
 mkdir -p "$proton" "$opti" "$dist"
 
@@ -24,7 +24,7 @@ common "$opti" "$root/packaging/INSTALL-optiscaler.txt"
 install -m 0644 "$b"/out/{amd_fidelityfx_upscaler_dx12.dll,cyboman.asi} "$opti/"
 
 find "$stage" -exec touch -d "@$epoch" {} +
-tar -C "$stage/proton-wineland" --sort=name --owner=0 --group=0 --numeric-owner -cf - fsr4-override \
-  | xz -9 > "$dist/fsr4-override-$version-proton-wineland.tar.xz"
-(cd "$opti" && 7z a -bso0 -bsp0 -mx=9 "$dist/fsr4-override-$version-optiscaler.7z" ./*)
-(cd "$dist" && sha256sum fsr4-override-* | tee SHA256SUMS)
+tar -C "$stage/proton-wineland" --sort=name --owner=0 --group=0 --numeric-owner -cf - filigree \
+  | xz -9 > "$dist/filigree-$version-proton-wineland.tar.xz"
+(cd "$opti" && 7z a -bso0 -bsp0 -mx=9 "$dist/filigree-$version-optiscaler.7z" ./*)
+(cd "$dist" && sha256sum filigree-* | tee SHA256SUMS)

@@ -33,7 +33,7 @@
 #define XFMT DXGI_FORMAT_R16G16B16A16_FLOAT
 #endif
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Modified for fsr4-override by alosarjos, 2026-12-12 (version descriptors), 2026-12-22 (motion rules) and 2026-12-23 (detail rules); see NOTICE.md.
+// Modified for Filigree by alosarjos, 2026-12-12 (version descriptors), 2026-12-22 (motion rules) and 2026-12-23 (detail rules); see NOTICE.md.
 // FSR 4 lossy BETA (render grid): AMD's own FSR 4.1.2 / 4.1.2 Lite network run on a smaller grid, with a full-size final pass of our own. LOSSY: this is not AMD's picture.
 //
 // BETA, NOT RECOMMENDED TO BUILD ON. Developers: please do not base other projects on this beta (code, shaders, weights, file layout, settings or names).
@@ -75,10 +75,12 @@ static FILE* logf_; static char dir[MAX_PATH]; static std::recursive_mutex mtx;
 static void logm(const char* f, ...) { if (!logf_) return; va_list a; va_start(a, f); vfprintf(logf_, f, a); va_end(a); fputc('\n', logf_); fflush(logf_); }
 static char inif[MAX_PATH]; static const char* iniSec = "cyboman-fsr4";
 static float iniNum(const char* k, float d) { char v[32]; GetPrivateProfileStringA(iniSec, k, "", v, sizeof v, inif); return v[0] && _stricmp(v, "auto") ? (float)atof(v) : d; }
-// motion rules of the final pass (ini, read once): 1 = on (default), 0 = off. All off: the final pass without them
-static const float* motionRules() { static const std::array<float, 6> m = [] { std::array<float, 6> r{}; static const char* k[] = {"ThinHistory", "Uncovered", "LineLock", "Steady", "Outlines"}; for (int i = 0; i < 5; i++) if (iniNum(k[i], 1.f) > 0.f) { r[i] = i == 3 ? 0.95f * std::min(iniNum(k[i], 1.f), 1.f) : 1.f; r[5] = 1.f; } logm("ini: motion rules: thin history %d, uncovered %d, line lock %d, steady %d, outlines %d", r[0] > 0.f, r[1] > 0.f, r[2] > 0.f, r[3] > 0.f, r[4] > 0.f); return r; }(); return m.data(); }
+// Preset: which rules are on by default; a rule's own key wins over it. 0 = fast (none, the picture is beta 3's), 1 = medium (the motion rules), 2 = quality (all)
+static int preset() { static const int p = [] { char v[16]; GetPrivateProfileStringA(iniSec, "Preset", "quality", v, sizeof v, inif); int n = !_stricmp(v, "fast") ? 0 : !_stricmp(v, "medium") ? 1 : 2; logm("Filigree: preset %s", n == 0 ? "fast" : n == 1 ? "medium" : "quality"); return n; }(); return p; }
+// motion rules of the final pass (ini, read once): 1 = on, 0 = off, auto = as the preset says. All off: the final pass without them
+static const float* motionRules() { static const std::array<float, 6> m = [] { std::array<float, 6> r{}; static const char* k[] = {"ThinHistory", "Uncovered", "LineLock", "Steady", "Outlines"}; const float on = preset() >= 1 ? 1.f : 0.f; for (int i = 0; i < 5; i++) if (iniNum(k[i], on) > 0.f) { r[i] = i == 3 ? 0.95f * std::min(iniNum(k[i], on), 1.f) : 1.f; r[5] = 1.f; } logm("ini: motion rules: thin history %d, uncovered %d, line lock %d, steady %d, outlines %d", r[0] > 0.f, r[1] > 0.f, r[2] > 0.f, r[3] > 0.f, r[4] > 0.f); return r; }(); return m.data(); }
 // detail rules (ini, read once): what the final pass gets as FineHistory, Renew, Trust; [3] = one of them is on; [4] = LoneDots' step for the sharpening pass
-static const float* detailRules() { static const std::array<float, 5> m = [] { std::array<float, 5> r{}; static const char* k[] = {"FineHistory", "Renew", "Trust", "LoneDots"}; static const float v[] = {1.f, 2.f, 0.25f, 0.1f}; for (int i = 0; i < 4; i++) if (iniNum(k[i], 1.f) > 0.f) { r[i < 3 ? i : 4] = v[i]; if (i < 3) r[3] = 1.f; } logm("ini: detail rules: fine history %d, renew %d, trust %d, lone dots %d", r[0] > 0.f, r[1] > 0.f, r[2] > 0.f, r[4] > 0.f); return r; }(); return m.data(); }
+static const float* detailRules() { static const std::array<float, 5> m = [] { std::array<float, 5> r{}; static const char* k[] = {"FineHistory", "Renew", "Trust", "LoneDots"}; static const float v[] = {1.f, 2.f, 0.25f, 0.1f}; const float on = preset() >= 2 ? 1.f : 0.f; for (int i = 0; i < 4; i++) if (iniNum(k[i], on) > 0.f) { r[i < 3 ? i : 4] = v[i]; if (i < 3) r[3] = 1.f; } logm("ini: detail rules: fine history %d, renew %d, trust %d, lone dots %d", r[0] > 0.f, r[1] > 0.f, r[2] > 0.f, r[4] > 0.f); return r; }(); return m.data(); }
 static char gFlav[16] = ""; static char gFlavWhy[96] = ""; static bool gFlavFile = false;
 static const char* exactFlavor() {
     char v[24]; GetPrivateProfileStringA(iniSec, "ExactFlavor", "auto", v, sizeof v, inif);

@@ -1,5 +1,5 @@
-FSR4-OVERRIDE @VERSION@ - package for Proton Wineland (Linux)
-https://github.com/alosarjos/fsr4-override
+FILIGREE @VERSION@ - package for Proton Wineland (Linux)
+https://github.com/alosarjos/filigree
 
 Unofficial build of cyboman's FSR 4 beta 3. Not made or endorsed by cyboman or AMD: report bugs in the
 repository above, not to them.
@@ -14,22 +14,29 @@ NEEDS
 
 INSTALL
 1. Extract the archive, for example to ~/.local/share:
-     tar -C ~/.local/share -xf fsr4-override-@VERSION@-proton-wineland.tar.xz
+     tar -C ~/.local/share -xf filigree-@VERSION@-proton-wineland.tar.xz
    Keep all the files together. No game file is touched.
 2. In ~/.config/proton/config.ini, give the folder's absolute path ("~" does not work there):
      [global]
-     WINE_FFX_PROVIDER = /home/YOU/.local/share/fsr4-override
+     WINE_FFX_PROVIDER = /home/YOU/.local/share/filigree
    To leave a game out, add a section with its Steam app id (APPID) and an empty value:
      [steam:APPID]
      WINE_FFX_PROVIDER =
    For one game only, use its launch options instead:
-     WINE_FFX_PROVIDER=/home/YOU/.local/share/fsr4-override %command%
+     WINE_FFX_PROVIDER=/home/YOU/.local/share/filigree %command%
 3. Start the game and turn FSR 4 on in its settings.
+
+VERSIONS
+One build holds three versions; "Preset" in cyboman-fsr4.ini picks one (it is not the game's own quality mode):
+  quality  the default: sharper, and thin detail is steadier in motion
+  medium   steadier thin detail in motion, without the extra sharpness (what fsr4-override 0.0.1 was)
+  fast     cyboman's beta 3 as it is, with faster model passes
+Restart the game after a change.
 
 CHECK
 cyboman-fsr4.log in the folder above is written by the last game that loaded this build:
-  "ini: motion rules: thin history 1, ..."  this build, and not cyboman's own
-  "frame 1: own passes, ..."                it is doing the upscaling
+  "Filigree: preset quality"  this build and not cyboman's own, and the version it runs
+  "frame 1: own passes, ..."  it is doing the upscaling
 No new log: Wine kept the game's own files. A line that names the exact DLL: that game uses something this
 build does not handle, and cyboman's "exact" build runs instead.
 

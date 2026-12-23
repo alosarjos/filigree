@@ -1,4 +1,4 @@
-// Modified for fsr4-override by alosarjos, 2026-12-22 (the MOTION blocks); see NOTICE.md.
+// Modified for Filigree by alosarjos, 2026-12-22 (the MOTION blocks); see NOTICE.md.
 // (2026-12-05) QW on by default: tap weights from per-row / per-column terms, 2x2 weights separable. -D NOQW = the earlier form.
 #ifndef NOQW
 #define QW
