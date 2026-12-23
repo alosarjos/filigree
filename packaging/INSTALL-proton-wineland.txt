@@ -19,8 +19,8 @@ INSTALL
 2. In ~/.config/proton/config.ini, give the folder's absolute path ("~" does not work there):
      [global]
      WINE_FFX_PROVIDER = /home/YOU/.local/share/fsr4-override
-   To leave a game out, add a section with its Steam app id and an empty value:
-     [steam:1304930]
+   To leave a game out, add a section with its Steam app id (APPID) and an empty value:
+     [steam:APPID]
      WINE_FFX_PROVIDER =
    For one game only, use its launch options instead:
      WINE_FFX_PROVIDER=/home/YOU/.local/share/fsr4-override %command%

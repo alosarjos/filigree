@@ -67,8 +67,8 @@ You need [Proton Wineland](https://github.com/nanomatters/proton-salkim) **20261
    [global]
    WINE_FFX_PROVIDER = /home/YOU/.local/share/fsr4-override
 
-   ; leave a game out: its Steam app id and an empty value
-   [steam:1304930]
+   ; leave a game out: its Steam app id instead of APPID, and an empty value
+   [steam:APPID]
    WINE_FFX_PROVIDER =
    ```
    For a single game, use its launch options instead: `WINE_FFX_PROVIDER=/home/YOU/.local/share/fsr4-override %command%`
