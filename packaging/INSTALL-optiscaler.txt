@@ -1,0 +1,36 @@
+FSR4-OVERRIDE @VERSION@ - package for OptiScaler (Windows and Linux)
+https://github.com/alosarjos/fsr4-override
+
+Unofficial build of cyboman's FSR 4 beta 3. Not made or endorsed by cyboman, AMD or OptiScaler: report bugs
+in the repository above, not to them.
+
+NOT TESTED: this package has not been run in a game. The DLL is the tested one of the Proton Wineland package
+without its version data; the install steps are the ones of cyboman's beta 3.
+
+NEVER USE IT IN ONLINE GAMES OR GAMES WITH ANTI-CHEAT. Modified game files can get an account banned.
+Lossy: the picture is not AMD's. Beta: it can crash or flicker, and behaves differently from game to game.
+
+NEEDS
+- OptiScaler, a current nightly build: https://github.com/optiscaler/OptiScaler-nightly/releases
+- Windows 10 / 11 or Proton, a DirectX 12 game, a GPU with shader model 6.6.
+
+INSTALL (use ONE of A, B or C, and remove cyboman's own beta first: the file names are the same)
+A. Custom upscaler folder (OptiScaler builds with custom folders; nothing is replaced):
+   copy all .dll files and cyboman-fsr4.ini to custom\cyboman\ffx\ in OptiScaler's folder, then pick
+   "cyboman" in OptiScaler's upscaler list. A "Cyboman" tab appears.
+B. Replace OptiScaler's FSR 4 file: back up OptiScaler's amd_fidelityfx_upscaler_dx12.dll, then copy all .dll
+   files and cyboman-fsr4.ini next to it. Undo: put your backup back and delete the other files.
+C. ASI plugin (OptiScaler builds that let plugins register an upscaler): copy cyboman.asi to OptiScaler's
+   plugins folder, and the _exact and _lite .dll files and the ini (not amd_fidelityfx_upscaler_dx12.dll) to a
+   new folder plugins\cyboman\. Set LoadAsiPlugins=true in OptiScaler.ini and pick "cyboman-asi" in the
+   upscaler list.
+
+CHECK
+The version name in OptiScaler is still cyboman's, 4.1.2-beta3-cyboman. This build writes the line
+"ini: motion rules: thin history 1, ..." to cyboman-fsr4.log, next to the ini; cyboman's own does not.
+
+SETTINGS
+The "Cyboman" tab, or cyboman-fsr4.ini when the tab is not shown; the tab wins. The five motion rules are in the
+ini only. This ini picks the Full model (Model=full), where cyboman's default is Lite.
+
+Licenses and origin of every file: NOTICE.md and LICENSE.txt.

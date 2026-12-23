@@ -1,0 +1,7 @@
+# Downloads and build output (scripts/fetch.sh, scripts/build.sh, scripts/package.sh)
+/downloads/
+/build/
+/dist/
+# Taken from cyboman's release by scripts/extract-ourpre.py, not in their source tree either
+/research/lossy-beta/prepass/
+__pycache__/

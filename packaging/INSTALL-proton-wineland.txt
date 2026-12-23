@@ -1,0 +1,50 @@
+FSR4-OVERRIDE @VERSION@ - package for Proton Wineland (Linux)
+https://github.com/alosarjos/fsr4-override
+
+Unofficial build of cyboman's FSR 4 beta 3. Not made or endorsed by cyboman or AMD: report bugs in the
+repository above, not to them.
+
+NEVER USE IT IN ONLINE GAMES OR GAMES WITH ANTI-CHEAT. Modified game files can get an account banned.
+Lossy: the picture is not AMD's. Beta: it can crash or flicker, and behaves differently from game to game.
+
+NEEDS
+- Proton Wineland 20261117 or newer: https://github.com/nanomatters/proton-salkim
+- A DirectX 12 game that ships FSR 4 as separate files (see "GAMES IT DOES NOT COVER").
+- Tested on one card only, a Radeon RX 7800 XT with Mesa's RADV driver.
+
+INSTALL
+1. Extract the archive, for example to ~/.local/share:
+     tar -C ~/.local/share -xf fsr4-override-@VERSION@-proton-wineland.tar.xz
+   Keep all the files together. No game file is touched.
+2. In ~/.config/proton/config.ini, give the folder's absolute path ("~" does not work there):
+     [global]
+     WINE_FFX_PROVIDER = /home/YOU/.local/share/fsr4-override
+   To leave a game out, add a section with its Steam app id and an empty value:
+     [steam:1304930]
+     WINE_FFX_PROVIDER =
+   For one game only, use its launch options instead:
+     WINE_FFX_PROVIDER=/home/YOU/.local/share/fsr4-override %command%
+3. Start the game and turn FSR 4 on in its settings.
+
+CHECK
+cyboman-fsr4.log in the folder above is written by the last game that loaded this build:
+  "ini: motion rules: thin history 1, ..."  this build, and not cyboman's own
+  "frame 1: own passes, ..."                it is doing the upscaling
+No new log: Wine kept the game's own files. A line that names the exact DLL: that game uses something this
+build does not handle, and cyboman's "exact" build runs instead.
+
+GAMES IT DOES NOT COVER
+- Games without amd_fidelityfx_loader_dx12.dll next to the upscaler (some Unreal Engine games).
+- Games with FSR 3.1 in one file (amd_fidelityfx_dx12.dll), and Vulkan games.
+- Games whose files are as new as this set or newer: loader 2.3.0.4555, upscaler 4.1.2, frame generation
+  above 4.0.2.4555.
+- Any game while OptiScaler is active in it.
+
+SETTINGS
+cyboman-fsr4.ini, explained in the file. Restart the game after a change. Updating to a new version by
+extracting it over the old one replaces this file: keep a copy if you changed it.
+
+UNINSTALL
+Remove the WINE_FFX_PROVIDER line, then the folder.
+
+Licenses and origin of every file: NOTICE.md and LICENSE.txt.
