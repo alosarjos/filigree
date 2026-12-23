@@ -163,8 +163,8 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
       }      // the five weights' sum: each axis' weights add up to 1
       // a line in the history: its middle stands out from both sides (the taps lie 1 to 2 pixels away)
       side = float4(tl.g, tr.g, tt.g, tb.g); { float4 x = tc.g - side; dt = clamp((x.x + x.y + x.z + x.w) * (qq.x - q2.x + qq.y - q2.y) * 0.03, -0.1, 0.1);
-#ifdef FINE
         fr = qq.x - q2.x + qq.y - q2.y;      // how far between the pixels: 0 on whole pixels, 0.5 in the middle of four
+#ifdef FINE
         // a dot in the history (it stands out from all four sides, each channel on its own) wears away about as it did with four samples; faint ones are texture
         if (fn.x > 0.0) hc -= (max(tc - max(max(tl, tr), max(tt, tb)) - 0.01, 0.0) + min(tc - min(min(tl, tr), min(tt, tb)) + 0.01, 0.0)) * (fr * 0.5);
 #endif
@@ -195,8 +195,8 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
     [branch] if (own || (mr.z > 0.0 && ln > 0.0)) {
       // the history beside this place, on its four sides, agrees with the new samples or not (not after a change of light)
       side += h0.g - hc.g; bool4 fits = and(side >= lo_.g - 0.01, side <= hi_.g + 0.01);
-      // Outlines: the last frame's depth confirms this nearer thing with its own motion, so the history keeps at least 0.7 (the network, on its coarse grid, gives thin moving things less)
-      if (own && ((fits.x && fits.y) || (fits.z && fits.w))) al = max(al, 0.7);
+      // Outlines: the last frame's depth confirms this nearer thing with its own motion, so the history keeps at least 0.7 (the network, on its coarse grid, gives thin moving things less), down to 0.35 where it was read between its pixels: in a walk every edge moves on its own, and a blurred history has to give way to the new samples
+      if (own && ((fits.x && fits.y) || (fits.z && fits.w))) al = max(al, 0.7 - 0.7 * fr);
       // LineLock: a line the samples showed on at least two frames is kept while they miss it. Counter 0..3 in the history's 4th channel (/3): one up when they show it, one down when they don't (rain and sparks never get there)
       if (mr.z > 0.0 && ln > 0.0 && any(fits)) { float n = md.z > 0.0 ? ceil(la * 3.0 - 0.25) : 0.0;
         if (n >= 2.0 && same && dn.x >= 0.0) al += (1.0 - al) * saturate(miss * 40.0) * ln;
@@ -268,8 +268,8 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
   uHist[P] = float4(hn, ha);
 #endif
 #ifdef MOTION
-  // Steady: the picture takes the new samples one frame later than the history does, so what they change back on the next frame is never shown. Not in flat areas (they follow the light at once) nor where the history is far outside the samples. dt: the detail that reading the history between its pixels has just blurred away (0 on whole pixels)
-  hn = lerp(hn, pre + dt, ok && !reset ? mr.w * al * saturate((hi_.g - lo_.g) * 20.0 - 0.84) * saturate(1.4 - miss * 40.0) : 0.0);
+  // Steady: the picture takes the new samples one frame later than the history does, so what they change back on the next frame is never shown. Not in flat areas (they follow the light at once) nor where the history is far outside the samples. dt: the detail that reading the history between its pixels has just blurred away (0 on whole pixels). Less of it the further between the pixels, where one frame later also means one more blur
+  hn = lerp(hn, pre + dt, ok && !reset ? mr.w * al * (1.0 - 1.5 * fr) * saturate((hi_.g - lo_.g) * 20.0 - 0.84) * saturate(1.4 - miss * 40.0) : 0.0);
   if (me.x > 0.0) { uOut[P] = float4(hn * (1.0 - c5.w), 0.0); return; }      // as the history is stored: the sharpening pass reads it instead
 #endif
   uOut[P] = float4(clamp(itm(hn) / k, 0.0, 64000.0), 1.0);
