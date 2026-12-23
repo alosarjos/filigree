@@ -12,7 +12,7 @@ float luma2(float3 c) { return (c.b + c.r) * 0.5 + c.g; }
 [numthreads(8, 8, 1)] void main(uint3 id : SV_DispatchThreadID) {
   int2 P = int2(id.xy); float3 b = tIn.Load(int3(P, 0), int2(0, -1)).rgb, d = tIn.Load(int3(P, 0), int2(-1, 0)).rgb, e = tIn.Load(int3(P, 0)).rgb, f = tIn.Load(int3(P, 0), int2(1, 0)).rgb, h = tIn.Load(int3(P, 0), int2(0, 1)).rgb;
   float3 lo = min(min(b, d), min(f, h)), hi = max(max(b, d), max(f, h));
-  float up = e.g - hi.g - c0.y, dn = lo.g - c0.y - e.g; e = max(e - max(up, 0.0) + max(dn, 0.0), 0.0);
+  e = max(clamp(e, lo - c0.y, hi + c0.y), 0.0);      // each channel by its own neighbours: a shift taken from one channel would make a coloured dot flash
   float bL = luma2(b), dL = luma2(d), eL = luma2(e), fL = luma2(f), hL = luma2(h), mn = min(min(bL, dL), min(fL, hL)), mx = max(max(bL, dL), max(fL, hL));
   float nz = 1.0 - 0.5 * saturate(abs(0.25 * (bL + dL + fL + hL) - eL) / max(max(mx, eL) - min(mn, eL), 1e-6));      // half as much on noise
   float3 l3 = max(-lo * saturate(eL / max(mn, 1e-6)) * 0.25 / max(hi, 1e-6), (1.0 - hi) / min(4.0 * lo - 4.0, -1e-6)); float w = max(-0.1875, min(max(l3.r, max(l3.g, l3.b)), 0.0)) * c0.x * nz;

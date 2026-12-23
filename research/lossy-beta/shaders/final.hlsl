@@ -165,8 +165,8 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
       side = float4(tl.g, tr.g, tt.g, tb.g); { float4 x = tc.g - side; dt = clamp((x.x + x.y + x.z + x.w) * (qq.x - q2.x + qq.y - q2.y) * 0.03, -0.1, 0.1);
 #ifdef FINE
         fr = qq.x - q2.x + qq.y - q2.y;      // how far between the pixels: 0 on whole pixels, 0.5 in the middle of four
-        // a dot in the history (it stands out from all four sides) wears away about as it did with four samples; faint ones are texture
-        if (fn.x > 0.0) hc -= (max(min(min(x.x, x.y), min(x.z, x.w)) - 0.01, 0.0) + min(max(max(x.x, x.y), max(x.z, x.w)) + 0.01, 0.0)) * (fr * 0.5);
+        // a dot in the history (it stands out from all four sides, each channel on its own) wears away about as it did with four samples; faint ones are texture
+        if (fn.x > 0.0) hc -= (max(tc - max(max(tl, tr), max(tt, tb)) - 0.01, 0.0) + min(tc - min(min(tl, tr), min(tt, tb)) + 0.01, 0.0)) * (fr * 0.5);
 #endif
         ln = saturate((max(x.x * x.y > 0.0 ? min(abs(x.x), abs(x.y)) : 0.0, x.z * x.w > 0.0 ? min(abs(x.z), abs(x.w)) : 0.0) - 0.02) * 40.0); }
 #else
@@ -188,8 +188,8 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
     if (bare && mr.y > 0.0) al = 0.0;      // Uncovered: no trust in a history that shows something else
     miss = max(max(h0.g - hi_.g, lo_.g - h0.g), 0.0);      // how far the history lies outside the nine new samples
 #ifdef FINE
-    // Trust: somewhat more trust than the network gives, where the last frame showed the same surface and the new samples do not contradict the history (a change of light; flat areas follow it at once, as in Steady); half as much on lines
-    if (same) al /= al + (1.0 - al) * exp2(-fn.z * (1.0 - 0.5 * ln) * saturate(1.0 - miss * 40.0) * saturate((hi_.g - lo_.g) * 20.0 - 0.84));
+    // Trust: somewhat more trust than the network gives, where the last frame showed the same surface and the new samples do not contradict the history (a change of light; flat areas follow it at once, as in Steady) nor on lines
+    if (same) al /= al + (1.0 - al) * exp2(-fn.z * (1.0 - ln) * saturate(1.0 - miss * 40.0) * saturate((hi_.g - lo_.g) * 20.0 - 0.84));
 #endif
     bool own = md.w > 0.0 && same && dn.x < 0.0 && v0 >= -dn.x * 0.9;
     [branch] if (own || (mr.z > 0.0 && ln > 0.0)) {
@@ -203,8 +203,8 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
         if (!bare) lock = clamp(n + (miss < 0.01 ? 1.0 : -1.0), 0.0, 3.0) / 3.0; } }
     pre = h0 * (1.0 - wm) + wm * cur;
 #ifdef FINE
-    // Renew: where the history was read between its pixels, the new samples count more, to put back what that wore away; not where they are far from the history (single bright samples) nor on lines
-    pre += (cur - h0) * (wm * fn.y * saturate(1.5 - abs(cur.g - h0.g) * 20.0) * (1.0 - ln) * saturate(fr * 10.0));
+    // Renew: where the history was read between its pixels, the new samples count more, to put back what that wore away; not where they are far from the history (single bright samples) nor on lines; min: an infinite sample times 0 is a NaN
+    pre += (min(cur, 4.0) - h0) * (wm * fn.y * saturate(1.5 - abs(cur.g - h0.g) * 20.0) * (1.0 - ln) * saturate(fr * 10.0));
 #endif
     // ThinHistory: the clamp below only beside different motion and on broken values (infinite, or black from a NaN); elsewhere it cuts lines thinner than a sample out of the history whenever the samples miss them
     if (c6.x > 0.0 && (!same || mr.x == 0.0 || miss > 0.6 || h0.g <= 0.0) && any(abs(mv * OUTS) > 0.25)) pre = min(max(pre, lo_ - c6.x), hi_ + c6.x);
