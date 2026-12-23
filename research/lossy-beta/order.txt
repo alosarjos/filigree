@@ -113,3 +113,13 @@ Fm_ptd_nl.dxil
 Fm_ptd_dm.dxil
 Fm_ptd_nl_dm.dxil
 MD.dxil
+Fd_d5.dxil
+Fd_d5_nl.dxil
+Fd_d5_dm.dxil
+Fd_d5_nl_dm.dxil
+Fd_ptd.dxil
+Fd_ptd_nl.dxil
+Fd_ptd_dm.dxil
+Fd_ptd_nl_dm.dxil
+SH_in.dxil
+SH_ae.dxil

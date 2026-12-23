@@ -33,6 +33,7 @@ in the first commit of this repository. Changes by alosarjos; the git history ha
 | 2026-12-12 | Uses the rewritten model passes of cyboman's `exact` build | `build.sh`, `use_exact_overrides.py` (new) |
 | 2026-12-12 | Extra compiler flags for diagnostic builds | `build.sh` |
 | 2026-12-22 | The five motion rules | `fsr4_lossy_beta.cpp`, `shaders/final.hlsl`, `shaders/motion_depth.hlsl` (new), `build.sh`, `order.txt` |
+| 2026-12-23 | The four detail rules | `fsr4_lossy_beta.cpp`, `shaders/final.hlsl`, `shaders/sharpen.hlsl` (new), `build.sh`, `order.txt` |
 
 The version name the DLL reports is still cyboman's, `4.1.2-beta3-cyboman`. This build is recognised by the line `ini: motion rules: …` in `cyboman-fsr4.log`.
 
@@ -44,6 +45,7 @@ The version name the DLL reports is still cyboman's, `4.1.2-beta3-cyboman`. This
   DLL of cyboman's release, unchanged.
 - **bbport** ([deadinside28/bloodborne_pc](https://github.com/deadinside28/bloodborne_pc)), GPL-2.0-or-later: the scripts in `windows/dxil/`, which made the shaders in `windows/prebuilt/fsr4-overrides/`,
   are adapted from it. See `windows/prebuilt/NOTICE.md` in the repository.
+- **FidelityFX Super Resolution 1** (its sharpening, RCAS), Copyright (c) Advanced Micro Devices, Inc., MIT license (text below, AMD's): `shaders/sharpen.hlsl` is a rewrite of that filter with one rule added.
 - **OptiScaler's plugin header** (`optiscaler_plugin.h`), Copyright (c) 2026 OptiScaler contributors, MIT license (text below).
 - **llvm-mingw's runtime libraries**, linked statically into the upscaler: libc++, libunwind and compiler-rt (Apache-2.0 with LLVM exceptions) and the mingw-w64 runtime (Zope Public License 2.1 and
   public domain), <https://github.com/mstorsjo/llvm-mingw>.

@@ -20,6 +20,8 @@ for nl in "" NL; do n=${nl:+-D NL}      # NL: non-linear color input (color used
     dxc cs_6_4 F_ptd$x.dxil final.hlsl -D PT -D D5 -D HSCB -D EDGEH $n $m
     dxc cs_6_4 Fm_d5$x.dxil final.hlsl -D MOTION -D D5 -D HSCB -D EDGEH $n $m      # with the motion rules
     dxc cs_6_4 Fm_ptd$x.dxil final.hlsl -D MOTION -D PT -D D5 -D HSCB -D EDGEH $n $m
+    dxc cs_6_4 Fd_d5$x.dxil final.hlsl -D FINE -D MOTION -D D5 -D HSCB -D EDGEH $n $m      # with the detail rules too
+    dxc cs_6_4 Fd_ptd$x.dxil final.hlsl -D FINE -D MOTION -D PT -D D5 -D HSCB -D EDGEH $n $m
     dxc cs_6_4 F_fast$x.dxil final_up.hlsl -D FAST -D HSCB -D EDGEH $n $m
     dxc cs_6_4 F$x.dxil final_up.hlsl -D HSCB -D EDGEH $n $m
     dxc cs_6_4 Fk_d5$x.dxil final_skipped.hlsl -D D5 $K $n $m
@@ -27,6 +29,8 @@ for nl in "" NL; do n=${nl:+-D NL}      # NL: non-linear color input (color used
   done
 done
 dxc cs_6_4 MD.dxil motion_depth.hlsl      # what the motion rules compare the history with
+dxc cs_6_4 SH_in.dxil sharpen.hlsl      # sharpening with LoneDots (input exposure / auto exposure)
+dxc cs_6_4 SH_ae.dxil sharpen.hlsl -D AE
 dxc cs_6_4 MVD.dxil motion_display.hlsl      # display-resolution motion -> render-size motion
 dxc cs_6_4 MVJ.dxil motion_jitter.hlsl       # jitter-cancelled motion -> the motion the passes expect
 dxc cs_6_4 FW_d5.dxil features_skipped.hlsl -D D5 -D UF -D UFF

@@ -22,6 +22,9 @@ Texture2D<float> tMask : register(t10);      // (2026-12-03) the uncovered mask 
 cbuffer CB : register(b1) { float4 c0, c1, c2, c3; uint4 c4; float4 c5; float4 c6, c7, c8;
 #ifdef MOTION
   float4 mr, md, me;      // motion rules, 0 = off: ThinHistory, Uncovered, LineLock, Steady; md = last frame's render size, whether its depth and line counters are there, Outlines; me.x = sharpening follows (it takes uOut tone-mapped); me.yz = last render size / output size. Green stands for brightness throughout (about 1 us per instruction at 4K)
+#ifdef FINE
+  float4 fn;      // detail rules, 0 = off: FineHistory, Renew (how many shares more), Trust (in the network's units)
+#endif
 #endif
 };      // FSR 4's frame constants; c4 = out w, out h, reset, render w; c5 = asuint(render h), pre exposure, previous pre exposure, 0; c8 = own (inverted depth)
 static const float G = -3.2654933929443359375;
@@ -68,7 +71,7 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
   float e1 = exp2(q.x), e2 = exp2(-q.x), A = 2.0 / (exp2(-q.y) + 1.0), B = 2.0 / (exp2(-q.z) + 1.0), al = 1.0 / (exp2(-q.w) + 1.0), rho = ((e1 - e2) / (e2 + e1)) * 2.0 * A * B, A2 = A * A, B2 = B * B;
   int2 r = int2(round(j)), f0 = int2(floor(j)), mx = RDi - 1; float3 cs = 0.0, fs = 0.0, lo_ = 1e9, hi_ = -1e9; float cw = 0.0, fw = 0.0, wm = 0.0; float2 IS = OUTS / REN;
 #ifdef MOTION
-  float ln = 0.0, miss = 0.0, lock = 0.0, dt = 0.0;
+  float ln = 0.0, miss = 0.0, lock = 0.0, dt = 0.0, fr = 0.0;
 #endif
 #ifdef QW
   // (2026-12-05) QW: the 9 tap weights from per-row / per-column terms (computed once), the 2x2 weights separable (exp2(a) * exp2(b)); same kernel, last-bit rounding differs
@@ -125,6 +128,10 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
 #if defined(EDGEH)
     { float2 hpS = clamp(hp, 0.0, OUTS - 1.0);      // (12-04, dark edge line) history just off-screen: the nearest edge history, as the AMD prepass clamps (was black)
       float2 u = hpS + 0.5, fl = floor(u - 0.5), cp = fl + 0.5, qq = u - cp, hh = qq * 0.5, q2 = qq * qq, q15 = qq * 1.5, w0 = ((1.0 - hh) * qq - 0.5) * qq, w2 = ((2.0 - q15) * qq + 0.5) * qq, w3 = (hh - 0.5) * q2, w12 = ((q15 - 2.5) * q2 + 1.0) + w2;
+#ifdef FINE
+      // FineHistory: six samples per axis (Lagrange weights) instead of four, so that reading the history between its pixels, frame after frame, wears less detail away
+      float2 wa = 0.0, wz = 0.0; if (fn.x > 0.0) { float2 pq = q2 - qq, rq = pq - 2.0, sq = pq - 6.0; wa = pq * rq * (qq - 3.0) / -120.0; wz = pq * rq * (qq + 2.0) / 120.0; w0 = pq * sq * (qq - 2.0) / 24.0; w2 = rq * sq * qq / 12.0; w3 = pq * sq * (qq + 1.0) / -24.0; w12 = rq * sq * (qq - 1.0) / -12.0 + w2; }
+#endif
 #else
     if (inside) {
       float2 u = hp + 0.5, fl = floor(u - 0.5), cp = fl + 0.5, qq = u - cp, hh = qq * 0.5, q2 = qq * qq, q15 = qq * 1.5, w0 = ((1.0 - hh) * qq - 0.5) * qq, w2 = ((2.0 - q15) * qq + 0.5) * qq, w3 = (hh - 0.5) * q2, w12 = ((q15 - 2.5) * q2 + 1.0) + w2;
@@ -149,9 +156,19 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
       #else
 #ifdef MOTION
       float4 t4 = tHist.SampleLevel(smp, float2(u1.x, u1.y), 0.0); la = t4.a; float3 tc = t4.rgb, tl = T(u0.x, u1.y), tr = T(u3.x, u1.y), tt = T(u1.x, u0.y), tb = T(u1.x, u3.y);
-      { float wc = w12.x * w12.y, wl = w0.x * w12.y, wr = w3.x * w12.y, wt = w12.x * w0.y, wb = w12.x * w3.y; hc = (tc * wc + tl * wl + tr * wr + tt * wt + tb * wb) / (w12.x + w12.y - wc); }      // the five weights' sum: each axis' weights add up to 1
+      { float wc = w12.x * w12.y, wl = w0.x * w12.y, wr = w3.x * w12.y, wt = w12.x * w0.y, wb = w12.x * w3.y; hc = (tc * wc + tl * wl + tr * wr + tt * wt + tb * wb) / (w12.x + w12.y - wc);
+#ifdef FINE
+        [branch] if (fn.x > 0.0) { float2 ua = (fl - 1.5) / OUTS, uz = (fl + 3.5) / OUTS; hc += (T(ua.x, u1.y) * (wa.x * w12.y) + T(uz.x, u1.y) * (wz.x * w12.y) + T(u1.x, ua.y) * (wa.y * w12.x) + T(u1.x, uz.y) * (wz.y * w12.x)) / (w12.x + w12.y - wc); }
+#endif
+      }      // the five weights' sum: each axis' weights add up to 1
       // a line in the history: its middle stands out from both sides (the taps lie 1 to 2 pixels away)
-      side = float4(tl.g, tr.g, tt.g, tb.g); { float4 x = tc.g - side; dt = clamp((x.x + x.y + x.z + x.w) * (qq.x - q2.x + qq.y - q2.y) * 0.03, -0.1, 0.1); ln = saturate((max(x.x * x.y > 0.0 ? min(abs(x.x), abs(x.y)) : 0.0, x.z * x.w > 0.0 ? min(abs(x.z), abs(x.w)) : 0.0) - 0.02) * 40.0); }
+      side = float4(tl.g, tr.g, tt.g, tb.g); { float4 x = tc.g - side; dt = clamp((x.x + x.y + x.z + x.w) * (qq.x - q2.x + qq.y - q2.y) * 0.03, -0.1, 0.1);
+#ifdef FINE
+        fr = qq.x - q2.x + qq.y - q2.y;      // how far between the pixels: 0 on whole pixels, 0.5 in the middle of four
+        // a dot in the history (it stands out from all four sides) wears away about as it did with four samples; faint ones are texture
+        if (fn.x > 0.0) hc -= (max(min(min(x.x, x.y), min(x.z, x.w)) - 0.01, 0.0) + min(max(max(x.x, x.y), max(x.z, x.w)) + 0.01, 0.0)) * (fr * 0.5);
+#endif
+        ln = saturate((max(x.x * x.y > 0.0 ? min(abs(x.x), abs(x.y)) : 0.0, x.z * x.w > 0.0 ? min(abs(x.z), abs(x.w)) : 0.0) - 0.02) * 40.0); }
 #else
       hc = (T(u1.x, u1.y) * w12.x + T(u0.x, u1.y) * w0.x + T(u3.x, u1.y) * w3.x) * w12.y + (T(u1.x, u0.y) * w12.x + T(u0.x, u0.y) * w0.x + T(u3.x, u0.y) * w3.x) * w0.y + (T(u1.x, u3.y) * w12.x + T(u0.x, u3.y) * w0.x + T(u3.x, u3.y) * w3.x) * w3.y;
 #endif
@@ -170,6 +187,10 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
       same = !bare && v0 >= dp.y * 0.9 && v0 <= abs(dp.x) * 1.1; }
     if (bare && mr.y > 0.0) al = 0.0;      // Uncovered: no trust in a history that shows something else
     miss = max(max(h0.g - hi_.g, lo_.g - h0.g), 0.0);      // how far the history lies outside the nine new samples
+#ifdef FINE
+    // Trust: somewhat more trust than the network gives, where the last frame showed the same surface and the new samples do not contradict the history (a change of light; flat areas follow it at once, as in Steady); half as much on lines
+    if (same) al /= al + (1.0 - al) * exp2(-fn.z * (1.0 - 0.5 * ln) * saturate(1.0 - miss * 40.0) * saturate((hi_.g - lo_.g) * 20.0 - 0.84));
+#endif
     bool own = md.w > 0.0 && same && dn.x < 0.0 && v0 >= -dn.x * 0.9;
     [branch] if (own || (mr.z > 0.0 && ln > 0.0)) {
       // the history beside this place, on its four sides, agrees with the new samples or not (not after a change of light)
@@ -181,6 +202,10 @@ float3 itm(float3 v) { return max((exp2(max(v, 0.0) * 12.28870391845703125) - 1.
         if (n >= 2.0 && same && dn.x >= 0.0) al += (1.0 - al) * saturate(miss * 40.0) * ln;
         if (!bare) lock = clamp(n + (miss < 0.01 ? 1.0 : -1.0), 0.0, 3.0) / 3.0; } }
     pre = h0 * (1.0 - wm) + wm * cur;
+#ifdef FINE
+    // Renew: where the history was read between its pixels, the new samples count more, to put back what that wore away; not where they are far from the history (single bright samples) nor on lines
+    pre += (cur - h0) * (wm * fn.y * saturate(1.5 - abs(cur.g - h0.g) * 20.0) * (1.0 - ln) * saturate(fr * 10.0));
+#endif
     // ThinHistory: the clamp below only beside different motion and on broken values (infinite, or black from a NaN); elsewhere it cuts lines thinner than a sample out of the history whenever the samples miss them
     if (c6.x > 0.0 && (!same || mr.x == 0.0 || miss > 0.6 || h0.g <= 0.0) && any(abs(mv * OUTS) > 0.25)) pre = min(max(pre, lo_ - c6.x), hi_ + c6.x);
   }
