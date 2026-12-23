@@ -65,10 +65,6 @@ RX 7800 XT, AMD's FSR sample, 1080p → 4K, camera moving. PSNR is the closeness
 
 ## Download
 
-> [!NOTE]
-> The latest release, **0.0.1**, still has the project's old name, `fsr4-override`, and contains only an earlier form of what is now `medium`. Its files, folder and log lines are named after the old name too; its `INSTALL.txt` has the right steps. For the three versions,
-> [build `main` yourself](#build-it-yourself) until the next release.
-
 Get the archive for your setup from the **[releases page](https://github.com/alosarjos/filigree/releases)**:
 
 | Package | For | State |
@@ -184,7 +180,7 @@ These are synthetic scenes whose true picture is known. AMD's bars were measured
 
 - **`quality` gains the most when things move by fractions of a pixel**, as in slow pans. There it is ahead of AMD's picture.
 - **In 3D scenes AMD's picture is closer to the truth**, by 0.1 to 1.4 dB than `quality`.
-- **Against `fast`, `quality` gains up to 0.7 dB there** and loses 0.05 dB at worst. Thin things change less from frame to frame in nearly all of these scenes, but there are more specks. Until 0.0.1 the motion rules lost up to 0.5 dB while the camera walked: [how that was fixed](docs/research/2-motion.md#the-fix-for-3d-walks).
+- **Against `fast`, `quality` gains up to 0.7 dB there** and loses 0.05 dB at worst. Thin things change less from frame to frame in nearly all of these scenes, but there are more specks. In 0.0.1 the motion rules lost up to 0.5 dB while the camera walked: [how that was fixed](docs/research/2-motion.md#the-fix-for-3d-walks).
 
 **What the rules cost.** With `medium` and `quality`, the picture is slightly too bright right after a sudden drop of light (0.56 and 0.56 levels of 255, 0.31 without rules), and dark wires that move against their background flicker less but end up
 a little further from the true picture.

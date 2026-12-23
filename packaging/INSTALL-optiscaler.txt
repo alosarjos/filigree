@@ -29,7 +29,7 @@ C. ASI plugin (OptiScaler builds that let plugins register an upscaler): copy cy
 VERSIONS
 One build holds three versions; "Preset" in cyboman-fsr4.ini picks one (it is not the game's own quality mode):
   quality  the default: sharper, and thin detail is steadier in motion
-  medium   steadier thin detail in motion, without the extra sharpness (what fsr4-override 0.0.1 was)
+  medium   steadier thin detail in motion, without the extra sharpness (the rules of fsr4-override 0.0.1, improved)
   fast     cyboman's beta 3 as it is, with faster model passes
 Restart the game after a change.
 
