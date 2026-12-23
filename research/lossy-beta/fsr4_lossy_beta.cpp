@@ -33,6 +33,7 @@
 #define XFMT DXGI_FORMAT_R16G16B16A16_FLOAT
 #endif
 // SPDX-License-Identifier: GPL-2.0-or-later
+// Modified for fsr4-override by alosarjos, 2026-12-12 (version descriptors) and 2026-12-22 (motion rules); see NOTICE.md.
 // FSR 4 lossy BETA (render grid): AMD's own FSR 4.1.2 / 4.1.2 Lite network run on a smaller grid, with a full-size final pass of our own. LOSSY: this is not AMD's picture.
 //
 // BETA, NOT RECOMMENDED TO BUILD ON. Developers: please do not base other projects on this beta (code, shaders, weights, file layout, settings or names).
