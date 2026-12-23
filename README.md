@@ -26,7 +26,7 @@ It is for people with an RDNA 3 card who play **single-player** games and would 
 
 Measured on an RX 7800 XT in AMD's FSR sample, 1080p → 4K, camera moving:
 
-| | |
+| Result | In numbers |
 |---|---|
 | **−53 %** upscaler time | 1.99 ms a frame instead of 4.21 ms with AMD's FSR 4.1.2 |
 | **+33 %** frame rate | 146.5 FPS instead of 110.0 |
@@ -100,7 +100,7 @@ To uninstall, remove the `WINE_FFX_PROVIDER` line and the folder.
 <br>
 
 The DLL is the tested one without its version data, and these are the steps of cyboman's beta 3. You need a current [nightly of OptiScaler](https://github.com/optiscaler/OptiScaler-nightly/releases), a DirectX 12
-game and a GPU with shader model 6.6. Remove cyboman's own beta first, since the file names are the same, and use **one** of these:
+game, a GPU with shader model 6.6 and the Microsoft Visual C++ runtime (2015-2022, x64; most games install it). Remove cyboman's own beta first, since the file names are the same, and use **one** of these:
 
 | Way | Steps |
 |---|---|
@@ -161,7 +161,7 @@ They are on by default. Each one has a key in `cyboman-fsr4.ini` (`1` = on, `0` 
 | `ThinHistory` | A line thinner than a sample stays in the history when the new samples miss it |
 | `Uncovered` | An area that a moving object has just uncovered starts afresh, without the object's trail |
 | `LineLock` | A line seen on two frames or more is kept while the samples miss it |
-| `Steady` | A change is shown one frame later, so flashes of a single frame never appear. Also a strength: `0.5` is half |
+| `Steady` | In areas with detail, a change is shown one frame later, which holds back most flashes of a single frame. Also a strength: `0.5` is half |
 | `Outlines` | Thin things that move against their background, such as cables on the sky, keep their own history |
 
 With all five at `0` the picture is bit for bit cyboman's beta 3. The rules need `Skip=0`, the default. The other settings are cyboman's and are explained in the file.

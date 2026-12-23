@@ -56,7 +56,7 @@ history shows at a place, instead of having to guess it from colors.
 | `ThinHistory` | Limits the history only next to something with a different motion and on broken values, not everywhere something moves |
 | `Uncovered` | If last frame's depth says that something nearer stood at the place the history comes from, that history is not trusted |
 | `LineLock` | Counts for how many frames a line has been seen, in the history's spare fourth channel. After two it is kept while the samples miss it |
-| `Steady` | The picture takes the new samples one frame later than the history does, so what the next frame would take back is never shown. It also gives back the detail lost by reading the history between its pixels. Flat areas are left out, so that they follow the light at once |
+| `Steady` | The picture takes the new samples one frame later than the history does, so what the next frame would take back is mostly not shown. It also gives back the detail lost by reading the history between its pixels. Flat areas are left out, so that they follow the light at once |
 | `Outlines` | If a nearer thing with its own motion lies beside the pixel, and last frame's depth shows it where that motion comes from, the pixel follows the thing's motion. The history is then trusted by at least 0.7, if the light agrees |
 
 With sharpening on, the sharpening pass used to read the history, which undid any rule that shows something other than what it stores. It now reads a picture of its own.

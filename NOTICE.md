@@ -4,7 +4,8 @@ fsr4-override is an **unofficial, modified build of [cyboman's FSR 4 beta 3](htt
 AMD, OptiScaler or the Proton Wineland project. Please report its bugs in [this repository](https://github.com/alosarjos/fsr4-override/issues), not to them.
 
 The code of this project is under the **GNU General Public License, version 2 or later** (`LICENSE`, or `LICENSE.txt` in the release archives), like the project it
-derives from. The complete source of every release is the tag of the same version in <https://github.com/alosarjos/fsr4-override>, with the scripts that build it.
+derives from. The source of the upscaler in every release, with the scripts that build it, is the tag of the same version in <https://github.com/alosarjos/fsr4-override>. The parts whose source is
+elsewhere, or that their author published only in compiled form, are listed under "Where the rest of the source is".
 
 ## Files in the release archives
 
@@ -38,7 +39,7 @@ The version name the DLL reports is still cyboman's, `4.1.2-beta3-cyboman`. This
 ## Third-party parts
 
 - **cyboman** (zgauthier2000), GPL-2.0-or-later: everything in `research/lossy-beta/` and `windows/` except as noted, including CyboCap's capture code (`beta2/capture.inc`,
-  and `beta2/gpupack_dxil.h`, a compiled shader whose source is in the author's CyboCap project).
+  and `beta2/gpupack_dxil.h`, its compiled shader).
 - **The prepass.** cyboman's source tree does not contain the four compiled prepass shaders `ourpre_0x0`, `0x8`, `0x20` and `0x28` (`.dxil`). `scripts/extract-ourpre.py` copies them out of the
   DLL of cyboman's release, unchanged.
 - **bbport** ([deadinside28/bloodborne_pc](https://github.com/deadinside28/bloodborne_pc)), GPL-2.0-or-later: the scripts in `windows/dxil/`, which made the shaders in `windows/prebuilt/fsr4-overrides/`,
@@ -46,6 +47,17 @@ The version name the DLL reports is still cyboman's, `4.1.2-beta3-cyboman`. This
 - **OptiScaler's plugin header** (`optiscaler_plugin.h`), Copyright (c) 2026 OptiScaler contributors, MIT license (text below).
 - **llvm-mingw's runtime libraries**, linked statically into the upscaler: libc++, libunwind and compiler-rt (Apache-2.0 with LLVM exceptions) and the mingw-w64 runtime (Zope Public License 2.1 and
   public domain), <https://github.com/mstorsjo/llvm-mingw>.
+
+## Where the rest of the source is
+
+These parts are cyboman's, unchanged, and their source is not in this repository:
+
+| Part | Source |
+|---|---|
+| `_exact*` DLLs | [`dll/`](https://github.com/zgauthier2000/fsr4-shader-performance-overrides/tree/7f6b85189d37c462a7db14bc7c1f3f3f36d1987b/dll) (patches AMD's DLL) and [`windows/dxil/`](https://github.com/zgauthier2000/fsr4-shader-performance-overrides/tree/7f6b85189d37c462a7db14bc7c1f3f3f36d1987b/windows/dxil) (makes the shaders) in cyboman's repository |
+| `_lite` DLL | cyboman's [`dll/README.md`](https://github.com/zgauthier2000/fsr4-shader-performance-overrides/tree/7f6b85189d37c462a7db14bc7c1f3f3f36d1987b/dll/README.md) says that the tools that build the Lite DLLs are not published yet |
+| `beta2/gpupack_dxil.h` | [`src/shaders/gpupack.hlsl`](https://github.com/zgauthier2000/cybocap/blob/376174ce50933189a66fe11a56d212d30cf7dab6/src/shaders/gpupack.hlsl) in CyboCap |
+| The four `ourpre_*` prepass shaders | Published by cyboman in compiled form only |
 
 ## AMD's parts
 

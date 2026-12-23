@@ -91,9 +91,11 @@ changed 30 to 45 % less from frame to frame in five of them, and 8 % less in a f
 
 ## What the motion rules cost
 
-| | Mode | Beta 3 | fsr4-override |
+"Without the rules" is the same source before they were added. Its picture is bit-identical to beta 3.
+
+| | Mode | Without the rules | fsr4-override |
 |---|---|--:|--:|
-| Harness time at 4K, against the same build without the rules | Performance | 1.872 ms | 1.968 ms |
+| Harness time at 4K | Performance | 1.872 ms | 1.968 ms |
 | First frame after a sudden drop of light: too bright by (of 255) | Performance | 0.314 | 0.560 |
 | Lag behind a fade in a pan, mid gray (frames) | Balanced | 1.322 | 1.382 |
 | Dark wires with their own motion: error (of 255) | Performance | 57.34 | 59.42 |
@@ -103,7 +105,7 @@ changed 30 to 45 % less from frame to frame in five of them, and 8 % less in a f
 These are the main things that got worse, each in the mode where it got worse most. Also:
 
 - In the sample the rules take detail from 0.608 to 0.603.
-- In four of the six CONTROL recordings there are 9 to 30 % more isolated specks (single pixels far from what the samples and the history show). In the two with the most specks there are 53 and 23 % fewer.
+- In four of the six CONTROL recordings there are 9 to 30 % more isolated specks (single pixels far from what the samples and the history show). In the other two there are 53 and 23 % fewer.
 
 **By eye:** in play, the author found the build similar to the one without the rules, and later "perhaps a bit smoother". The gain is measurable, but don't expect a dramatic difference.
 

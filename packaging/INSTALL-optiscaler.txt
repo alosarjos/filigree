@@ -12,7 +12,8 @@ Lossy: the picture is not AMD's. Beta: it can crash or flicker, and behaves diff
 
 NEEDS
 - OptiScaler, a current nightly build: https://github.com/optiscaler/OptiScaler-nightly/releases
-- Windows 10 / 11 or Proton, a DirectX 12 game, a GPU with shader model 6.6.
+- Windows 10 / 11 or Proton, a DirectX 12 game, a GPU with shader model 6.6, and the Microsoft Visual C++
+  runtime (2015-2022, x64; most games install it).
 
 INSTALL (use ONE of A, B or C, and remove cyboman's own beta first: the file names are the same)
 A. Custom upscaler folder (OptiScaler builds with custom folders; nothing is replaced):
