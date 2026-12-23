@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
-<title>Quality against upscaler time for seven FSR 4 variants</title>
+<title>Quality against upscaler time for nine FSR 4 variants</title>
 <text x="20" y="30" font-size="17" fill="#f0f6fc" text-anchor="start" font-weight="600">What the speed costs</text>
 <text x="20" y="51" font-size="13" fill="#9198a1" text-anchor="start" font-weight="400">picture against native 4K anti-aliasing, camera moving; up and to the left is better</text>
 <text x="20" y="86" font-size="13" fill="#f0f6fc" text-anchor="start" font-weight="600">PSNR (dB)</text>
@@ -27,20 +27,22 @@
 <text x="349.67" y="362" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">4</text>
 <text x="408.0" y="362" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">4.5</text>
 <text x="233.0" y="382" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400">upscaler time (ms)</text>
-<text x="374.17" y="133.14" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">AMD 4.1.2 (official)</text>
-<text x="263.33" y="165.14" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">cyboman exact</text>
-<text x="121.67" y="207.43" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">cyboman beta 3</text>
-<text x="291.33" y="112.57" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4+</text>
-<text x="180.0" y="284.57" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4-</text>
-<text x="129.83" y="320.57" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4- Lite</text>
-<text x="125.17" y="186.86" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">fsr4-override</text>
-<circle cx="374.17" cy="145.14" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
-<circle cx="263.33" cy="145.14" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
-<circle cx="111.67" cy="203.43" r="5.5" fill="#8b8ff8" stroke="#0d1117" stroke-width="1.5"/>
-<circle cx="291.33" cy="124.57" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
-<circle cx="170.0" cy="280.57" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
-<circle cx="119.83" cy="316.57" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
-<circle cx="115.17" cy="182.86" r="7" fill="#2dd4bf" stroke="#0d1117" stroke-width="1.5"/>
+<text x="374.17" y="134.86" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">AMD 4.1.2 (official)</text>
+<text x="264.5" y="166.14" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">cyboman exact</text>
+<text x="291.33" y="114.29" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4+</text>
+<text x="182.17" y="284.57" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4-</text>
+<text x="129.67" y="322.29" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4- Lite</text>
+<text x="103.83" y="224.43" font-size="12" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">fast (= beta 3)</text>
+<text x="126.17" y="186.86" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">medium</text>
+<text x="135.5" y="137.14" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Filigree quality</text>
+<circle cx="374.17" cy="146.86" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="264.5" cy="145.14" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="291.33" cy="126.29" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="171.17" cy="280.57" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="118.67" cy="318.29" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="105.83" cy="203.43" r="7" fill="#8b8ff8" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="115.17" cy="182.86" r="7" fill="#38bdf8" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="124.5" cy="133.14" r="7" fill="#2dd4bf" stroke="#0d1117" stroke-width="1.5"/>
 <text x="445" y="86" font-size="13" fill="#f0f6fc" text-anchor="start" font-weight="600">Fine detail kept (1 = as sharp as native)</text>
 <line x1="483" y1="344.0" x2="833" y2="344.0" stroke="#3d444d" stroke-width="1" opacity="0.6"/>
 <text x="475" y="348.0" font-size="11" fill="#9198a1" text-anchor="end" font-weight="400">0.5</text>
@@ -61,17 +63,19 @@
 <text x="833.0" y="362" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400">4.5</text>
 <text x="658.0" y="382" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400">upscaler time (ms)</text>
 <text x="799.17" y="138.8" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">AMD 4.1.2 (official)</text>
-<text x="688.33" y="138.8" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">cyboman exact</text>
-<text x="532.67" y="268.2" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">cyboman beta 3</text>
-<text x="716.33" y="194.8" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4+</text>
-<text x="605.0" y="306.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4-</text>
-<text x="554.83" y="331.2" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4- Lite</text>
-<text x="552.17" y="286.2" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">fsr4-override</text>
+<text x="689.5" y="138.8" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">cyboman exact</text>
+<text x="716.33" y="194.6" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4+</text>
+<text x="607.17" y="306.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4-</text>
+<text x="554.67" y="330.6" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4- Lite</text>
+<text x="522.83" y="267.2" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">fast (= beta 3)</text>
+<text x="551.17" y="290.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">medium</text>
+<text x="560.5" y="219.6" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Filigree quality</text>
 <circle cx="799.17" cy="150.8" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
-<circle cx="688.33" cy="150.8" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
-<circle cx="536.67" cy="279.2" r="5.5" fill="#8b8ff8" stroke="#0d1117" stroke-width="1.5"/>
-<circle cx="716.33" cy="174.8" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
-<circle cx="595.0" cy="302.0" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
-<circle cx="544.83" cy="327.2" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
-<circle cx="540.17" cy="282.2" r="7" fill="#2dd4bf" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="689.5" cy="150.8" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="716.33" cy="173.6" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="596.17" cy="302.0" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="543.67" cy="326.6" r="5.5" fill="#66707b" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="530.83" cy="279.2" r="7" fill="#8b8ff8" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="540.17" cy="281.0" r="7" fill="#38bdf8" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="549.5" cy="215.6" r="7" fill="#2dd4bf" stroke="#0d1117" stroke-width="1.5"/>
 </svg>

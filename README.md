@@ -1,48 +1,75 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/banner-dark.svg">
-    <img alt="fsr4-override: faster than AMD's FSR 4.1.2 on an RX 7800 XT, steadier in motion than the beta it is built on" src="docs/img/banner-light.svg" width="100%">
+    <img alt="Filigree: FSR 4 at half the cost on an RX 7800 XT, with rules that keep thin detail in the picture" src="docs/img/banner-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/alosarjos/fsr4-override/releases"><img alt="Release" src="https://img.shields.io/github/v/release/alosarjos/fsr4-override?include_prereleases&label=release&color=0d9488"></a>
-  <a href="https://github.com/alosarjos/fsr4-override/actions/workflows/build.yml"><img alt="Build" src="https://github.com/alosarjos/fsr4-override/actions/workflows/build.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/alosarjos/filigree/releases"><img alt="Release" src="https://img.shields.io/github/v/release/alosarjos/filigree?include_prereleases&label=release&color=0d9488"></a>
+  <a href="https://github.com/alosarjos/filigree/actions/workflows/build.yml"><img alt="Build" src="https://github.com/alosarjos/filigree/actions/workflows/build.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-6366f1"></a>
   <img alt="Tested on RX 7800 XT, Linux" src="https://img.shields.io/badge/tested%20on-RX%207800%20XT%20%C2%B7%20Linux-59636e">
 </p>
 
-A replacement upscaler DLL for DirectX 12 games with FSR 4. It runs FSR 4.1.2's larger model on a coarser grid, so it costs about half as much as AMD's own DLL on a Radeon RX 7800 XT, and it adds
-five **motion rules** that keep wires, railings and other thin detail from flickering when the camera moves.
+<p align="center">
+  <a href="#three-versions">Versions</a> · <a href="#see-the-difference">Pictures</a> · <a href="#download">Download</a> · <a href="#how-it-compares">Numbers</a> · <a href="#the-nine-rules">Rules</a> · <a href="docs/README.md">Documentation</a>
+</p>
 
-It is for people with an RDNA 3 card who play **single-player** games and would trade a little sharpness for frame rate.
+**Filigree is a replacement upscaler DLL for DirectX 12 games with FSR 4.** It runs AMD's FSR 4.1.2 network on a coarser grid, so it takes about half the time of AMD's own DLL on a Radeon RX 7800 XT. Nine **rules** in its last pass then win back
+much of what the coarser grid loses: wires and railings that flicker, and fine texture that blurs when the camera moves.
+
+It is for people with an RDNA 3 card who play **single-player** games and want more frames without giving up thin detail.
 
 > [!IMPORTANT]
-> This is an **unofficial, modified build of [cyboman's FSR 4 beta 3](https://github.com/zgauthier2000/fsr4-shader-performance-overrides)**. The upscaler is cyboman's work; this project adds the motion
-> rules, one compatibility fix and a small speed-up. cyboman asks that no other project be based on the beta while it is still changing, so please don't take problems with this build there:
-> [report them here](https://github.com/alosarjos/fsr4-override/issues).
+> This is an **unofficial, modified build of [cyboman's FSR 4 beta 3](https://github.com/zgauthier2000/fsr4-shader-performance-overrides)**. The upscaler is cyboman's work; this project adds the rules, one compatibility fix and a small
+> speed-up. cyboman asks that no other project be based on the beta while it is still changing, so please don't take problems with this build there: [report them here](https://github.com/alosarjos/filigree/issues).
 
-## At a glance
+## Three versions
 
-Measured on an RX 7800 XT in AMD's FSR sample, 1080p → 4K, camera moving:
+One DLL holds all three. Pick one with `Preset` in `cyboman-fsr4.ini`:
 
-| Result | In numbers |
-|---|---|
-| **−53 %** upscaler time | 1.99 ms a frame instead of 4.21 ms with AMD's FSR 4.1.2 |
-| **+33 %** frame rate | 146.5 FPS instead of 110.0 |
-| **−83 %** flicker on thin wires | in a slow pan, against cyboman's beta 3 (synthetic scene) |
-| **The price: a softer picture** | 0.603 of native's fine detail instead of 0.822 with AMD's, 35.74 dB instead of 35.96 dB |
+| `Preset` | What it does | Upscaler | FPS | PSNR | Fine detail |
+|---|---|--:|--:|--:|--:|
+| `fast` | No rules: the picture of cyboman's beta 3, bit for bit | 1.91 ms | 148.4 | 35.62 dB | 0.608 |
+| `medium` | Five **motion rules**: thin detail holds still when things move | 1.99 ms | 146.7 | 35.74 dB | 0.605 |
+| **`quality`** (default) | The motion rules and four **detail rules**: sharper as well | **2.07 ms** | **144.9** | **36.03 dB** | **0.714** |
+| *AMD FSR 4.1.2, to compare* | *The official DLL* | *4.21 ms* | *110.3* | *35.95 dB* | *0.822* |
+
+RX 7800 XT, AMD's FSR sample, 1080p → 4K, camera moving. PSNR is the closeness to native 4K, fine detail is the sharpness left (1 = native).
+
+**In short:** `quality` takes 51 % less upscaler time than AMD's FSR 4.1.2 and gives 31 % more frames. In this scene it is as close to native 4K as AMD's picture, though not as sharp. In 3D scenes with a known true picture AMD's is still the better one, and while the camera walks even `fast` is a little closer to it than `medium` and `quality`: there the rules trade some accuracy for steadiness.
+
+## See the difference
+
+**Texture, camera moving.** AMD's FSR sample, 1080p → 4K, enlarged four times without smoothing. Look at the small pits in the stone and the rows in the red cloth.
+
+![The same three places with medium, quality, AMD 4.1.2 and native 4K. The pits in the stone and the rows in the cloth are clearer with quality than with medium](docs/img/crops-sample.png)
+
+**Thin wires in a slow pan.** Eight frames in a row, slowed down. The crop follows the camera, so a perfect upscaler would show a still picture.
+
+![Animation: with fast the wires break up and blink, with medium and quality they stay whole, as with AMD 4.1.2 and in the true picture](docs/img/wires.gif)
+
+**A 3D scene with a known true picture.** The camera walks forward past wire mesh, leaves and stone. In scenes like this one `medium` and `quality` are nearly alike, AMD's stone has a little more texture, and no version draws the whole mesh.
+
+![One frame of the 3D scene, and two enlarged places of it for medium, quality, AMD 4.1.2 and the true picture](docs/img/scene3d.png)
+
+*Pictures: stills from AMD's FSR sample, which shows Intel's [Sponza](https://www.intel.com/content/www/us/en/developer/topic-technology/graphics-processing-research/samples.html) by Frank Meinl and others, 2022, and synthetic scenes made with its textures. In those, AMD's picture comes from cyboman's `exact`, which gives the same one.*
 
 ## Before you use it
 
 - **Never in online games or games with anti-cheat.** Modified game files can get your account banned.
 - **It is lossy.** The picture is not AMD's. For AMD's exact picture at a better speed, use cyboman's [`exact` build](https://github.com/zgauthier2000/fsr4-shader-performance-overrides).
-- **It is a beta of a beta.** It can crash or flicker, and it behaves differently from game to game.
+- **It is a beta of a beta.** It can crash or flicker, and it behaves differently from game to game. If something looks wrong, try `Preset=medium` or `fast`.
 - **Tested on one computer:** an RX 7800 XT under Linux with Proton Wineland. Windows, other cards and OptiScaler are untested.
 
 ## Download
 
-Get the archive for your setup from the **[releases page](https://github.com/alosarjos/fsr4-override/releases)**:
+> [!NOTE]
+> The latest release, **0.0.1**, still has the project's old name, `fsr4-override`, and contains only what is now `medium`. Its files, folder and log lines are named after the old name too; its `INSTALL.txt` has the right steps. For the three versions,
+> [build `main` yourself](#build-it-yourself) until the next release.
+
+Get the archive for your setup from the **[releases page](https://github.com/alosarjos/filigree/releases)**:
 
 | Package | For | State |
 |---|---|---|
@@ -60,25 +87,27 @@ You need [Proton Wineland](https://github.com/nanomatters/proton-salkim) **20261
 
 1. Extract the archive and keep its files together:
    ```sh
-   tar -C ~/.local/share -xf fsr4-override-*-proton-wineland.tar.xz
+   tar -C ~/.local/share -xf filigree-*-proton-wineland.tar.xz
    ```
 2. Put the folder's absolute path in `~/.config/proton/config.ini` (`~` does not work there):
    ```ini
    [global]
-   WINE_FFX_PROVIDER = /home/YOU/.local/share/fsr4-override
+   WINE_FFX_PROVIDER = /home/YOU/.local/share/filigree
 
    ; leave a game out: its Steam app id instead of APPID, and an empty value
    [steam:APPID]
    WINE_FFX_PROVIDER =
    ```
-   For a single game, use its launch options instead: `WINE_FFX_PROVIDER=/home/YOU/.local/share/fsr4-override %command%`
+   For a single game, use its launch options instead: `WINE_FFX_PROVIDER=/home/YOU/.local/share/filigree %command%`
 3. Start the game and turn on FSR 4 in its settings.
+
+**Another version for one game.** Copy the folder, set `Preset` in the copy's `cyboman-fsr4.ini`, and point that game's section or launch options to the copy.
 
 **Check that it runs.** The last game that loaded it writes `cyboman-fsr4.log` in that folder:
 
 | In the log | Meaning |
 |---|---|
-| `ini: motion rules: thin history 1, …` | this build is loaded, and not cyboman's own (both report the version `4.1.2-beta3-cyboman`) |
+| `Filigree: preset quality` | this build is loaded, and not cyboman's own (both report the version `4.1.2-beta3-cyboman`) |
 | `frame 1: own passes, …` | it is doing the upscaling |
 | `exact DLL runs: …` | the game uses something this build does not handle, such as sRGB or PQ input or an output above 5760x3240, so cyboman's `exact` does the work |
 | no new log | Wine kept the game's own files, see below |
@@ -114,7 +143,7 @@ game, a GPU with shader model 6.6 and the Microsoft Visual C++ runtime (2015-202
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/speed-dark.svg">
-  <img alt="Upscaler time per frame: cyboman beta 3 1.96 ms, fsr4-override 1.99, NoExcuse FSR4- Lite 2.03, NoExcuse FSR4- 2.46, cyboman exact 3.26, NoExcuse FSR4+ 3.50, AMD 4.1.2 4.21" src="docs/img/speed-light.svg" width="860">
+  <img alt="Upscaler time per frame: Filigree fast 1.91 ms, cyboman beta 3 1.97, medium 1.99, NoExcuse FSR4- Lite 2.02, quality 2.07, NoExcuse FSR4- 2.47, cyboman exact 3.27, NoExcuse FSR4+ 3.50, AMD 4.1.2 4.21" src="docs/img/speed-light.svg" width="860">
 </picture>
 
 <picture>
@@ -122,19 +151,20 @@ game, a GPU with shader model 6.6 and the Microsoft Visual C++ runtime (2015-202
   <img alt="PSNR and fine detail against upscaler time. The numbers are in the table below" src="docs/img/tradeoff-light.svg" width="860">
 </picture>
 
-| | FPS | Upscaler | PSNR | tPSNR | Detail |
-|---|--:|--:|--:|--:|--:|
-| AMD FSR 4.1.2, official (INT8) | 110.0 | 4.21 ms | 35.96 dB | 32.96 dB | 0.822 |
-| cyboman `exact` | 123.0 | 3.26 ms | 35.96 dB | 32.96 dB | 0.822 |
-| cyboman beta 3, Full model | 146.7 | 1.96 ms | 35.62 dB | 32.61 dB | 0.608 |
-| NoExcuse-SR `FSR4+` | 119.6 | 3.50 ms | 36.08 dB | 33.09 dB | 0.782 |
-| NoExcuse-SR `FSR4-` | 136.9 | 2.46 ms | 35.17 dB | 32.22 dB | 0.570 |
-| NoExcuse-SR `FSR4- Lite` | 145.8 | 2.03 ms | 34.96 dB | 32.02 dB | 0.528 |
-| **fsr4-override** | **146.5** | **1.99 ms** | **35.74 dB** | **32.77 dB** | **0.603** |
+| | FPS | Upscaler | PSNR | tPSNR | Detail | Detail error |
+|---|--:|--:|--:|--:|--:|--:|
+| AMD FSR 4.1.2, official (INT8) | 110.3 | 4.21 ms | 35.95 dB | 32.95 dB | 0.822 | 0.676 |
+| cyboman `exact` | 123.2 | 3.27 ms | 35.96 dB | 32.96 dB | 0.822 | 0.675 |
+| cyboman beta 3, Full model | 147.1 | 1.97 ms | 35.60 dB | 32.60 dB | 0.609 | 0.709 |
+| NoExcuse-SR `FSR4+` | 119.8 | 3.50 ms | 36.07 dB | 33.08 dB | 0.784 | 0.664 |
+| NoExcuse-SR `FSR4-` | 137.0 | 2.47 ms | 35.17 dB | 32.21 dB | 0.570 | 0.732 |
+| NoExcuse-SR `FSR4- Lite` | 146.1 | 2.02 ms | 34.95 dB | 32.01 dB | 0.529 | 0.748 |
+| Filigree `fast` | 148.4 | 1.91 ms | 35.62 dB | 32.61 dB | 0.608 | 0.707 |
+| Filigree `medium` | 146.7 | 1.99 ms | 35.74 dB | 32.73 dB | 0.605 | 0.695 |
+| **Filigree `quality`** | **144.9** | **2.07 ms** | **36.03 dB** | **33.04 dB** | **0.714** | **0.663** |
 
-PSNR compares each frame with a native 4K one, tPSNR compares the changes between frames, and detail is the sharpness left (1 = native). Keep in mind:
+*tPSNR* compares the changes between frames, *detail error* is how far the finest detail is from native's (0 = the same). All rows are from one session. Keep in mind:
 
-- The rows come from separate sessions. Beta 3's speed was measured ten days earlier with an older Proton, so its 0.03 ms lead is not exact.
 - The native reference uses AMD's model, which favors AMD, cyboman and this build over NoExcuse-SR.
 - One card and one scene.
 
@@ -142,50 +172,90 @@ PSNR compares each frame with a native 4K one, tPSNR compares the changes betwee
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/motion-dark.svg">
-  <img alt="Flicker and ghosting relative to cyboman beta 3 as 100, for AMD 4.1.2 and fsr4-override: wires in a slow pan 18 and 17, in a fast pan 24 and 31, fine stripes 23 and 73, railing 94 and 41, background 61 and 77, ghost outline 66 and 66" src="docs/img/motion-light.svg" width="860">
+  <img alt="Flicker and ghosting with cyboman beta 3 as 100, for medium, quality and AMD 4.1.2: wires in a slow pan 17, 17 and 18, in a fast pan 31, 31 and 24, thin lines in a sub-pixel pan 56, 46 and 64, fine stripes 73, 68 and 23, railing 41, 40 and 94, ghost outline 66, 66 and 66" src="docs/img/motion-light.svg" width="860">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/detail-dark.svg">
+  <img alt="PSNR gain over cyboman beta 3 in dB, for medium, quality and AMD 4.1.2: slow sub-pixel pan +0.13, +0.97 and +0.80, fast sub-pixel pan +0.12, +0.82 and +0.49, standing still in 3D +0.30, +0.39 and +1.78, 3D turn −0.23, −0.12 and +0.71, 3D walk −0.39, −0.30 and +0.49, 3D sprint −0.36, −0.36 and +0.67" src="docs/img/detail-light.svg" width="860">
 </picture>
 
 These are synthetic scenes whose true picture is known. AMD's bars were measured with cyboman's `exact`, which gives the same picture. NoExcuse-SR was not measured here.
 
-**What the rules cost.** Right after a sudden drop of light the picture is slightly too bright (0.56 levels of 255 instead of 0.31), fades in a pan lag up to 4.5 % longer, and dark wires that move
-against their background flicker less but end up 3.6 % further from the true picture. And numbers are not eyes: playing, I found the result similar to the same build without the rules, perhaps a bit smoother.
+- **`quality` gains the most when things move by fractions of a pixel**, as in slow pans. There it is ahead of AMD's picture.
+- **In 3D scenes AMD's picture is closer to the truth**, by 0.7 to 1.6 dB than `quality`.
+- **There the rules cut both ways.** Against `fast`, `quality` gains up to 0.5 dB when the camera stands or creeps and in most turns, and loses up to 0.4 dB when it walks, runs or tilts. Thin things change less from frame to frame in all of these scenes, but there are more specks. [Two of the motion rules cause most of it](docs/research/2-motion.md#what-these-scenes-did-not-show).
+
+**What the rules cost.** With `medium` and `quality`, the picture is slightly too bright right after a sudden drop of light (0.56 and 0.56 levels of 255, 0.31 without rules), and dark wires that move against their background flicker less but end up
+a little further from the true picture.
+
+**By eye:** playing, I found `medium` similar to the same build without the rules, perhaps a bit smoother. `quality` has not been judged in games yet.
 
 All the tables, the method and the limits are in **[docs/BENCHMARKS.md](docs/BENCHMARKS.md)**.
 
-## The five motion rules
+## The nine rules
 
-They are on by default. Each one has a key in `cyboman-fsr4.ini` (`1` = on, `0` = off); restart the game after a change.
+`Preset` turns them on in groups. Each one also has a key of its own in `cyboman-fsr4.ini` that wins over the preset: `1` = on, `0` = off, `auto` = as the preset says. Restart the game after a change.
 
-| Key | What it does |
-|---|---|
-| `ThinHistory` | A line thinner than a sample stays in the history when the new samples miss it |
-| `Uncovered` | An area that a moving object has just uncovered starts afresh, without the object's trail |
-| `LineLock` | A line seen on two frames or more is kept while the samples miss it |
-| `Steady` | In areas with detail, a change is shown one frame later, which holds back most flashes of a single frame. Also a strength: `0.5` is half |
-| `Outlines` | Thin things that move against their background, such as cables on the sky, keep their own history |
+| | Key | What it does |
+|---|---|---|
+| **Motion** | `ThinHistory` | A line thinner than a sample stays in the history when the new samples miss it |
+| | `Uncovered` | An area that a moving object has just uncovered starts afresh, without the object's trail |
+| | `LineLock` | A line seen on two frames or more is kept while the samples miss it |
+| | `Steady` | In areas with detail, a change is shown one frame later, which holds back most flashes of a single frame. Also a strength: `0.5` is half |
+| | `Outlines` | Thin things that move against their background, such as cables on the sky, keep their own history |
+| **Detail** | `FineHistory` | The old picture is read with a finer filter, so moving it by fractions of a pixel blurs it less |
+| | `Renew` | Where moving the old picture has blurred it, the new samples count more |
+| | `Trust` | The old picture counts a little more where the depth confirms that it shows the same surface |
+| | `LoneDots` | Single dots that stand out are held back before FSR's sharpening makes them stronger |
 
-With all five at `0` the picture is bit for bit cyboman's beta 3. The rules need `Skip=0`, the default. The other settings are cyboman's and are explained in the file.
+The rules need `Skip=0`, the default. The other settings are cyboman's and are explained in the file.
 
 ## How it works
+
+```mermaid
+flowchart LR
+  A["Game's frame<br/>1080p"] --> B["AMD's network<br/>on a third of the output size"]
+  H["Last picture<br/>+ its depth"] --> B
+  B -- "how far to trust the last picture,<br/>which filter for the new samples" --> C["Last pass, 4K<br/><b>the rules act here</b>"]
+  A --> C
+  H --> C
+  C --> D["Sharpening<br/><b>LoneDots</b>"] --> E["4K picture"]
+  C -. "becomes the last picture" .-> H
+```
 
 FSR 4's network never outputs a color. For each spot it says how far to trust the previous picture and which filter to use on the new samples, and a last pass blends the two at full size.
 
 - **cyboman's beta 3** runs AMD's network on a third of the output size instead of half, with its own last pass. That is where the speed comes from.
-- **The weak spot is that last pass.** It limits the old picture to the colors of the new samples wherever something moves. A wire thinner than a sample is missed on some frames, so it gets cut out of
-  the picture and comes back later: flicker.
-- **The motion rules** keep last frame's depth, so the pass knows what the old picture shows at each spot and can decide when it is safe to keep it. They cost about 0.1 ms at 4K.
+- **Flicker comes from that last pass.** It limits the old picture to the colors of the new samples wherever something moves. A wire thinner than a sample is missed on some frames, so it gets cut out of the picture and comes back later.
+  The motion rules keep last frame's depth, so the pass knows what the old picture shows and when it is safe to keep it.
+- **So does much of the blur.** The old picture is read between its pixels about ten times before a new sample fades out of it, and each read blurs a little. The detail rules lose less on each read and put back what is missing.
 
 The long version, with the measurements that led to each rule: **[docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)**.
+
+## Research
+
+Everything that was measured and tried on the way is in **[docs/research/](docs/research/README.md)**, including what failed:
+
+| | |
+|---|---|
+| [1. Speed](docs/research/1-speed.md) | Making beta 3 faster with the same picture |
+| [2. Motion](docs/research/2-motion.md) | Why thin detail flickers, and the five rules against it |
+| [3. Detail](docs/research/3-detail.md) | Sharper and closer to the reference: ten leads, four rules, and training the last layers |
+| [Test method](docs/research/test-method.md) | Scenes, metrics, pass criteria and how far to trust them |
+| [Related work](docs/research/related-work.md) | What cyboman, NoExcuse-SR, AMD and NVIDIA tried and learned |
+
+The data is in [`docs/data/`](docs/data).
 
 ## Build it yourself
 
 On Linux with `bash`, `curl`, `git`, `python3`, `tar`, `xz` and `7z`:
 
 ```sh
-git clone https://github.com/alosarjos/fsr4-override && cd fsr4-override
+git clone https://github.com/alosarjos/filigree && cd filigree
 scripts/fetch.sh            # compilers and AMD's and cyboman's files, pinned by SHA-256
 scripts/build.sh            # the DLL, in build/out/ and build/stamped/
-scripts/package.sh 0.0.1    # both archives, in dist/
+scripts/package.sh dev      # both archives, in dist/
 scripts/check-archives.sh
 ```
 
@@ -199,6 +269,7 @@ The releases are made with these scripts [on GitHub Actions](.github/workflows/b
 - **[OptiScaler](https://github.com/optiscaler/OptiScaler)**: the plugin interface.
 - **[NoExcuse-SR by versodv](https://github.com/versodv/noexcuse-sr)**: compared here. None of its code or files are used.
 - **[bbport](https://github.com/deadinside28/bloodborne_pc)**: the tools behind cyboman's rewritten model passes.
+- **[Intel Sponza](https://www.intel.com/content/www/us/en/developer/topic-technology/graphics-processing-research/samples.html)** by Frank Meinl and others, 2022: the scene in the pictures and most of the tests.
 - Ideas behind the rules: the line locks of AMD's [FSR 2](https://github.com/GPUOpen-Effects/FidelityFX-FSR2) and Brian Karis's [High Quality Temporal Supersampling](https://de45xmedrsdbp.cloudfront.net/Resources/files/TemporalAA_small-59732822.pdf).
 
 ## License

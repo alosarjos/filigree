@@ -1,7 +1,11 @@
 # How it works
 
-What FSR 4 does inside, why the light version flickers on thin detail, and what the five motion rules do about it. It comes from reading cyboman's source and from measurements on an RX 7800 XT.
-AMD has not published a description of its network, so the parts about it are what the shaders show. "4K" means 1920x1080 → 3840x2160.
+What FSR 4 does inside, why the light version flickers and blurs, and what Filigree's nine rules do about it. It comes from reading cyboman's source and from measurements on an RX 7800 XT.
+AMD has not published a description of its network, so the parts about it are what the shaders show. "4K" means 1920x1080 → 3840x2160. The experiments behind each rule
+are in the [research notes](research/README.md).
+
+**On this page:** [one frame, step by step](#one-frame-step-by-step) · [the three versions](#the-three-versions) · [why thin detail flickers](#why-thin-detail-flickers) · [the motion rules](#the-motion-rules) · [why the picture is soft](#why-the-picture-is-soft) ·
+[the detail rules](#the-detail-rules) · [what was left out](#what-was-tried-and-left-out)
 
 ## One frame, step by step
 
@@ -24,13 +28,17 @@ AMD has not published a description of its network, so the parts about it are wh
 
 **The network never outputs a color.** It only says how far to trust the old picture and which filter to use. So the final pass can be changed without retraining anything.
 
-## Where the builds differ
+## The three versions
 
 | | Network grid at 4K | Final pass |
 |---|---|---|
 | AMD 4.1.2 and cyboman's `exact` | 1920x1080 | AMD's, which never limits the history |
 | cyboman's beta 3 | 1280x720 (output / 3) | cyboman's. The history is limited to the 3x3 new samples around the pixel, ± 0.08, wherever something moves more than a quarter of a pixel |
-| fsr4-override | as beta 3 | as beta 3, plus the motion rules |
+| Filigree `fast` | 1280x720 | as beta 3 |
+| Filigree `medium` | 1280x720 | as beta 3, plus the five motion rules |
+| Filigree `quality` | 1280x720 | as beta 3, plus the motion rules and the four detail rules |
+
+All three are the same DLL. The `Preset` key picks the rules that are on, and each rule has a key of its own that wins over it. The network is AMD's in every version, with the same weights.
 
 The coarser grid is where beta 3 gets its speed. Limiting the history is the usual way to stop trails. It is also what hurts thin detail.
 
@@ -69,7 +77,47 @@ The effect of single rules at 4K, in frame-to-frame change against the same buil
 | `Uncovered` | 0 | 0 | 0 | uncovered areas +0.84 dB, ghost outline −25 % |
 | All five, final version | −83 % | −53 % | −29 % | see [BENCHMARKS.md](BENCHMARKS.md) |
 
-The rules use shaders of their own. With all five at 0, beta 3's shaders run, and the picture is bit for bit the same.
+The rules use shaders of their own. With `Preset=fast`, beta 3's shaders run, and the picture is bit for bit the same.
+
+## Why the picture is soft
+
+`medium` shows about half of the finest detail of a native picture. Three things take it away:
+
+**Reading the history between its pixels.** When something moves by a fraction of a pixel, the old picture has to be read between its pixels, which blurs it a little. A new sample stays in the history for about ten frames, so it is blurred about ten times. Beta 3 and AMD use a filter with four samples
+per axis for this. It was the largest loss found. Movement by whole pixels doesn't show it at all.
+
+**New samples come in too slowly to repair it.** At most 10 % of the nearest new sample goes into the history, however blurred that history already is.
+
+**Trust in the history is a bit too low.** The network decides it on a coarse grid. Where it hesitates, the picture takes more of the new samples, which are few and soft.
+
+Sharpening can't fix any of this. It makes the detail that is there stronger, right or wrong. Making `medium` sharper by any factor brings it less than 1 % closer to the reference.
+
+## The detail rules
+
+| Rule | How |
+|---|---|
+| `FineHistory` | Reads the history with six samples per axis (a Lagrange filter) instead of four. This keeps isolated dots alive too, so a dot that stands out from all four sides wears away on purpose |
+| `Renew` | Where the history was read between its pixels, the nearest new sample counts up to three times as much. Only if it is close to the history, and not on lines, because there the extra share turns into flicker |
+| `Trust` | Raises the trust in the history a little where last frame's depth confirms the surface, the samples don't contradict it and there is contrast. Not on lines, and not on flat areas, which have to follow the light at once |
+| `LoneDots` | A rewrite of FSR's sharpening pass with one step before it: a pixel may stand out from its four neighbours by 0.1 at most in each colour channel. It works only in games that use FSR's sharpening |
+
+What each rule does on its own, added to `medium` (AMD's sample and scenes with a known true picture, sharpening on):
+
+| | `medium` | + `FineHistory` | + `Renew` | + `Trust` | + `LoneDots` | `quality` |
+|---|--:|--:|--:|--:|--:|--:|
+| Sample: PSNR, dB | 35.73 | 35.88 | 35.85 | 35.75 | 35.73 | 36.03 |
+| Sample: detail | 0.603 | 0.655 | 0.668 | 0.595 | 0.607 | 0.712 |
+| Sample: detail error | 0.697 | 0.677 | 0.684 | 0.697 | 0.697 | 0.665 |
+| Sample: specks | 13.0 | 11.3 | 15.2 | 11.5 | 12.9 | 12.6 |
+| Slow sub-pixel pan: PSNR, dB | 29.70 | 30.48 | 29.79 | 29.68 | 29.71 | 30.61 |
+| The same with thin lines: PSNR, dB | 23.97 | 25.86 | 23.99 | 24.03 | 23.98 | 26.01 |
+| 3D walk: PSNR, dB | 28.92 | 28.96 | 28.96 | 28.91 | 28.93 | 29.01 |
+| Thin wires, slow pan: change | 3.47 | 3.47 | 3.47 | 3.44 | 3.49 | 3.46 |
+
+- `FineHistory` brings most of the gain in slow pans and on thin lines.
+- `Renew` brings as much sharpness in the sample, and more specks.
+- `Trust` sharpens nothing. It makes the picture a little steadier.
+- `LoneDots` does almost nothing by itself. It is for the other three: without it, `quality` had 13.7 specks per million in the sample instead of 12.6.
 
 ## What was tried and left out
 
@@ -81,11 +129,19 @@ The rules use shaders of their own. With all five at 0, beta 3's shaders run, an
 | 0.92 instead of 0.7 trust in `Outlines` | Cables 57 % steadier, but with over a thousand stray specks per million pixels |
 | `Outlines` in very fast turns | Rough edges, so it switches itself off above 1/60 of the picture per frame |
 | Full tests in the final pass, without the stored depth | 0.27 ms instead of 0.10 |
+| A network grid between output / 2.7 and output / 2.9 | More detail, but not closer to the reference |
+| New samples count more everywhere | Wires flicker 20 to 56 % more |
+| A sharper cubic filter for the history | Errors build up from frame to frame |
+| `LoneDots` as a pass of its own, for games without sharpening | 8 % more upscaler time |
+| Training the network's last layers for this grid | +0.09 dB, below the 0.10 dB set as the minimum. The weights stay AMD's |
+
+The full lists, with numbers: [motion](research/2-motion.md), [detail](research/3-detail.md), [speed](research/1-speed.md).
 
 ## What this can't fix
 
 - The jitter pattern, the texture detail and the quality of the motion vectors are up to the game.
 - Telling a wire from noise better than the network does would need a network trained for it.
+- In 3D scenes AMD's picture, with its finer grid, is still 0.7 to 1.6 dB closer to the truth. While the camera walks, runs or tilts there, `fast` is closer to it as well: see [what the rules cost](BENCHMARKS.md#what-the-rules-cost).
 - DLSS's transformer models look at the whole frame and at several frames. That doesn't fit in this design or its time budget.
 
 ## Sources

@@ -1,36 +1,62 @@
 {
-  "note": "Source of every number in the README, docs/BENCHMARKS.md and the charts. Method and limits: docs/BENCHMARKS.md.",
-  "sessions": {
-    "A": "2026-12-22, Proton Wineland 11.0-20261217",
-    "B": "2026-12-22, same setup as A",
-    "C": "2026-12-12, Proton Wineland 20261211-hf1; its quality values are from session A"
-  },
+  "note": "Source of the current results in the README, docs/BENCHMARKS.md and the charts. Method and limits: docs/research/test-method.md. \"amd\" in the scenes was measured with cyboman's exact, which gives the same picture.",
+  "session": "2026-12-23",
   "sample": [
-    {"id": "official", "name": "AMD FSR 4.1.2 (official, INT8)", "fps": 110.0, "ms": 4.21, "harness_4k_ms": 3.914, "harness_1440p_ms": 1.696, "psnr_db": 35.96, "tpsnr_db": 32.96, "detail": 0.822, "session": "A"},
-    {"id": "exact", "name": "cyboman exact", "fps": 123.0, "ms": 3.26, "harness_4k_ms": 3.111, "harness_1440p_ms": 1.379, "psnr_db": 35.96, "tpsnr_db": 32.96, "detail": 0.822, "session": "A"},
-    {"id": "beta3", "name": "cyboman beta 3 (Full)", "fps": 146.7, "ms": 1.96, "harness_4k_ms": 1.936, "harness_1440p_ms": 0.882, "psnr_db": 35.62, "tpsnr_db": 32.61, "detail": 0.608, "session": "C"},
-    {"id": "noexcuse-plus", "name": "NoExcuse-SR FSR4+", "fps": 119.6, "ms": 3.5, "harness_4k_ms": 3.146, "harness_1440p_ms": 1.416, "psnr_db": 36.08, "tpsnr_db": 33.09, "detail": 0.782, "session": "A"},
-    {"id": "noexcuse-minus", "name": "NoExcuse-SR FSR4-", "fps": 136.9, "ms": 2.46, "harness_4k_ms": 2.213, "harness_1440p_ms": 1.07, "psnr_db": 35.17, "tpsnr_db": 32.22, "detail": 0.57, "session": "A"},
-    {"id": "noexcuse-lite", "name": "NoExcuse-SR FSR4- Lite", "fps": 145.8, "ms": 2.03, "harness_4k_ms": 1.776, "harness_1440p_ms": 0.908, "psnr_db": 34.96, "tpsnr_db": 32.02, "detail": 0.528, "session": "A"},
-    {"id": "this", "name": "fsr4-override (this build)", "fps": 146.5, "ms": 1.99, "harness_4k_ms": 1.968, "harness_1440p_ms": 0.905, "psnr_db": 35.74, "tpsnr_db": 32.77, "detail": 0.603, "session": "B"}
+    {"id": "amd", "name": "AMD FSR 4.1.2, official (INT8)", "fps": 110.3, "ms": 4.21, "harness_4k_ms": 3.92, "harness_1440p_ms": 1.702, "psnr_db": 35.95, "tpsnr_db": 32.95, "detail": 0.822, "detail_error": 0.676, "specks": 36.5},
+    {"id": "exact", "name": "cyboman exact", "fps": 123.2, "ms": 3.27, "harness_4k_ms": 3.118, "harness_1440p_ms": 1.381, "psnr_db": 35.96, "tpsnr_db": 32.96, "detail": 0.822, "detail_error": 0.675, "specks": 35.5},
+    {"id": "beta3", "name": "cyboman beta 3, Full model", "fps": 147.1, "ms": 1.97, "harness_4k_ms": 1.938, "harness_1440p_ms": 0.879, "psnr_db": 35.6, "tpsnr_db": 32.6, "detail": 0.609, "detail_error": 0.709, "specks": 13.4},
+    {"id": "noexcuse-plus", "name": "NoExcuse-SR FSR4+", "fps": 119.8, "ms": 3.5, "harness_4k_ms": 3.183, "harness_1440p_ms": 1.419, "psnr_db": 36.07, "tpsnr_db": 33.08, "detail": 0.784, "detail_error": 0.664, "specks": 31.3},
+    {"id": "noexcuse-minus", "name": "NoExcuse-SR FSR4-", "fps": 137.0, "ms": 2.47, "harness_4k_ms": 2.217, "harness_1440p_ms": 1.069, "psnr_db": 35.17, "tpsnr_db": 32.21, "detail": 0.57, "detail_error": 0.732, "specks": 20.5},
+    {"id": "noexcuse-lite", "name": "NoExcuse-SR FSR4- Lite", "fps": 146.1, "ms": 2.02, "harness_4k_ms": 1.782, "harness_1440p_ms": 0.905, "psnr_db": 34.95, "tpsnr_db": 32.01, "detail": 0.529, "detail_error": 0.748, "specks": 9.1},
+    {"id": "fast", "name": "Filigree fast", "fps": 148.4, "ms": 1.91, "harness_4k_ms": 1.879, "harness_1440p_ms": 0.867, "psnr_db": 35.62, "tpsnr_db": 32.61, "detail": 0.608, "detail_error": 0.707, "specks": 13.4},
+    {"id": "medium", "name": "Filigree medium", "fps": 146.7, "ms": 1.99, "harness_4k_ms": 1.971, "harness_1440p_ms": 0.904, "psnr_db": 35.74, "tpsnr_db": 32.73, "detail": 0.605, "detail_error": 0.695, "specks": 13.4},
+    {"id": "quality", "name": "Filigree quality", "fps": 144.9, "ms": 2.07, "harness_4k_ms": 2.047, "harness_1440p_ms": 0.945, "psnr_db": 36.03, "tpsnr_db": 33.04, "detail": 0.714, "detail_error": 0.663, "specks": 12.9}
   ],
   "motion": [
-    {"id": "wires_slow", "name": "Thin wires, slow pan", "unit": "change", "performance": {"official": 2.94, "beta3": 16.096, "this": 2.808}, "balanced": {"official": 3.66, "beta3": 9.444, "this": 3.237}},
-    {"id": "wires_fast", "name": "Thin wires, fast pan", "unit": "change", "performance": {"official": 3.93, "beta3": 16.111, "this": 5.056}, "balanced": {"official": 4.02, "beta3": 10.604, "this": 3.832}},
-    {"id": "wires_sky", "name": "Dark wires against the sky", "unit": "change", "performance": {"official": null, "beta3": 13.895, "this": 6.519}, "balanced": {"official": null, "beta3": 9.033, "this": 4.676}},
-    {"id": "wires_own", "name": "Dark wires with their own motion", "unit": "change", "performance": {"official": 34.6, "beta3": 32.439, "this": 23.033}, "balanced": {"official": null, "beta3": 15.558, "this": 9.839}},
-    {"id": "stripes", "name": "Fine stripes", "unit": "change", "performance": {"official": 1.23, "beta3": 5.444, "this": 3.96}, "balanced": {"official": 1.62, "beta3": 3.452, "this": 2.265}},
-    {"id": "railing", "name": "Railing bars", "unit": "change", "performance": {"official": 0.581, "beta3": 0.617, "this": 0.255}, "balanced": {"official": 1.038, "beta3": 1.021, "this": 0.345}},
-    {"id": "background", "name": "Moving background", "unit": "change", "performance": {"official": 0.19, "beta3": 0.314, "this": 0.242}, "balanced": {"official": 0.212, "beta3": 0.264, "this": 0.232}},
-    {"id": "ghost", "name": "Ghost outline behind a moving object", "unit": "error", "performance": {"official": 4.05, "beta3": 6.142, "this": 4.028}, "balanced": {"official": 4.87, "beta3": 6.96, "this": 5.374}},
-    {"id": "uncovered", "name": "Areas just uncovered", "unit": "psnr_db", "performance": {"official": 33.16, "beta3": 31.822, "this": 32.587}, "balanced": {"official": 33.67, "beta3": 32.387, "this": 33.682}},
-    {"id": "brightness", "name": "Brightness of the wires (true: 199.6)", "unit": "brightness", "performance": {"official": 189.6, "beta3": 140.169, "this": 182.527}, "balanced": {"official": 191.3, "beta3": 164.99, "this": 175.952}}
+    {"id": "wires_slow", "name": "Thin wires, slow pan", "unit": "change", "performance": {"amd": 2.94, "fast": 16.096, "medium": 2.808, "quality": 2.802}, "balanced": {"amd": 3.657, "fast": 9.444, "medium": 3.237, "quality": 3.237}},
+    {"id": "wires_fast", "name": "Thin wires, fast pan", "unit": "change", "performance": {"amd": 3.925, "fast": 16.111, "medium": 5.056, "quality": 5.044}, "balanced": {"amd": 4.016, "fast": 10.604, "medium": 3.832, "quality": 3.827}},
+    {"id": "wires_sky", "name": "Dark wires against the sky", "unit": "change", "performance": {"amd": 8.838, "fast": 13.895, "medium": 6.519, "quality": 6.491}, "balanced": {"amd": 6.66, "fast": 9.033, "medium": 4.676, "quality": 4.618}},
+    {"id": "wires_own", "name": "Dark wires with their own motion", "unit": "change", "performance": {"amd": 34.557, "fast": 32.439, "medium": 23.033, "quality": 22.95}, "balanced": {"amd": 15.584, "fast": 15.558, "medium": 9.839, "quality": 9.807}},
+    {"id": "wires_sub", "name": "Thin lines, pan by fractions of a pixel", "unit": "change", "performance": {"amd": 16.964, "fast": 26.33, "medium": 14.639, "quality": 12.019}, "balanced": {"amd": 16.697, "fast": 22.404, "medium": 13.022, "quality": 9.807}},
+    {"id": "stripes", "name": "Fine stripes on a moving object", "unit": "change", "performance": {"amd": 1.227, "fast": 5.444, "medium": 3.96, "quality": 3.722}, "balanced": {"amd": 1.622, "fast": 3.452, "medium": 2.265, "quality": 2.136}},
+    {"id": "railing", "name": "Railing bars", "unit": "change", "performance": {"amd": 0.581, "fast": 0.617, "medium": 0.255, "quality": 0.249}, "balanced": {"amd": 1.038, "fast": 1.021, "medium": 0.345, "quality": 0.34}},
+    {"id": "background", "name": "Background in a pan", "unit": "change", "performance": {"amd": 0.19, "fast": 0.314, "medium": 0.242, "quality": 0.234}, "balanced": {"amd": 0.212, "fast": 0.264, "medium": 0.232, "quality": 0.225}},
+    {"id": "foliage", "name": "Foliage", "unit": "change", "performance": {"amd": 9.923, "fast": 11.165, "medium": 11.293, "quality": 11.293}, "balanced": {"amd": 8.803, "fast": 10.868, "medium": 11.022, "quality": 11.0}},
+    {"id": "ghost", "name": "Ghost outline behind a moving object", "unit": "error", "performance": {"amd": 4.053, "fast": 6.142, "medium": 4.028, "quality": 4.024}, "balanced": {"amd": 4.869, "fast": 6.96, "medium": 5.374, "quality": 5.378}},
+    {"id": "uncovered", "name": "Areas just uncovered", "unit": "psnr_db", "performance": {"amd": 33.161, "fast": 31.822, "medium": 32.587, "quality": 32.552}, "balanced": {"amd": 33.666, "fast": 32.387, "medium": 33.682, "quality": 33.673}},
+    {"id": "brightness", "name": "Brightness of the wires (true: 199.6)", "unit": "brightness", "performance": {"amd": 189.568, "fast": 140.169, "medium": 182.527, "quality": 182.273}, "balanced": {"amd": 191.292, "fast": 164.99, "medium": 175.952, "quality": 175.756}}
+  ],
+  "detail": [
+    {"scene": "perf/subslow", "name": "Slow pan, fractions of a pixel", "psnr_db": {"amd": 30.097, "fast": 29.293, "medium": 29.419, "quality": 30.267}, "detail_error": {"amd": 0.749, "fast": 0.821, "medium": 0.815, "quality": 0.749}, "detail_shown": {"amd": 0.346, "fast": 0.231, "medium": 0.244, "quality": 0.327}},
+    {"scene": "perf/subfast", "name": "Fast pan, fractions of a pixel", "psnr_db": {"amd": 31.591, "fast": 31.097, "medium": 31.214, "quality": 31.917}, "detail_error": {"amd": 0.766, "fast": 0.822, "medium": 0.813, "quality": 0.755}, "detail_shown": {"amd": 0.34, "fast": 0.247, "medium": 0.261, "quality": 0.343}},
+    {"scene": "perf/subwires", "name": "The same with thin lines", "psnr_db": {"amd": 23.865, "fast": 19.039, "medium": 23.414, "quality": 25.792}, "detail_error": {"amd": 0.524, "fast": 0.764, "medium": 0.599, "quality": 0.475}, "detail_shown": {"amd": 0.622, "fast": 0.291, "medium": 0.49, "quality": 0.667}},
+    {"scene": "perf/walk3d", "name": "3D: walk", "psnr_db": {"amd": 29.729, "fast": 29.234, "medium": 28.845, "quality": 28.931}, "detail_error": {"amd": 0.721, "fast": 0.747, "medium": 0.758, "quality": 0.745}, "detail_shown": {"amd": 0.493, "fast": 0.413, "medium": 0.397, "quality": 0.415}},
+    {"scene": "perf/turn3d", "name": "3D: turn", "psnr_db": {"amd": 31.428, "fast": 30.129, "medium": 30.555, "quality": 30.636}, "detail_error": {"amd": 0.672, "fast": 0.748, "medium": 0.731, "quality": 0.718}, "detail_shown": {"amd": 0.499, "fast": 0.365, "medium": 0.399, "quality": 0.422}},
+    {"scene": "perf/side3d", "name": "3D: sideways", "psnr_db": {"amd": 28.615, "fast": 28.359, "medium": 28.09, "quality": 28.177}, "detail_error": {"amd": 0.745, "fast": 0.767, "medium": 0.775, "quality": 0.764}, "detail_shown": {"amd": 0.474, "fast": 0.426, "medium": 0.383, "quality": 0.4}},
+    {"scene": "val/creep", "name": "New 3D: creeping", "psnr_db": {"amd": 30.725, "fast": 29.628, "medium": 29.896, "quality": 30.028}, "detail_error": {"amd": 0.67, "fast": 0.735, "medium": 0.731, "quality": 0.714}, "detail_shown": {"amd": 0.519, "fast": 0.39, "medium": 0.418, "quality": 0.445}},
+    {"scene": "val/still", "name": "New 3D: standing still", "psnr_db": {"amd": 31.656, "fast": 29.872, "medium": 30.168, "quality": 30.264}, "detail_error": {"amd": 0.637, "fast": 0.719, "medium": 0.711, "quality": 0.7}, "detail_shown": {"amd": 0.542, "fast": 0.456, "medium": 0.479, "quality": 0.493}},
+    {"scene": "val/bwalk", "name": "New 3D: fast walk", "psnr_db": {"amd": 31.368, "fast": 29.926, "medium": 29.766, "quality": 29.8}, "detail_error": {"amd": 0.587, "fast": 0.661, "medium": 0.666, "quality": 0.651}, "detail_shown": {"amd": 0.608, "fast": 0.48, "medium": 0.474, "quality": 0.49}},
+    {"scene": "val/back", "name": "New 3D: backwards", "psnr_db": {"amd": 30.61, "fast": 29.935, "medium": 29.626, "quality": 29.732}, "detail_error": {"amd": 0.727, "fast": 0.769, "medium": 0.782, "quality": 0.768}, "detail_shown": {"amd": 0.471, "fast": 0.38, "medium": 0.379, "quality": 0.401}},
+    {"scene": "val/bturn", "name": "New 3D: turn", "psnr_db": {"amd": 30.46, "fast": 29.747, "medium": 29.515, "quality": 29.629}, "detail_error": {"amd": 0.707, "fast": 0.744, "medium": 0.754, "quality": 0.74}, "detail_shown": {"amd": 0.501, "fast": 0.432, "medium": 0.41, "quality": 0.431}},
+    {"scene": "val/tilt", "name": "New 3D: tilt", "psnr_db": {"amd": 29.866, "fast": 29.397, "medium": 28.955, "quality": 29.056}, "detail_error": {"amd": 0.741, "fast": 0.769, "medium": 0.797, "quality": 0.784}, "detail_shown": {"amd": 0.468, "fast": 0.403, "medium": 0.371, "quality": 0.391}},
+    {"scene": "val/sprint", "name": "New 3D: sprint", "psnr_db": {"amd": 28.95, "fast": 28.283, "medium": 27.926, "quality": 27.922}, "detail_error": {"amd": 0.682, "fast": 0.718, "medium": 0.716, "quality": 0.708}, "detail_shown": {"amd": 0.597, "fast": 0.521, "medium": 0.481, "quality": 0.487}},
+    {"scene": "val/whip", "name": "New 3D: very fast turn", "psnr_db": {"amd": 33.331, "fast": 32.453, "medium": 32.453, "quality": 32.579}, "detail_error": {"amd": 0.672, "fast": 0.728, "medium": 0.73, "quality": 0.714}, "detail_shown": {"amd": 0.501, "fast": 0.396, "medium": 0.405, "quality": 0.434}}
   ],
   "costs": [
-    {"name": "Frame after a sudden drop of light: too bright by (of 255)", "mode": "performance", "beta3": 0.314, "this": 0.56},
-    {"name": "Lag behind a fade in a pan, mid gray (frames)", "mode": "balanced", "beta3": 1.322, "this": 1.382},
-    {"name": "Dark wires with their own motion: error (of 255)", "mode": "performance", "beta3": 57.338, "this": 59.415},
-    {"name": "Railing with the gaps between its bars: PSNR (dB)", "mode": "performance", "beta3": 36.782, "this": 36.364},
-    {"name": "Foliage flicker (of 255)", "mode": "balanced", "beta3": 10.868, "this": 11.022}
+    {"name": "Frame after a sudden drop of light: too bright by (of 255)", "mode": "performance", "amd": 0.416, "fast": 0.314, "medium": 0.56, "quality": 0.565},
+    {"name": "Lag behind a fade in a pan, mid gray (frames)", "mode": "balanced", "amd": 1.217, "fast": 1.322, "medium": 1.382, "quality": 1.398},
+    {"name": "Dark wires with their own motion: error (of 255)", "mode": "performance", "amd": 58.321, "fast": 57.338, "medium": 59.415, "quality": 59.615},
+    {"name": "Dark wires with their own motion: specks (per million)", "mode": "balanced", "amd": 351.981, "fast": 94.065, "medium": 56.087, "quality": 59.08},
+    {"name": "Railing with the gaps between its bars: PSNR (dB)", "mode": "performance", "amd": 36.743, "fast": 36.782, "medium": 36.364, "quality": 36.341},
+    {"name": "3D, camera tilts: PSNR (dB)", "mode": "performance", "amd": 29.866, "fast": 29.397, "medium": 28.955, "quality": 29.056},
+    {"name": "3D sprint: specks (per million)", "mode": "performance", "amd": 553.315, "fast": 416.46, "medium": 716.24, "quality": 691.498}
+  ],
+  "single_rules": [
+    {"id": "medium", "psnr_db": 35.73, "detail": 0.603, "detail_error": 0.697, "specks": 13.0, "subslow_db": 29.705, "subwires_db": 23.973, "walk3d_db": 28.921, "wires_change": 3.468},
+    {"id": "FineHistory", "psnr_db": 35.88, "detail": 0.655, "detail_error": 0.677, "specks": 11.3, "subslow_db": 30.479, "subwires_db": 25.865, "walk3d_db": 28.96, "wires_change": 3.468},
+    {"id": "Renew", "psnr_db": 35.85, "detail": 0.668, "detail_error": 0.684, "specks": 15.2, "subslow_db": 29.791, "subwires_db": 23.994, "walk3d_db": 28.958, "wires_change": 3.468},
+    {"id": "Trust", "psnr_db": 35.75, "detail": 0.595, "detail_error": 0.697, "specks": 11.5, "subslow_db": 29.681, "subwires_db": 24.032, "walk3d_db": 28.908, "wires_change": 3.44},
+    {"id": "LoneDots", "psnr_db": 35.73, "detail": 0.607, "detail_error": 0.697, "specks": 12.9, "subslow_db": 29.71, "subwires_db": 23.984, "walk3d_db": 28.933, "wires_change": 3.489},
+    {"id": "quality", "psnr_db": 36.03, "detail": 0.712, "detail_error": 0.665, "specks": 12.6, "subslow_db": 30.61, "subwires_db": 26.011, "walk3d_db": 29.009, "wires_change": 3.46}
   ]
 }

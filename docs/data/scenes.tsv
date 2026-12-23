@@ -1,0 +1,662 @@
+sharpening	scene	metric	amd	fast	medium	quality
+off	bal/fade	PSNR whole frame	32.5	31.94	32	32.01
+off	bal/fade	fine detail: error	0.5751	0.6176	0.6118	0.6108
+off	bal/fade	fine detail: share shown	0.4859	0.4286	0.4348	0.4353
+off	bal/fade	specks per million	197.5	195.3	199.6	197.1
+off	bal/fade	fade lag, frames, bright flat	-26.18	-33.3	-32.79	-33.13
+off	bal/fade	fade lag, frames, mid flat	2.976	4.436	4.425	4.419
+off	bal/fade	fade lag, frames, dark flat	8.909	11.06	11.05	11.06
+off	bal/fade	fade lag, frames, fine detail	-9.434	-13.61	-13.07	-13.12
+off	bal/fadepan	PSNR whole frame	32.62	32.58	32.77	32.81
+off	bal/fadepan	fine detail: error	0.6451	0.6789	0.6582	0.6551
+off	bal/fadepan	fine detail: share shown	0.4628	0.3888	0.4109	0.4132
+off	bal/fadepan	specks per million	162.6	160	168.7	169.6
+off	bal/fadepan	fade lag in a pan, frames, mid flat	1.217	1.322	1.382	1.398
+off	bal/fadepan	fade lag in a pan, frames, dark flat	6.739	6.926	6.943	6.922
+off	bal/flashpan	PSNR whole frame	34.02	33.99	34.16	34.17
+off	bal/flashpan	fine detail: error	0.6763	0.7118	0.6446	0.6433
+off	bal/flashpan	fine detail: share shown	0.4362	0.3572	0.4566	0.457
+off	bal/flashpan	specks per million	143.1	112	328.9	328.8
+off	bal/flashpan	after the light drop, frame 0: error	1.564	1.66	1.702	1.706
+off	bal/flashpan	after the light drop, frame 0: too bright by	0.4789	0.3817	0.6104	0.6149
+off	bal/flashpan	after the light drop, frame 1: error	1.485	1.571	1.573	1.575
+off	bal/flashpan	after the light drop, frame 1: too bright by	0.3738	0.3037	0.4706	0.4737
+off	bal/flashpan	after the light drop, frame 2: error	1.404	1.52	1.503	1.505
+off	bal/flashpan	after the light drop, frame 2: too bright by	0.3357	0.2843	0.4033	0.4058
+off	bal/flashpan	after the light drop, frame 4: error	1.199	1.397	1.378	1.381
+off	bal/flashpan	after the light drop, frame 4: too bright by	0.2763	0.2596	0.3403	0.3421
+off	bal/foliage	PSNR whole frame	29.42	28.74	28.7	28.73
+off	bal/foliage	fine detail: error	0.5764	0.6029	0.6004	0.5989
+off	bal/foliage	fine detail: share shown	0.5167	0.4698	0.4724	0.4733
+off	bal/foliage	specks per million	138.2	134.1	157.1	160.1
+off	bal/foliage	foliage error	5.678	6.996	7.09	7.077
+off	bal/foliage	foliage flicker	8.803	10.87	11.02	11
+off	bal/moving	PSNR whole frame	29.5	29.2	29.34	29.39
+off	bal/moving	fine detail: error	0.6344	0.6698	0.6579	0.6543
+off	bal/moving	fine detail: share shown	0.4666	0.4131	0.4227	0.425
+off	bal/moving	specks per million	296.5	263.1	262.5	262.9
+off	bal/moving	PSNR inner frame	29.48	29.13	29.25	29.31
+off	bal/moving	PSNR background	32.41	32.34	32.52	32.57
+off	bal/moving	PSNR block, texture half	28.15	27.94	28.19	28.26
+off	bal/moving	PSNR block, fine stripes	17.39	16.82	16.89	16.94
+off	bal/moving	PSNR railing (bars and gaps)	38.75	37.59	37.49	37.49
+off	bal/moving	PSNR just uncovered	33.67	32.39	33.68	33.67
+off	bal/moving	change/frame background	0.2122	0.2643	0.2324	0.2252
+off	bal/moving	change/frame block, texture half	0.1706	0.1985	0.1443	0.1399
+off	bal/moving	change/frame block, fine stripes	1.622	3.452	2.265	2.136
+off	bal/moving	change/frame railing bars	1.038	1.021	0.3448	0.3403
+off	bal/moving	ghost outline error	4.869	6.96	5.374	5.378
+off	bal/moving	ghost body error	6.859	8.827	7.328	7.274
+off	bal/particles	PSNR whole frame	29.51	29.22	29.26	29.27
+off	bal/particles	fine detail: error	0.599	0.6213	0.6178	0.6171
+off	bal/particles	fine detail: share shown	0.4607	0.4282	0.4324	0.4329
+off	bal/particles	specks per million	295.2	224.1	256.4	255.4
+off	bal/particles	particles shown %	98.12	97.95	97.85	97.85
+off	bal/particles	particles left behind %	17.58	17.53	17.59	17.6
+off	bal/partpan	PSNR whole frame	29.97	29.86	29.94	29.96
+off	bal/partpan	fine detail: error	0.6213	0.6405	0.6335	0.6319
+off	bal/partpan	fine detail: share shown	0.4589	0.4242	0.4313	0.4325
+off	bal/partpan	specks per million	184.4	143.4	167.9	166.8
+off	bal/partpan	particles shown %	98.28	98.1	98.06	98.06
+off	bal/partpan	particles left behind %	15.97	15.93	15.97	15.98
+off	bal/railpan	PSNR whole frame	31.93	28.51	30.22	30.26
+off	bal/railpan	fine detail: error	0.4682	0.6747	0.5748	0.5713
+off	bal/railpan	fine detail: share shown	0.6095	0.4095	0.5003	0.5021
+off	bal/railpan	specks per million	725.5	720.7	736.4	743.6
+off	bal/railpan	PSNR inner frame	32.06	28.83	30.28	30.32
+off	bal/railpan	PSNR background	35.1	30.87	33.44	33.48
+off	bal/railpan	PSNR block, texture half	31.77	26.2	29.98	30.05
+off	bal/railpan	PSNR block, fine stripes	19.78	17.87	17.92	17.97
+off	bal/railpan	PSNR railing (bars and gaps)	43.88	40.88	41.05	41.1
+off	bal/railpan	PSNR just uncovered	36.95	33.26	33.25	33.32
+off	bal/railpan	change/frame background	0.1812	0.2835	0.2156	0.2101
+off	bal/railpan	change/frame block, texture half	0.1357	0.2731	0.1378	0.1318
+off	bal/railpan	change/frame block, fine stripes	1.464	3.373	2.437	2.334
+off	bal/railpan	change/frame railing bars	0.1176	0.1958	0.1521	0.1463
+off	bal/rain	PSNR whole frame	30.29	29.81	30.01	30.13
+off	bal/rain	fine detail: error	0.6345	0.6707	0.662	0.6582
+off	bal/rain	fine detail: share shown	0.4632	0.4151	0.4188	0.4193
+off	bal/rain	specks per million	271.1	210.6	218.6	218.1
+off	bal/rain	rain pixels >20 over, per million	16343	24709	23685	21716
+off	bal/rain	rain peak (brightest 0.05%)	195.8	191.6	190	189.3
+off	bal/rest	PSNR whole frame	32.06	31.64	31.68	31.7
+off	bal/rest	fine detail: error	0.5865	0.6218	0.6183	0.6173
+off	bal/rest	fine detail: share shown	0.4664	0.4186	0.4223	0.4228
+off	bal/rest	specks per million	226	199.9	203.8	203.7
+off	bal/rest	rest change/frame, mean	0.08266	0.09773	0.08795	0.08784
+off	bal/rest	rest change/frame, worst 5%	0.7543	0.7712	0.6455	0.6446
+off	bal/side3d	PSNR whole frame	29.85	29.1	28.84	28.91
+off	bal/side3d	fine detail: error	0.6731	0.7224	0.7293	0.7174
+off	bal/side3d	fine detail: share shown	0.5502	0.4577	0.424	0.4398
+off	bal/side3d	specks per million	566.6	432.1	536.8	482.9
+off	bal/side3d	PSNR just uncovered	23.19	21.66	22.2	22.33
+off	bal/side3d	thin |difference|	17.26	19.32	20.52	20.46
+off	bal/side3d	leaves |difference|	6.492	7.43	8.436	8.269
+off	bal/side3d	moving object |difference|	4.893	5.102	5.456	5.28
+off	bal/side3d	error change/frame	2.529	2.707	2.594	2.532
+off	bal/side3d	thin change/frame	17.05	18.01	16.49	16.31
+off	bal/side3d	leaves change/frame	6.211	6.599	6.714	6.656
+off	bal/side3d	moving object change/frame	5.643	5.757	5.934	5.875
+off	bal/subfast	PSNR whole frame	32.67	31.81	31.88	32.73
+off	bal/subfast	fine detail: error	0.7007	0.7751	0.7733	0.7129
+off	bal/subfast	fine detail: share shown	0.413	0.2861	0.2911	0.3749
+off	bal/subfast	specks per million	149.8	109.1	113.8	104.6
+off	bal/subfast	error change/frame along the pan	1.81	1.89	1.862	1.705
+off	bal/subslow	PSNR whole frame	30.75	29.61	29.67	30.45
+off	bal/subslow	fine detail: error	0.7003	0.7909	0.789	0.7324
+off	bal/subslow	fine detail: share shown	0.4047	0.2638	0.2692	0.3402
+off	bal/subslow	specks per million	276.3	199.8	213.7	194.3
+off	bal/subslow	error change/frame along the pan	1.813	1.897	1.874	1.74
+off	bal/subwires	PSNR whole frame	25.52	20.31	23.19	25.49
+off	bal/subwires	fine detail: error	0.4811	0.6933	0.5889	0.4753
+off	bal/subwires	fine detail: share shown	0.6996	0.3798	0.4892	0.6371
+off	bal/subwires	specks per million	586	348.7	217.5	212.3
+off	bal/subwires	error change/frame along the pan	5.396	6.534	5.803	5.197
+off	bal/subwires	wire brightness	164.7	113	140.3	159.2
+off	bal/subwires	wire true brightness	187.2	187.2	187.2	187.2
+off	bal/subwires	wire |difference|	24.56	74.33	47.07	28.82
+off	bal/subwires	wire change/frame	16.7	22.4	13.02	9.807
+off	bal/turn3d	PSNR whole frame	32.32	30.68	30.95	31.05
+off	bal/turn3d	fine detail: error	0.6147	0.7048	0.6981	0.6826
+off	bal/turn3d	fine detail: share shown	0.5595	0.413	0.4294	0.4542
+off	bal/turn3d	specks per million	344.9	200.6	229	182
+off	bal/turn3d	PSNR just uncovered	26.42	24.58	24.99	25.03
+off	bal/turn3d	thin |difference|	14	17.71	17.06	16.88
+off	bal/turn3d	leaves |difference|	6.108	7.433	7.959	7.707
+off	bal/turn3d	moving object |difference|	3.959	4.173	4.342	4.138
+off	bal/turn3d	error change/frame	1.952	2.074	2.038	1.978
+off	bal/turn3d	thin change/frame	10.68	12.14	11.58	11.35
+off	bal/turn3d	leaves change/frame	4.914	5.258	5.44	5.327
+off	bal/turn3d	moving object change/frame	4.157	4.206	4.298	4.249
+off	bal/walk3d	PSNR whole frame	31.28	30.13	29.79	29.88
+off	bal/walk3d	fine detail: error	0.6307	0.6882	0.6982	0.6832
+off	bal/walk3d	fine detail: share shown	0.5773	0.4636	0.4515	0.4706
+off	bal/walk3d	specks per million	507.5	376.6	425.9	370.2
+off	bal/walk3d	PSNR just uncovered	21.97	20.49	20.83	20.96
+off	bal/walk3d	thin |difference|	14.45	17.19	17.74	17.65
+off	bal/walk3d	leaves |difference|	6.254	7.46	8.363	8.071
+off	bal/walk3d	moving object |difference|	4.079	4.3	4.522	4.333
+off	bal/walk3d	error change/frame	1.996	2.112	2.077	2.015
+off	bal/walk3d	thin change/frame	12.13	13.06	12.65	12.47
+off	bal/walk3d	leaves change/frame	5.22	5.662	6.096	5.923
+off	bal/walk3d	moving object change/frame	4.233	4.361	4.447	4.387
+off	bal/wires_fast	PSNR whole frame	29.72	28.88	29.39	29.41
+off	bal/wires_fast	fine detail: error	0.5588	0.5985	0.5812	0.5794
+off	bal/wires_fast	fine detail: share shown	0.5691	0.4866	0.5039	0.5052
+off	bal/wires_fast	specks per million	186.1	183.8	187.1	190.1
+off	bal/wires_fast	wire brightness	196.5	167.2	176.7	176.5
+off	bal/wires_fast	wire true brightness	199.6	199.6	199.6	199.6
+off	bal/wires_fast	wire |difference|	6.004	32.56	22.92	23.18
+off	bal/wires_fast	wire beads	0.5128	23	8.516	8.767
+off	bal/wires_fast	wire peaks	-0.4021	-1.266	-1.58	-1.492
+off	bal/wires_fast	wire change/frame	4.016	10.6	3.832	3.827
+off	bal/wires_fast	wire true change/frame	0	0	0	0
+off	bal/wires_par	PSNR whole frame	35.54	33.97	34.72	34.74
+off	bal/wires_par	fine detail: error	0.5512	0.6852	0.6506	0.6486
+off	bal/wires_par	fine detail: share shown	0.6678	0.5102	0.5363	0.5383
+off	bal/wires_par	specks per million	352	94.07	56.09	59.08
+off	bal/wires_par	wire brightness	92.38	92.54	90.77	90.97
+off	bal/wires_par	wire true brightness	61.58	61.58	61.58	61.58
+off	bal/wires_par	wire |difference|	37.55	38.36	36.57	36.68
+off	bal/wires_par	wire beads	0.5937	-3.226	-1.898	-1.708
+off	bal/wires_par	wire peaks	88.38	79.55	94.99	95.01
+off	bal/wires_par	wire change/frame	15.58	15.56	9.839	9.807
+off	bal/wires_par	wire true change/frame	0.01527	0.01527	0.01527	0.01527
+off	bal/wires_sky	PSNR whole frame	40.67	37.42	38.64	38.76
+off	bal/wires_sky	fine detail: error	0.2807	0.4871	0.4268	0.4219
+off	bal/wires_sky	fine detail: share shown	0.8579	0.6555	0.7139	0.7149
+off	bal/wires_sky	specks per million	155.3	41.34	13.76	13.98
+off	bal/wires_sky	wire brightness	77.76	86.7	78.11	78.18
+off	bal/wires_sky	wire true brightness	61.82	61.82	61.82	61.82
+off	bal/wires_sky	wire |difference|	25.78	32.14	25.08	25.03
+off	bal/wires_sky	wire beads	-9.297	-6.831	-15.29	-15.22
+off	bal/wires_sky	wire peaks	31.38	46.13	-8.308	-7.982
+off	bal/wires_sky	wire change/frame	6.66	9.033	4.676	4.618
+off	bal/wires_sky	wire true change/frame	0	0	0	0
+off	bal/wires_slow	PSNR whole frame	28.53	27.8	28.29	28.31
+off	bal/wires_slow	fine detail: error	0.5802	0.6196	0.6002	0.5985
+off	bal/wires_slow	fine detail: share shown	0.5362	0.4621	0.4821	0.4833
+off	bal/wires_slow	specks per million	303.6	300.5	285.8	289.8
+off	bal/wires_slow	wire brightness	191.3	165	176	175.8
+off	bal/wires_slow	wire true brightness	199.6	199.6	199.6	199.6
+off	bal/wires_slow	wire |difference|	9.553	34.74	23.74	23.92
+off	bal/wires_slow	wire beads	3.175	24.82	8.902	9.112
+off	bal/wires_slow	wire peaks	-0.883	-1.768	-2.043	-2.077
+off	bal/wires_slow	wire change/frame	3.657	9.444	3.237	3.237
+off	bal/wires_slow	wire true change/frame	0	0	0	0
+off	perf/fade	PSNR whole frame	32.2	31.65	31.7	31.71
+off	perf/fade	fine detail: error	0.5961	0.6376	0.6322	0.6317
+off	perf/fade	fine detail: share shown	0.4653	0.4097	0.4153	0.4152
+off	perf/fade	specks per million	185.6	221.9	227.9	230.8
+off	perf/fade	fade lag, frames, bright flat	-26.34	-35.09	-34.72	-35.17
+off	perf/fade	fade lag, frames, mid flat	3.321	4.292	4.36	4.338
+off	perf/fade	fade lag, frames, dark flat	9.442	10.73	10.73	10.76
+off	perf/fade	fade lag, frames, fine detail	-10.51	-14	-13.47	-13.61
+off	perf/fadepan	PSNR whole frame	32.62	31.89	32.27	32.31
+off	perf/fadepan	fine detail: error	0.6441	0.7312	0.6797	0.6769
+off	perf/fadepan	fine detail: share shown	0.4702	0.3422	0.3961	0.3976
+off	perf/fadepan	specks per million	134.5	160.3	171.6	171.1
+off	perf/fadepan	fade lag in a pan, frames, mid flat	1.597	1.682	1.741	1.763
+off	perf/fadepan	fade lag in a pan, frames, dark flat	7.098	7.661	7.917	7.877
+off	perf/flashpan	PSNR whole frame	33.9	33.38	33.59	33.61
+off	perf/flashpan	fine detail: error	0.6816	0.7602	0.6857	0.6842
+off	perf/flashpan	fine detail: share shown	0.4291	0.3065	0.424	0.4243
+off	perf/flashpan	specks per million	163.2	114.5	376.2	373.4
+off	perf/flashpan	after the light drop, frame 0: error	1.7	1.759	1.806	1.809
+off	perf/flashpan	after the light drop, frame 0: too bright by	0.4156	0.3143	0.5598	0.5647
+off	perf/flashpan	after the light drop, frame 1: error	1.48	1.63	1.634	1.637
+off	perf/flashpan	after the light drop, frame 1: too bright by	0.3223	0.2895	0.4488	0.4497
+off	perf/flashpan	after the light drop, frame 2: error	1.345	1.548	1.543	1.545
+off	perf/flashpan	after the light drop, frame 2: too bright by	0.2922	0.268	0.3982	0.3984
+off	perf/flashpan	after the light drop, frame 4: error	1.253	1.488	1.466	1.468
+off	perf/flashpan	after the light drop, frame 4: too bright by	0.257	0.2554	0.3513	0.3508
+off	perf/foliage	PSNR whole frame	28.58	28.1	28.1	28.11
+off	perf/foliage	fine detail: error	0.6349	0.6655	0.6605	0.661
+off	perf/foliage	fine detail: share shown	0.4756	0.4178	0.4222	0.4211
+off	perf/foliage	specks per million	95.48	115.4	144.1	144.8
+off	perf/foliage	foliage error	6.419	7.196	7.274	7.284
+off	perf/foliage	foliage flicker	9.923	11.16	11.29	11.29
+off	perf/moving	PSNR whole frame	28.81	28.36	28.78	28.84
+off	perf/moving	fine detail: error	0.6939	0.7544	0.7008	0.6963
+off	perf/moving	fine detail: share shown	0.418	0.33	0.3786	0.3808
+off	perf/moving	specks per million	288.8	410.5	379.6	395.4
+off	perf/moving	PSNR inner frame	28.7	28.26	28.67	28.73
+off	perf/moving	PSNR background	32.5	31.65	32.1	32.16
+off	perf/moving	PSNR block, texture half	26.91	26.59	26.92	26.98
+off	perf/moving	PSNR block, fine stripes	16.03	15.85	16.25	16.32
+off	perf/moving	PSNR railing (bars and gaps)	36.74	36.78	36.36	36.34
+off	perf/moving	PSNR just uncovered	33.16	31.82	32.59	32.55
+off	perf/moving	change/frame background	0.1902	0.3137	0.2423	0.2335
+off	perf/moving	change/frame block, texture half	0.1778	0.2119	0.1534	0.1466
+off	perf/moving	change/frame block, fine stripes	1.227	5.444	3.96	3.722
+off	perf/moving	change/frame railing bars	0.5815	0.6169	0.2551	0.2491
+off	perf/moving	ghost outline error	4.053	6.142	4.028	4.024
+off	perf/moving	ghost body error	7.77	9.837	9.127	9.152
+off	perf/particles	PSNR whole frame	28.85	28.5	28.54	28.53
+off	perf/particles	fine detail: error	0.6477	0.6749	0.6716	0.6728
+off	perf/particles	fine detail: share shown	0.4192	0.3801	0.3843	0.3832
+off	perf/particles	specks per million	235.1	234.9	270.5	273.6
+off	perf/particles	particles shown %	97.83	97.75	97.66	97.66
+off	perf/particles	particles left behind %	17.52	17.53	17.6	17.62
+off	perf/partpan	PSNR whole frame	29.43	29.02	29.17	29.17
+off	perf/partpan	fine detail: error	0.6661	0.7066	0.6921	0.693
+off	perf/partpan	fine detail: share shown	0.4224	0.3627	0.3772	0.3762
+off	perf/partpan	specks per million	129.4	150.1	174.9	177.5
+off	perf/partpan	particles shown %	97.98	97.92	97.88	97.89
+off	perf/partpan	particles left behind %	15.91	15.93	15.99	16
+off	perf/railpan	PSNR whole frame	27.28	25.7	25.88	25.91
+off	perf/railpan	fine detail: error	0.7465	0.9106	0.8916	0.8876
+off	perf/railpan	fine detail: share shown	0.4192	0.2112	0.243	0.2442
+off	perf/railpan	specks per million	709.4	1042	1195	1220
+off	perf/railpan	PSNR inner frame	27.5	25.68	25.81	25.85
+off	perf/railpan	PSNR background	29.61	29.25	29.73	29.77
+off	perf/railpan	PSNR block, texture half	25.46	25.09	25.7	25.75
+off	perf/railpan	PSNR block, fine stripes	16.42	13.05	12.93	12.96
+off	perf/railpan	PSNR railing (bars and gaps)	35.47	35.9	35.92	35.9
+off	perf/railpan	PSNR just uncovered	35.36	31.89	31.88	32.24
+off	perf/railpan	change/frame background	0.1843	0.3501	0.2898	0.278
+off	perf/railpan	change/frame block, texture half	0.1687	0.2157	0.1521	0.1431
+off	perf/railpan	change/frame block, fine stripes	1.419	4.431	3.771	3.651
+off	perf/railpan	change/frame railing bars	0.01651	0.02884	0.02407	0.02326
+off	perf/rain	PSNR whole frame	29.93	29.43	29.58	29.64
+off	perf/rain	fine detail: error	0.6564	0.6857	0.6796	0.6777
+off	perf/rain	fine detail: share shown	0.4354	0.3983	0.401	0.401
+off	perf/rain	specks per million	269.4	225	238	239.6
+off	perf/rain	rain pixels >20 over, per million	18721	24716	24123	23593
+off	perf/rain	rain peak (brightest 0.05%)	192.8	192.1	189.5	189.5
+off	perf/rest	PSNR whole frame	31.69	31.38	31.41	31.42
+off	perf/rest	fine detail: error	0.6132	0.6388	0.6366	0.636
+off	perf/rest	fine detail: share shown	0.4391	0.4021	0.4045	0.4045
+off	perf/rest	specks per million	205.3	216.2	222.5	226.6
+off	perf/rest	rest change/frame, mean	0.07814	0.09398	0.08571	0.08546
+off	perf/rest	rest change/frame, worst 5%	0.7213	0.7428	0.6475	0.6454
+off	perf/side3d	PSNR whole frame	28.61	28.36	28.09	28.18
+off	perf/side3d	fine detail: error	0.745	0.7672	0.7753	0.7635
+off	perf/side3d	fine detail: share shown	0.4736	0.4258	0.3826	0.4
+off	perf/side3d	specks per million	548.5	349	507.3	475.6
+off	perf/side3d	PSNR just uncovered	22.3	21.49	21.85	22.01
+off	perf/side3d	thin |difference|	20.34	21.01	22.27	22.17
+off	perf/side3d	leaves |difference|	7.367	8.053	8.959	8.799
+off	perf/side3d	moving object |difference|	5.441	5.655	5.846	5.669
+off	perf/side3d	error change/frame	2.826	2.955	2.792	2.734
+off	perf/side3d	thin change/frame	20.58	21.1	18.92	18.75
+off	perf/side3d	leaves change/frame	7.164	7.236	7.142	7.094
+off	perf/side3d	moving object change/frame	6.27	6.566	6.574	6.523
+off	perf/subfast	PSNR whole frame	31.59	31.1	31.21	31.92
+off	perf/subfast	fine detail: error	0.7663	0.8224	0.8125	0.7548
+off	perf/subfast	fine detail: share shown	0.3397	0.2469	0.2608	0.3434
+off	perf/subfast	specks per million	127.8	100.9	104.2	93.45
+off	perf/subfast	error change/frame along the pan	1.894	1.983	1.958	1.806
+off	perf/subslow	PSNR whole frame	30.1	29.29	29.42	30.27
+off	perf/subslow	fine detail: error	0.7489	0.8206	0.8146	0.7489
+off	perf/subslow	fine detail: share shown	0.3463	0.2307	0.244	0.3274
+off	perf/subslow	specks per million	258.4	188.5	198.1	181.2
+off	perf/subslow	error change/frame along the pan	1.889	1.978	1.946	1.79
+off	perf/subwires	PSNR whole frame	23.87	19.04	23.41	25.79
+off	perf/subwires	fine detail: error	0.524	0.7636	0.5994	0.4755
+off	perf/subwires	fine detail: share shown	0.6224	0.2908	0.4905	0.6668
+off	perf/subwires	specks per million	1159	348.9	175.7	176.8
+off	perf/subwires	error change/frame along the pan	5.736	7.161	6.141	5.498
+off	perf/subwires	wire brightness	151.8	97.28	147.2	169.3
+off	perf/subwires	wire true brightness	187.2	187.2	187.2	187.2
+off	perf/subwires	wire |difference|	36.56	90.02	40.64	21.53
+off	perf/subwires	wire change/frame	16.96	26.33	14.64	12.02
+off	perf/turn3d	PSNR whole frame	31.43	30.13	30.55	30.64
+off	perf/turn3d	fine detail: error	0.672	0.7476	0.7307	0.718
+off	perf/turn3d	fine detail: share shown	0.499	0.3647	0.3988	0.4224
+off	perf/turn3d	specks per million	393.9	213.6	269.5	220.5
+off	perf/turn3d	PSNR just uncovered	25.8	24.33	25.09	25.08
+off	perf/turn3d	thin |difference|	15.86	19.02	17.82	17.65
+off	perf/turn3d	leaves |difference|	6.71	7.901	8.372	8.162
+off	perf/turn3d	moving object |difference|	4.333	4.525	4.657	4.447
+off	perf/turn3d	error change/frame	2.065	2.178	2.127	2.076
+off	perf/turn3d	thin change/frame	11.45	12.82	12.06	11.89
+off	perf/turn3d	leaves change/frame	5.268	5.472	5.606	5.523
+off	perf/turn3d	moving object change/frame	4.493	4.567	4.598	4.546
+off	perf/walk3d	PSNR whole frame	29.73	29.23	28.84	28.93
+off	perf/walk3d	fine detail: error	0.7206	0.7471	0.7577	0.7447
+off	perf/walk3d	fine detail: share shown	0.4925	0.4129	0.3967	0.4154
+off	perf/walk3d	specks per million	578.7	349.7	425.1	394.1
+off	perf/walk3d	PSNR just uncovered	20.57	19.93	20.1	20.23
+off	perf/walk3d	thin |difference|	17.4	18.73	19.49	19.38
+off	perf/walk3d	leaves |difference|	7.091	8.036	8.894	8.633
+off	perf/walk3d	moving object |difference|	4.49	4.66	4.833	4.625
+off	perf/walk3d	error change/frame	2.219	2.289	2.231	2.177
+off	perf/walk3d	thin change/frame	14.45	14.68	14.24	14.07
+off	perf/walk3d	leaves change/frame	5.868	6.112	6.444	6.296
+off	perf/walk3d	moving object change/frame	4.662	4.787	4.797	4.729
+off	perf/wires_fast	PSNR whole frame	29.05	27.45	28.68	28.68
+off	perf/wires_fast	fine detail: error	0.6033	0.6788	0.6339	0.6339
+off	perf/wires_fast	fine detail: share shown	0.5323	0.4103	0.4617	0.4614
+off	perf/wires_fast	specks per million	130.6	249.4	187.1	192.3
+off	perf/wires_fast	wire brightness	194.2	149.4	181.8	181.3
+off	perf/wires_fast	wire true brightness	199.6	199.6	199.6	199.6
+off	perf/wires_fast	wire |difference|	8.676	50.69	18.66	19.12
+off	perf/wires_fast	wire beads	3.7	40.03	9.19	9.513
+off	perf/wires_fast	wire peaks	-0.2802	-1.036	-1.067	-1.138
+off	perf/wires_fast	wire change/frame	3.925	16.11	5.056	5.044
+off	perf/wires_fast	wire true change/frame	0	0	0	0
+off	perf/wires_par	PSNR whole frame	32.83	32.2	32.74	32.75
+off	perf/wires_par	fine detail: error	0.7259	0.809	0.7708	0.7691
+off	perf/wires_par	fine detail: share shown	0.4701	0.3606	0.3831	0.3855
+off	perf/wires_par	specks per million	538.7	166.5	192	196.6
+off	perf/wires_par	wire brightness	115.8	113.6	116.1	116.3
+off	perf/wires_par	wire true brightness	61.58	61.58	61.58	61.58
+off	perf/wires_par	wire |difference|	58.32	57.34	59.41	59.62
+off	perf/wires_par	wire beads	11.99	9.536	12.71	12.74
+off	perf/wires_par	wire peaks	100.7	97.58	103.5	103.5
+off	perf/wires_par	wire change/frame	34.56	32.44	23.03	22.95
+off	perf/wires_par	wire true change/frame	0.01527	0.01527	0.01527	0.01527
+off	perf/wires_sky	PSNR whole frame	37.19	34.82	36.58	36.74
+off	perf/wires_sky	fine detail: error	0.4404	0.6373	0.5127	0.5052
+off	perf/wires_sky	fine detail: share shown	0.733	0.5032	0.6528	0.6551
+off	perf/wires_sky	specks per million	266	129	60.47	61.64
+off	perf/wires_sky	wire brightness	89.22	105.2	83.58	83.73
+off	perf/wires_sky	wire true brightness	61.82	61.82	61.82	61.82
+off	perf/wires_sky	wire |difference|	35.98	49.09	31.32	31.21
+off	perf/wires_sky	wire beads	0.1683	2.763	-7.952	-7.949
+off	perf/wires_sky	wire peaks	90.66	74.9	55.98	55.3
+off	perf/wires_sky	wire change/frame	8.838	13.89	6.519	6.491
+off	perf/wires_sky	wire true change/frame	0	0	0	0
+off	perf/wires_slow	PSNR whole frame	27.51	26.25	27.36	27.37
+off	perf/wires_slow	fine detail: error	0.6479	0.706	0.6661	0.6658
+off	perf/wires_slow	fine detail: share shown	0.482	0.3776	0.4302	0.4304
+off	perf/wires_slow	specks per million	316.6	381.8	314.4	318
+off	perf/wires_slow	wire brightness	189.6	140.2	182.5	182.3
+off	perf/wires_slow	wire true brightness	199.6	199.6	199.6	199.6
+off	perf/wires_slow	wire |difference|	11.19	59.74	17.51	17.73
+off	perf/wires_slow	wire beads	2.729	40.19	7.476	7.632
+off	perf/wires_slow	wire peaks	-1.462	-2.008	-2.356	-2.425
+off	perf/wires_slow	wire change/frame	2.94	16.1	2.808	2.802
+off	perf/wires_slow	wire true change/frame	0	0	0	0
+on	perf/foliage	PSNR whole frame	28.86	28.59	28.6	28.61
+on	perf/foliage	fine detail: error	0.5933	0.6169	0.6103	0.6096
+on	perf/foliage	fine detail: share shown	0.5632	0.4971	0.5027	0.5032
+on	perf/foliage	specks per million	140.2	114	133.8	134.4
+on	perf/foliage	foliage error	6.441	6.682	6.736	6.483
+on	perf/foliage	foliage flicker	9.689	10.25	10.35	10.25
+on	perf/moving	PSNR whole frame	29.04	28.7	29.23	29.31
+on	perf/moving	fine detail: error	0.6525	0.7228	0.6514	0.6441
+on	perf/moving	fine detail: share shown	0.5019	0.3947	0.458	0.4628
+on	perf/moving	specks per million	214.5	495.6	310.4	301.5
+on	perf/moving	PSNR inner frame	28.93	28.59	29.11	29.2
+on	perf/moving	PSNR background	32.9	32.15	32.69	32.76
+on	perf/moving	PSNR block, texture half	27.02	26.76	27.14	27.21
+on	perf/moving	PSNR block, fine stripes	16.16	16.07	16.61	16.72
+on	perf/moving	PSNR railing (bars and gaps)	36.85	37.05	36.49	36.45
+on	perf/moving	PSNR just uncovered	33	31.64	32.4	32.35
+on	perf/moving	change/frame background	0.2438	0.3747	0.2987	0.288
+on	perf/moving	change/frame block, texture half	0.208	0.2274	0.1632	0.1558
+on	perf/moving	change/frame block, fine stripes	1.531	7.173	5.197	4.935
+on	perf/moving	change/frame railing bars	0.7265	0.7262	0.3076	0.3008
+on	perf/moving	ghost outline error	4.066	6.13	3.996	4.002
+on	perf/moving	ghost body error	7.863	9.885	9.304	9.345
+on	perf/side3d	PSNR whole frame	28.5	28.31	28.13	28.23
+on	perf/side3d	fine detail: error	0.7685	0.7858	0.7829	0.7683
+on	perf/side3d	fine detail: share shown	0.5459	0.4924	0.442	0.4603
+on	perf/side3d	specks per million	990.1	610.5	739.9	693.8
+on	perf/side3d	PSNR just uncovered	21.98	21.26	21.68	21.9
+on	perf/side3d	thin |difference|	20.7	21.07	21.9	21.8
+on	perf/side3d	leaves |difference|	7.759	8.155	9.074	9.001
+on	perf/side3d	moving object |difference|	5.598	5.763	5.98	5.732
+on	perf/side3d	error change/frame	2.969	3.076	2.872	2.824
+on	perf/side3d	thin change/frame	22.1	22.56	19.77	19.55
+on	perf/side3d	leaves change/frame	7.826	7.786	7.596	7.606
+on	perf/side3d	moving object change/frame	6.618	6.944	6.937	6.824
+on	perf/subfast	PSNR whole frame	31.69	31.3	31.41	32.1
+on	perf/subfast	fine detail: error	0.7471	0.803	0.7907	0.7289
+on	perf/subfast	fine detail: share shown	0.4024	0.2921	0.3085	0.4054
+on	perf/subfast	specks per million	163.8	128.4	124.5	115.9
+on	perf/subfast	error change/frame along the pan	1.921	1.968	1.928	1.784
+on	perf/subslow	PSNR whole frame	30.29	29.61	29.71	30.61
+on	perf/subslow	fine detail: error	0.7241	0.7953	0.7891	0.7153
+on	perf/subslow	fine detail: share shown	0.41	0.2748	0.29	0.389
+on	perf/subslow	specks per million	298.1	246.5	247.5	211.9
+on	perf/subslow	error change/frame along the pan	1.934	1.974	1.923	1.769
+on	perf/subwires	PSNR whole frame	24.22	19.24	23.97	26.01
+on	perf/subwires	fine detail: error	0.5178	0.7464	0.5698	0.4609
+on	perf/subwires	fine detail: share shown	0.6943	0.3283	0.554	0.749
+on	perf/subwires	specks per million	1755	867.2	367.3	368.8
+on	perf/subwires	error change/frame along the pan	5.975	7.188	6.08	5.772
+on	perf/subwires	wire brightness	160.9	101.8	156.3	181.1
+on	perf/subwires	wire true brightness	187.2	187.2	187.2	187.2
+on	perf/subwires	wire |difference|	31.63	85.81	33.51	20.12
+on	perf/subwires	wire change/frame	20.4	27.19	15.55	16.46
+on	perf/turn3d	PSNR whole frame	31.46	30.32	30.72	30.78
+on	perf/turn3d	fine detail: error	0.67	0.7367	0.721	0.7101
+on	perf/turn3d	fine detail: share shown	0.5774	0.4221	0.4616	0.4889
+on	perf/turn3d	specks per million	625.7	349.6	432.1	405.1
+on	perf/turn3d	PSNR just uncovered	25.61	24.37	25.05	25.06
+on	perf/turn3d	thin |difference|	15.58	18.37	17.18	17.15
+on	perf/turn3d	leaves |difference|	6.956	7.724	8.312	8.305
+on	perf/turn3d	moving object |difference|	4.385	4.516	4.652	4.425
+on	perf/turn3d	error change/frame	2.14	2.222	2.157	2.121
+on	perf/turn3d	thin change/frame	11.76	13.16	12.22	12.08
+on	perf/turn3d	leaves change/frame	5.708	5.777	5.908	5.922
+on	perf/turn3d	moving object change/frame	4.668	4.75	4.749	4.679
+on	perf/walk3d	PSNR whole frame	29.63	29.28	28.92	29.01
+on	perf/walk3d	fine detail: error	0.7413	0.7541	0.7615	0.7476
+on	perf/walk3d	fine detail: share shown	0.5671	0.4765	0.4574	0.4783
+on	perf/walk3d	specks per million	951	548.4	638.2	605.1
+on	perf/walk3d	PSNR just uncovered	20.16	19.77	19.96	20.11
+on	perf/walk3d	thin |difference|	17.45	18.31	19	18.95
+on	perf/walk3d	leaves |difference|	7.502	8.059	8.903	8.806
+on	perf/walk3d	moving object |difference|	4.566	4.695	4.884	4.621
+on	perf/walk3d	error change/frame	2.357	2.37	2.29	2.247
+on	perf/walk3d	thin change/frame	15.49	15.5	14.76	14.59
+on	perf/walk3d	leaves change/frame	6.445	6.513	6.722	6.677
+on	perf/walk3d	moving object change/frame	4.89	5.047	5.033	4.929
+on	perf/wires_sky	PSNR whole frame	36.69	35.01	36.64	36.93
+on	perf/wires_sky	fine detail: error	0.4531	0.6239	0.5037	0.4932
+on	perf/wires_sky	fine detail: share shown	0.8706	0.6059	0.7751	0.7808
+on	perf/wires_sky	specks per million	362.4	199.6	101.2	104.2
+on	perf/wires_sky	wire brightness	80.46	97.31	75.4	75.71
+on	perf/wires_sky	wire true brightness	61.82	61.82	61.82	61.82
+on	perf/wires_sky	wire |difference|	31.84	44.4	27.64	27.54
+on	perf/wires_sky	wire beads	1.129	4.186	-7.724	-7.596
+on	perf/wires_sky	wire peaks	89.41	72.81	53.74	53.7
+on	perf/wires_sky	wire change/frame	9.237	14.53	6.471	6.507
+on	perf/wires_sky	wire true change/frame	0	0	0	0
+on	perf/wires_slow	PSNR whole frame	27.83	26.63	27.82	27.83
+on	perf/wires_slow	fine detail: error	0.6086	0.6642	0.6202	0.6193
+on	perf/wires_slow	fine detail: share shown	0.5628	0.4477	0.5084	0.5099
+on	perf/wires_slow	specks per million	461	516.5	374.3	380.7
+on	perf/wires_slow	wire brightness	202.5	149.3	196.5	196.6
+on	perf/wires_slow	wire true brightness	199.6	199.6	199.6	199.6
+on	perf/wires_slow	wire |difference|	10.04	54.97	12.36	12.55
+on	perf/wires_slow	wire beads	6.69	45.52	11.08	11.36
+on	perf/wires_slow	wire peaks	21.24	18.66	18.08	18.77
+on	perf/wires_slow	wire change/frame	3.464	17.8	3.468	3.46
+on	perf/wires_slow	wire true change/frame	0	0	0	0
+off	val/back	PSNR whole frame	30.61	29.93	29.63	29.73
+off	val/back	fine detail: error	0.7273	0.7687	0.7817	0.7682
+off	val/back	fine detail: share shown	0.4713	0.3798	0.3786	0.4008
+off	val/back	specks per million	443.7	236.1	315.4	295.8
+off	val/back	PSNR just uncovered	24.37	23.16	23.16	23.33
+off	val/back	thin |difference|	18.73	20.34	20.94	20.82
+off	val/back	leaves |difference|	10.34	11.36	12.09	11.87
+off	val/back	moving object |difference|	7.768	7.915	8.324	8.192
+off	val/back	error change/frame	2.137	2.232	2.212	2.16
+off	val/back	thin change/frame	15.11	16.41	16.43	16.28
+off	val/back	leaves change/frame	8.017	8.17	8.489	8.422
+off	val/back	moving object change/frame	10.01	10.22	10.34	10.26
+off	val/bturn	PSNR whole frame	30.46	29.75	29.51	29.63
+off	val/bturn	fine detail: error	0.7072	0.7442	0.7537	0.7403
+off	val/bturn	fine detail: share shown	0.5014	0.4319	0.4104	0.4306
+off	val/bturn	specks per million	434.3	221.1	275.5	261.6
+off	val/bturn	PSNR just uncovered	23.47	22	22.32	22.4
+off	val/bturn	thin |difference|	17.78	19.1	19.87	19.74
+off	val/bturn	leaves |difference|	7.014	7.864	8.857	8.67
+off	val/bturn	moving object |difference|	2.938	3.2	3.296	3.052
+off	val/bturn	error change/frame	2.302	2.449	2.388	2.329
+off	val/bturn	thin change/frame	16.86	18.65	17.77	17.61
+off	val/bturn	leaves change/frame	6.051	6.284	6.597	6.534
+off	val/bturn	moving object change/frame	2.334	2.406	2.418	2.354
+off	val/bwalk	PSNR whole frame	31.37	29.93	29.77	29.8
+off	val/bwalk	fine detail: error	0.5873	0.6606	0.6656	0.6511
+off	val/bwalk	fine detail: share shown	0.6077	0.4799	0.4736	0.49
+off	val/bwalk	specks per million	542.8	492.2	554.9	454.1
+off	val/bwalk	PSNR just uncovered	22.82	21.34	21.62	21.76
+off	val/bwalk	thin |difference|	13.69	17.07	17.39	17.4
+off	val/bwalk	leaves |difference|	5.101	5.893	6.677	6.493
+off	val/bwalk	moving object |difference|	5.037	5.274	5.801	5.623
+off	val/bwalk	error change/frame	2.118	2.254	2.218	2.159
+off	val/bwalk	thin change/frame	11.3	12.35	11.93	11.73
+off	val/bwalk	leaves change/frame	4.15	4.421	4.671	4.588
+off	val/bwalk	moving object change/frame	5.737	5.901	6.196	6.113
+off	val/creep	PSNR whole frame	30.72	29.63	29.9	30.03
+off	val/creep	fine detail: error	0.6702	0.7346	0.7307	0.7138
+off	val/creep	fine detail: share shown	0.5192	0.3899	0.4184	0.4452
+off	val/creep	specks per million	537.5	356.1	451.9	402.3
+off	val/creep	PSNR just uncovered	18.38	17.18	18	17.96
+off	val/creep	thin |difference|	16.23	18.77	18.25	18.06
+off	val/creep	leaves |difference|	7.148	8.121	8.546	8.365
+off	val/creep	moving object |difference|	5.317	5.451	5.659	5.475
+off	val/creep	error change/frame	2.095	2.204	2.165	2.1
+off	val/creep	thin change/frame	11.4	12.39	11.92	11.77
+off	val/creep	leaves change/frame	5.238	5.391	5.611	5.546
+off	val/creep	moving object change/frame	6.059	6.194	6.236	6.178
+off	val/sprint	PSNR whole frame	28.95	28.28	27.93	27.92
+off	val/sprint	fine detail: error	0.682	0.7176	0.7156	0.7079
+off	val/sprint	fine detail: share shown	0.5975	0.5206	0.4806	0.487
+off	val/sprint	specks per million	553.3	416.5	716.2	691.5
+off	val/sprint	PSNR just uncovered	24.27	23.73	23.21	23.26
+off	val/sprint	thin |difference|	15.25	17.12	18.05	18.17
+off	val/sprint	leaves |difference|	4.799	5.244	6.326	6.199
+off	val/sprint	moving object |difference|	4.224	4.489	4.766	4.611
+off	val/sprint	error change/frame	3.18	3.337	3.176	3.129
+off	val/sprint	thin change/frame	14.51	15.19	13.13	12.99
+off	val/sprint	leaves change/frame	4.432	4.641	4.882	4.841
+off	val/sprint	moving object change/frame	4.256	4.374	4.467	4.409
+off	val/still	PSNR whole frame	31.66	29.87	30.17	30.26
+off	val/still	fine detail: error	0.6368	0.7194	0.7114	0.6997
+off	val/still	fine detail: share shown	0.5415	0.4557	0.4792	0.4926
+off	val/still	specks per million	431.1	236.9	326.6	305.4
+off	val/still	PSNR just uncovered	20.6	18.07	18.39	18.42
+off	val/still	thin |difference|	15.78	19	18.05	17.84
+off	val/still	leaves |difference|	6.54	7.7	8.009	7.747
+off	val/still	moving object |difference|	3.68	3.901	3.97	3.741
+off	val/still	error change/frame	1.41	1.825	1.723	1.684
+off	val/still	thin change/frame	8.724	16.24	14.41	14.04
+off	val/still	leaves change/frame	4.686	5.336	5.23	5.137
+off	val/still	moving object change/frame	3.256	3.312	3.328	3.291
+off	val/tilt	PSNR whole frame	29.87	29.4	28.95	29.06
+off	val/tilt	fine detail: error	0.7407	0.769	0.7966	0.784
+off	val/tilt	fine detail: share shown	0.4685	0.4033	0.3708	0.3911
+off	val/tilt	specks per million	425.4	276	401.6	393
+off	val/tilt	PSNR just uncovered	22.18	20.99	20.75	20.83
+off	val/tilt	thin |difference|	18.56	19.48	20.57	20.41
+off	val/tilt	leaves |difference|	7.439	8.055	9.118	8.944
+off	val/tilt	moving object |difference|	3.102	3.305	3.349	3.103
+off	val/tilt	error change/frame	2.238	2.332	2.282	2.233
+off	val/tilt	thin change/frame	17.11	17.93	17.29	17.15
+off	val/tilt	leaves change/frame	6.331	6.353	6.663	6.62
+off	val/tilt	moving object change/frame	2.295	2.365	2.331	2.283
+off	val/whip	PSNR whole frame	33.33	32.45	32.45	32.58
+off	val/whip	fine detail: error	0.6722	0.7282	0.7302	0.7145
+off	val/whip	fine detail: share shown	0.5013	0.3961	0.4049	0.4338
+off	val/whip	specks per million	183.3	128.8	143.4	138.4
+off	val/whip	PSNR just uncovered	31.23	30.62	31.48	31.44
+off	val/whip	thin |difference|	11.56	13.44	13.34	13.07
+off	val/whip	leaves |difference|	6.261	7.203	7.432	7.287
+off	val/whip	moving object |difference|	3.346	3.565	3.624	3.432
+off	val/whip	error change/frame	1.654	1.704	1.675	1.641
+off	val/whip	thin change/frame	8.069	8.378	8.22	8.141
+off	val/whip	leaves change/frame	4.583	4.72	4.691	4.665
+off	val/whip	moving object change/frame	2.65	2.724	2.732	2.693
+on	val/back	PSNR whole frame	30.52	29.99	29.64	29.75
+on	val/back	fine detail: error	0.7395	0.7705	0.7878	0.773
+on	val/back	fine detail: share shown	0.5416	0.4367	0.4348	0.4593
+on	val/back	specks per million	715.7	406.9	512.9	482.8
+on	val/back	PSNR just uncovered	24.02	23.08	23.03	23.26
+on	val/back	thin |difference|	18.88	20.08	20.85	20.79
+on	val/back	leaves |difference|	10.53	11.21	12.17	12.08
+on	val/back	moving object |difference|	8.037	8.136	8.589	8.33
+on	val/back	error change/frame	2.224	2.285	2.26	2.219
+on	val/back	thin change/frame	15.84	17.06	17.04	16.88
+on	val/back	leaves change/frame	8.556	8.605	8.946	8.936
+on	val/back	moving object change/frame	10.56	10.78	10.91	10.7
+on	val/bturn	PSNR whole frame	30.37	29.77	29.57	29.68
+on	val/bturn	fine detail: error	0.7238	0.7543	0.7593	0.744
+on	val/bturn	fine detail: share shown	0.5811	0.5007	0.4748	0.4919
+on	val/bturn	specks per million	759	395.2	452.7	425.6
+on	val/bturn	PSNR just uncovered	23.12	21.91	22.23	22.31
+on	val/bturn	thin |difference|	18.1	19.09	19.67	19.56
+on	val/bturn	leaves |difference|	7.23	7.77	8.883	8.785
+on	val/bturn	moving object |difference|	2.939	3.101	3.209	2.977
+on	val/bturn	error change/frame	2.421	2.523	2.443	2.39
+on	val/bturn	thin change/frame	18.09	19.84	18.6	18.22
+on	val/bturn	leaves change/frame	6.553	6.66	6.953	6.943
+on	val/bturn	moving object change/frame	2.402	2.438	2.433	2.394
+on	val/bwalk	PSNR whole frame	31.39	30.19	30.03	30.09
+on	val/bwalk	fine detail: error	0.5976	0.6576	0.6614	0.6429
+on	val/bwalk	fine detail: share shown	0.7009	0.5553	0.547	0.5637
+on	val/bwalk	specks per million	1037	655.3	814.6	748.4
+on	val/bwalk	PSNR just uncovered	22.42	21.19	21.37	21.66
+on	val/bwalk	thin |difference|	13.34	16.04	16.37	16.49
+on	val/bwalk	leaves |difference|	5.321	5.835	6.667	6.584
+on	val/bwalk	moving object |difference|	5.17	5.229	5.841	5.5
+on	val/bwalk	error change/frame	2.247	2.326	2.272	2.219
+on	val/bwalk	thin change/frame	12.21	13.02	12.28	12.04
+on	val/bwalk	leaves change/frame	4.534	4.697	4.9	4.876
+on	val/bwalk	moving object change/frame	6.145	6.234	6.542	6.28
+on	val/creep	PSNR whole frame	30.72	29.81	30.01	30.13
+on	val/creep	fine detail: error	0.6769	0.7278	0.73	0.7131
+on	val/creep	fine detail: share shown	0.5964	0.4488	0.4817	0.5115
+on	val/creep	specks per million	881.6	501.5	641.9	613.5
+on	val/creep	PSNR just uncovered	18.07	17.17	17.85	17.91
+on	val/creep	thin |difference|	16.01	18.08	17.71	17.64
+on	val/creep	leaves |difference|	7.244	7.931	8.554	8.52
+on	val/creep	moving object |difference|	5.476	5.533	5.764	5.524
+on	val/creep	error change/frame	2.187	2.248	2.201	2.147
+on	val/creep	thin change/frame	11.92	12.84	12.27	12.13
+on	val/creep	leaves change/frame	5.599	5.647	5.903	5.9
+on	val/creep	moving object change/frame	6.429	6.568	6.601	6.488
+on	val/sprint	PSNR whole frame	28.76	28.24	28.01	28.05
+on	val/sprint	fine detail: error	0.7222	0.7505	0.7346	0.7207
+on	val/sprint	fine detail: share shown	0.6815	0.5961	0.5523	0.5582
+on	val/sprint	specks per million	1333	697.9	1054	1019
+on	val/sprint	PSNR just uncovered	23.97	23.53	22.95	23.09
+on	val/sprint	thin |difference|	15.68	16.99	17.32	17.44
+on	val/sprint	leaves |difference|	5.115	5.361	6.419	6.37
+on	val/sprint	moving object |difference|	4.308	4.478	4.796	4.554
+on	val/sprint	error change/frame	3.43	3.555	3.322	3.283
+on	val/sprint	thin change/frame	16.09	16.72	14.01	13.82
+on	val/sprint	leaves change/frame	4.893	5.021	5.193	5.201
+on	val/sprint	moving object change/frame	4.542	4.645	4.738	4.621
+on	val/still	PSNR whole frame	31.72	29.93	30.19	30.29
+on	val/still	fine detail: error	0.6364	0.7211	0.7212	0.6997
+on	val/still	fine detail: share shown	0.6231	0.5239	0.5531	0.5564
+on	val/still	specks per million	636.3	403.2	546	511.7
+on	val/still	PSNR just uncovered	20.21	17.91	18.12	18.22
+on	val/still	thin |difference|	15.26	18.98	18.03	17.83
+on	val/still	leaves |difference|	6.726	7.554	7.996	7.907
+on	val/still	moving object |difference|	3.724	3.857	3.934	3.71
+on	val/still	error change/frame	1.446	1.896	1.788	1.76
+on	val/still	thin change/frame	8.917	17.28	15.33	14.96
+on	val/still	leaves change/frame	5.095	5.697	5.584	5.566
+on	val/still	moving object change/frame	3.351	3.384	3.378	3.358
+on	val/tilt	PSNR whole frame	29.75	29.39	28.95	29.05
+on	val/tilt	fine detail: error	0.7591	0.7799	0.8085	0.7961
+on	val/tilt	fine detail: share shown	0.5374	0.4636	0.4257	0.4484
+on	val/tilt	specks per million	715.1	458	621.5	610.1
+on	val/tilt	PSNR just uncovered	21.85	20.84	20.6	20.67
+on	val/tilt	thin |difference|	18.81	19.39	20.42	20.3
+on	val/tilt	leaves |difference|	7.691	8.039	9.215	9.127
+on	val/tilt	moving object |difference|	3.118	3.244	3.293	3.05
+on	val/tilt	error change/frame	2.372	2.416	2.35	2.311
+on	val/tilt	thin change/frame	18.27	18.98	18.06	17.93
+on	val/tilt	leaves change/frame	6.816	6.738	7.029	7.039
+on	val/tilt	moving object change/frame	2.346	2.403	2.353	2.327
+on	val/whip	PSNR whole frame	33.37	32.66	32.6	32.7
+on	val/whip	fine detail: error	0.6744	0.7187	0.7237	0.7103
+on	val/whip	fine detail: share shown	0.5783	0.4567	0.4671	0.5015
+on	val/whip	specks per million	266.4	173.8	209	213.2
+on	val/whip	PSNR just uncovered	31	30.58	31.3	31.26
+on	val/whip	thin |difference|	11.28	12.89	12.88	12.75
+on	val/whip	leaves |difference|	6.302	7.002	7.358	7.388
+on	val/whip	moving object |difference|	3.336	3.494	3.559	3.364
+on	val/whip	error change/frame	1.728	1.738	1.701	1.681
+on	val/whip	thin change/frame	8.503	8.645	8.437	8.413
+on	val/whip	leaves change/frame	4.854	4.908	4.873	4.917
+on	val/whip	moving object change/frame	2.713	2.771	2.76	2.734

@@ -9,15 +9,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = json.load(open(f'{ROOT}/docs/data/benchmarks.json', encoding='utf-8'))
 SAMPLE = {r['id']: r for r in DATA['sample']}
 MOTION = {r['id']: r for r in DATA['motion']}
+DETAIL = {r['scene']: r for r in DATA['detail']}
 FONT = "-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 THEMES = {
-    'light': dict(bg='#ffffff', panel='#f6f8fa', line='#d1d9e0', text='#1f2328', dim='#59636e', this='#0d9488', beta3='#6366f1', other='#8b98a5', onbar='#ffffff',
+    'light': dict(bg='#ffffff', panel='#f6f8fa', line='#d1d9e0', text='#1f2328', dim='#59636e', fast='#7c83f7', medium='#0284c7', quality='#0d9488', other='#8b98a5', onbar='#ffffff',
                   night='#eef6f6', wire='#0f766e'),
-    'dark': dict(bg='#0d1117', panel='#151b23', line='#3d444d', text='#f0f6fc', dim='#9198a1', this='#2dd4bf', beta3='#8b8ff8', other='#66707b', onbar='#0d1117',
+    'dark': dict(bg='#0d1117', panel='#151b23', line='#3d444d', text='#f0f6fc', dim='#9198a1', fast='#8b8ff8', medium='#38bdf8', quality='#2dd4bf', other='#66707b', onbar='#0d1117',
                  night='#0f1a20', wire='#5eead4'),
 }
-LABEL = {'official': 'AMD 4.1.2 (official)', 'exact': 'cyboman exact', 'beta3': 'cyboman beta 3', 'noexcuse-plus': 'NoExcuse FSR4+', 'noexcuse-minus': 'NoExcuse FSR4-',
-         'noexcuse-lite': 'NoExcuse FSR4- Lite', 'this': 'fsr4-override'}
+OURS = ('fast', 'medium', 'quality')
+LABEL = {'amd': 'AMD 4.1.2 (official)', 'exact': 'cyboman exact', 'beta3': 'cyboman beta 3', 'noexcuse-plus': 'NoExcuse FSR4+', 'noexcuse-minus': 'NoExcuse FSR4-',
+         'noexcuse-lite': 'NoExcuse FSR4- Lite', 'fast': 'Filigree fast', 'medium': 'Filigree medium', 'quality': 'Filigree quality'}
+
+
+def color(i):
+    return i if i in OURS else 'other'
 
 
 class Svg:
@@ -53,30 +59,37 @@ class Svg:
             f.write('\n'.join(self.out + ['</svg>', '']))
 
 
+def legend(s, x, y, keys, names):
+    for key in keys:
+        s.rect(x, y, 12, 12, color(key), 3)
+        s.text(x + 18, y + 11, names[key], 13, 'text' if key == 'quality' else 'dim', weight=700 if key == 'quality' else 400)
+        x += 44 + 7.4 * len(names[key])
+
+
 def speed(theme):
     rows = sorted(DATA['sample'], key=lambda r: r['ms'])
-    s = Svg(860, 92 + 38 * len(rows), theme, 'Upscaler time per frame and frame rate, 1080p to 4K, RX 7800 XT')
+    s = Svg(860, 92 + 34 * len(rows), theme, 'Upscaler time per frame and frame rate, 1080p to 4K, RX 7800 XT')
     s.text(20, 30, 'Upscaler time per frame', 17, weight=600)
     s.text(20, 51, 'milliseconds on an RX 7800 XT, 1080p → 4K, less is better', 13, 'dim')
     s.text(840, 51, 'FPS in the sample', 13, 'dim', 'end')
     x0, scale = 190, 520 / max(r['ms'] for r in rows)
     for i, r in enumerate(rows):
-        y, mine = 70 + 38 * i, r['id'] == 'this'
-        s.text(x0 - 12, y + 18, LABEL[r['id']], 13, 'text' if mine else 'dim', 'end', 700 if mine else 400)
-        s.rect(x0, y, r['ms'] * scale, 26, {'this': 'this', 'beta3': 'beta3'}.get(r['id'], 'other'), 4)
-        s.text(x0 + r['ms'] * scale - 10, y + 18, f"{r['ms']:.2f}", 13, 'onbar', 'end', 700)
-        s.text(840, y + 18, f"{r['fps']:.1f}", 13, 'text' if mine else 'dim', 'end', 700 if mine else 400)
+        y, mine = 70 + 34 * i, r['id'] in OURS
+        s.text(x0 - 12, y + 17, LABEL[r['id']], 13, 'text' if mine else 'dim', 'end', 700 if mine else 400)
+        s.rect(x0, y, r['ms'] * scale, 24, color(r['id']), 4)
+        s.text(x0 + r['ms'] * scale - 10, y + 17, f"{r['ms']:.2f}", 13, 'onbar', 'end', 700)
+        s.text(840, y + 17, f"{r['fps']:.1f}", 13, 'text' if mine else 'dim', 'end', 700 if mine else 400)
     s.save(f'speed-{theme}')
 
 
 def tradeoff(theme):
-    s = Svg(860, 400, theme, 'Quality against upscaler time for seven FSR 4 variants')
+    s = Svg(860, 400, theme, 'Quality against upscaler time for nine FSR 4 variants')
     s.text(20, 30, 'What the speed costs', 17, weight=600)
     s.text(20, 51, 'picture against native 4K anti-aliasing, camera moving; up and to the left is better', 13, 'dim')
     # label side per variant: (dx, dy, anchor)
-    right = (10, 4, 'start')
-    panels = [('PSNR (dB)', 'psnr_db', 34.8, 36.2, 0.2, '%.1f', {'official': (0, -12, 'middle'), 'exact': (0, 20, 'middle'), 'noexcuse-plus': (0, -12, 'middle')}),
-              ('Fine detail kept (1 = as sharp as native)', 'detail', 0.5, 0.9, 0.1, '%.1f', {'beta3': (-4, -11, 'start'), 'this': (12, 4, 'start'), 'official': (0, -12, 'middle'), 'exact': (0, -12, 'middle'), 'noexcuse-plus': (0, 20, 'middle')})]
+    right, up, down = (11, 4, 'start'), (0, -12, 'middle'), (0, 21, 'middle')
+    panels = [('PSNR (dB)', 'psnr_db', 34.8, 36.2, 0.2, '%.1f', {'amd': up, 'exact': down, 'noexcuse-plus': up, 'fast': (-2, 21, 'middle'), 'beta3': right}),
+              ('Fine detail kept (1 = as sharp as native)', 'detail', 0.5, 0.9, 0.1, '%.1f', {'fast': (-8, -12, 'start'), 'beta3': (11, 9, 'start'), 'medium': (11, 9, 'start'), 'amd': up, 'exact': up, 'noexcuse-plus': down})]
     for k, (name, key, lo, hi, step, fmt, side) in enumerate(panels):
         x0, y0, w, h = 58 + 425 * k, 104, 350, 240
         X = lambda ms: x0 + (ms - 1.5) / 3.0 * w
@@ -90,44 +103,68 @@ def tradeoff(theme):
             s.text(X(ms), y0 + h + 18, f'{ms:g}', 11, 'dim', 'middle')
         s.text(x0 + w / 2, y0 + h + 38, 'upscaler time (ms)', 12, 'dim', 'middle')
         for r in DATA['sample']:
-            mine = r['id'] == 'this'
+            if r['id'] == 'beta3': continue      # the same picture as fast, bit for bit, 0.05 ms slower: one point
+            mine = r['id'] in OURS
             dx, dy, anchor = side.get(r['id'], right)
-            x, y = X(r['ms']), Y(r[key])
-            s.label(x + dx, y + dy, LABEL[r['id']], 12, 'text' if mine else 'dim', anchor, 700 if mine else 400)
-        for r in sorted(DATA['sample'], key=lambda r: r['id'] == 'this'):
-            s.circle(X(r['ms']), Y(r[key]), 7 if r['id'] == 'this' else 5.5, {'this': 'this', 'beta3': 'beta3'}.get(r['id'], 'other'), stroke=s.c['bg'], stroke_width=1.5)
+            s.label(X(r['ms']) + dx, Y(r[key]) + dy, {'fast': 'fast (= beta 3)', 'medium': 'medium', 'quality': 'Filigree quality'}.get(r['id'], LABEL[r['id']]), 12, 'text' if mine else 'dim', anchor, 700 if mine else 400)
+        for r in sorted(DATA['sample'], key=lambda r: r['id'] in OURS):
+            if r['id'] != 'beta3': s.circle(X(r['ms']), Y(r[key]), 7 if r['id'] in OURS else 5.5, color(r['id']), stroke=s.c['bg'], stroke_width=1.5)
     s.save(f'tradeoff-{theme}')
 
 
 def motion(theme):
-    ids = [('wires_slow', 'Thin wires', 'slow pan'), ('wires_fast', 'Thin wires', 'fast pan'), ('stripes', 'Fine stripes', 'on a moving object'),
-           ('railing', 'Railing', 'bars in front'), ('background', 'Background', 'while panning'), ('ghost', 'Ghost outline', 'behind an object')]
-    s = Svg(860, 372, theme, 'Flicker of thin detail in motion for AMD FSR 4.1.2, cyboman beta 3 and fsr4-override')
+    ids = [('wires_slow', 'Thin wires', 'slow pan'), ('wires_fast', 'Thin wires', 'fast pan'), ('wires_sub', 'Thin lines', 'sub-pixel pan'), ('stripes', 'Fine stripes', 'on a moving object'),
+           ('railing', 'Railing', 'bars in front'), ('ghost', 'Ghost outline', 'behind an object')]
+    s = Svg(860, 372, theme, 'Flicker of thin detail in motion for the three versions of Filigree and AMD FSR 4.1.2')
     s.text(20, 30, 'Flicker and ghosting in motion', 17, weight=600)
-    s.text(20, 51, 'cyboman beta 3 = 100, less is better; synthetic scenes with a known true picture, 1080p → 4K', 13, 'dim')
-    x = 20
-    for key, name, w in (('official', 'AMD 4.1.2 (official)', 160), ('beta3', 'cyboman beta 3', 130), ('this', 'fsr4-override', 0)):
-        s.rect(x, 68, 12, 12, 'other' if key == 'official' else key, 3)
-        s.text(x + 18, 79, name, 13, 'text' if key == 'this' else 'dim', weight=700 if key == 'this' else 400)
-        x += w
-    y0, h, gw = 318, 200, 136
+    s.text(20, 51, 'cyboman beta 3 (= fast) is 100, less is better; synthetic scenes with a known true picture, 1080p → 4K', 13, 'dim')
+    legend(s, 20, 68, OURS + ('amd',), LABEL)
+    y0, h = 318, 172
     for v in (0, 50, 100):
         s.line(48, y0 - v / 100 * h, 840, y0 - v / 100 * h, stroke_width=1, opacity=0.6)
         s.text(40, y0 - v / 100 * h + 4, str(v), 11, 'dim', 'end')
     for i, (mid, name, sub) in enumerate(ids):
-        r, gx = MOTION[mid]['performance'], 58 + 132 * i
-        for j, key in enumerate(('official', 'beta3', 'this')):
-            v = 100 * r[key] / r['beta3']
-            bx, bh = gx + 38 * j, v / 100 * h
-            s.rect(bx, y0 - bh, 34, bh, 'other' if key == 'official' else key, 3)
-            s.label(bx + 17, y0 - bh - 6, f'{v:.0f}', 12, 'text' if key == 'this' else 'dim', 'middle', 700 if key == 'this' else 400)
-        s.text(gx + 55, y0 + 20, name, 13, 'text', 'middle', 600)
-        s.text(gx + 55, y0 + 37, sub, 12, 'dim', 'middle')
+        r, gx = MOTION[mid]['performance'], 56 + 132 * i
+        for j, key in enumerate(OURS + ('amd',)):
+            v = 100 * r[key] / r['fast']
+            bx, bh = gx + 29 * j, v / 100 * h
+            s.rect(bx, y0 - bh, 26, bh, color(key), 3)
+            s.label(bx + 13, y0 - bh - 6, f'{v:.0f}', 12, 'text' if key == 'quality' else 'dim', 'middle', 700 if key == 'quality' else 400)
+        s.text(gx + 57, y0 + 20, name, 13, 'text', 'middle', 600)
+        s.text(gx + 57, y0 + 37, sub, 12, 'dim', 'middle')
     s.save(f'motion-{theme}')
 
 
+def detail(theme):
+    groups = [('Pans by fractions of a pixel', [('perf/subslow', 'slow'), ('perf/subfast', 'fast')]),
+              ('3D scenes', [('val/still', 'standing'), ('val/creep', 'creeping'), ('val/whip', 'fast turn'), ('val/bturn', 'turn'), ('val/bwalk', 'fast walk'), ('perf/walk3d', 'walk'), ('val/tilt', 'tilt'), ('val/sprint', 'sprint')])]
+    keys, lo, hi, y0, h = ('medium', 'quality', 'amd'), -0.5, 2, 318, 210
+    s = Svg(860, 384, theme, 'Distance to the true picture in motion: gain over cyboman beta 3 in dB, for medium, quality and AMD FSR 4.1.2')
+    s.text(20, 30, 'How close to the true picture, in motion', 17, weight=600)
+    s.text(20, 51, 'PSNR gain over cyboman beta 3 (= fast) in dB, more is better; 1080p → 4K, sharpening off', 13, 'dim')
+    legend(s, 20, 68, keys, LABEL)
+    Y = lambda v: y0 - (v - lo) / (hi - lo) * h
+    for v in (0, 1, 2):
+        s.line(48, Y(v), 840, Y(v), stroke_width=1.5 if v == 0 else 1, opacity=1 if v == 0 else 0.6)
+        s.text(40, Y(v) + 4, f'+{v}' if v else '0', 11, 'dim', 'end')
+    gx = 58
+    for title, scenes in groups:
+        s.text(gx + 38.5 * len(scenes) - 4, y0 + 48, title, 13, 'text', 'middle', 600)
+        for scene, name in scenes:
+            r = DETAIL[scene]['psnr_db']
+            for j, key in enumerate(keys):
+                v = r[key] - r['fast']
+                bx = gx + 23 * j
+                s.rect(bx, min(Y(v), Y(0)), 20, max(abs(Y(v) - Y(0)), 1), color(key), 2)
+                s.label(bx + 10, Y(max(v, 0)) - 6 if v >= 0 else Y(v) + 14, '0.0' if abs(v) < 0.05 else f'{v:+.1f}'.replace('-', '−'), 11, 'text' if key == 'quality' else 'dim', 'middle', 700 if key == 'quality' else 400)
+            s.text(gx + 33, y0 + 26, name, 12, 'dim', 'middle')
+            gx += 77
+        gx += 14
+    s.save(f'detail-{theme}')
+
+
 def banner(theme):
-    s = Svg(1280, 320, theme, 'fsr4-override, an unofficial build of cyboman’s FSR 4 beta 3')
+    s = Svg(1280, 320, theme, 'Filigree, an unofficial build of cyboman’s FSR 4 beta 3')
     s.rect(0.5, 0.5, 1279, 319, 'night', 18, stroke=s.c['line'])
     s.out.append('<clipPath id="c"><rect width="1280" height="320" rx="18"/></clipPath><g clip-path="url(#c)">')
     # a wire drawn on a grid that gets finer from left to right: cells the wire touches are filled
@@ -146,14 +183,14 @@ def banner(theme):
         pts = ' '.join(f'{px},{f(px):.1f}' for px in range(x, 1290, 6))
         s.add('polyline', points=pts, fill='none', stroke=s.c['wire'], stroke_width=4, stroke_linecap='round')
     s.out.append('</g>')
-    s.text(64, 128, 'fsr4-override', 68, weight=800, letter_spacing=-1.5)
-    s.text(66, 176, 'Faster than AMD’s FSR 4.1.2 on an RX 7800 XT,', 25, 'dim')
-    s.text(66, 208, 'steadier in motion than the beta it is built on', 25, 'dim')
-    s.text(66, 258, 'unofficial build of cyboman’s FSR 4 beta 3', 19, 'this', weight=600)
+    s.text(64, 128, 'Filigree', 78, weight=800, letter_spacing=-1.5)
+    s.text(66, 176, 'FSR 4 at half the cost on an RX 7800 XT,', 25, 'dim')
+    s.text(66, 208, 'with rules that keep thin detail in the picture', 25, 'dim')
+    s.text(66, 258, 'unofficial build of cyboman’s FSR 4 beta 3', 19, 'quality', weight=600)
     s.save(f'banner-{theme}')
 
 
 os.makedirs(f'{ROOT}/docs/img', exist_ok=True)
 for t in THEMES:
-    for draw in (banner, speed, tradeoff, motion):
+    for draw in (banner, speed, tradeoff, motion, detail):
         draw(t)

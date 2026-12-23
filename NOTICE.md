@@ -47,6 +47,8 @@ The version name the DLL reports is still cyboman's, `4.1.2-beta3-cyboman`. This
 - **bbport** ([deadinside28/bloodborne_pc](https://github.com/deadinside28/bloodborne_pc)), GPL-2.0-or-later: the scripts in `windows/dxil/`, which made the shaders in `windows/prebuilt/fsr4-overrides/`,
   are adapted from it. See `windows/prebuilt/NOTICE.md` in the repository.
 - **FidelityFX Super Resolution 1** (its sharpening, RCAS), Copyright (c) Advanced Micro Devices, Inc., MIT license (text below, AMD's): `shaders/sharpen.hlsl` is a rewrite of that filter with one rule added.
+- **Pictures in the documentation** (`docs/img/*.png`, `*.gif`; not in the release archives): stills of AMD's FSR sample, which shows Intel's Sponza scene by Frank Meinl and others, 2022, and synthetic scenes made with its textures.
+  From the [Intel Sample Library](https://www.intel.com/content/www/us/en/developer/topic-technology/graphics-processing-research/samples.html), offered there for personal and educational use. The project's license does not cover them.
 - **OptiScaler's plugin header** (`optiscaler_plugin.h`), Copyright (c) 2026 OptiScaler contributors, MIT license (text below).
 - **llvm-mingw's runtime libraries**, linked statically into the upscaler: libc++, libunwind and compiler-rt (Apache-2.0 with LLVM exceptions) and the mingw-w64 runtime (Zope Public License 2.1 and
   public domain), <https://github.com/mstorsjo/llvm-mingw>.
