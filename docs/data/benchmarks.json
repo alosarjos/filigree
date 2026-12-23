@@ -1,0 +1,36 @@
+{
+  "note": "Source of every number in the README, docs/BENCHMARKS.md and the charts. Method and limits: docs/BENCHMARKS.md.",
+  "sessions": {
+    "A": "2026-12-22, Proton Wineland 11.0-20261217",
+    "B": "2026-12-22, same setup as A",
+    "C": "2026-12-12, Proton Wineland 20261211-hf1; its quality values are from session A"
+  },
+  "sample": [
+    {"id": "official", "name": "AMD FSR 4.1.2 (official, INT8)", "fps": 110.0, "ms": 4.21, "harness_4k_ms": 3.914, "harness_1440p_ms": 1.696, "psnr_db": 35.96, "tpsnr_db": 32.96, "detail": 0.822, "session": "A"},
+    {"id": "exact", "name": "cyboman exact", "fps": 123.0, "ms": 3.26, "harness_4k_ms": 3.111, "harness_1440p_ms": 1.379, "psnr_db": 35.96, "tpsnr_db": 32.96, "detail": 0.822, "session": "A"},
+    {"id": "beta3", "name": "cyboman beta 3 (Full)", "fps": 146.7, "ms": 1.96, "harness_4k_ms": 1.936, "harness_1440p_ms": 0.882, "psnr_db": 35.62, "tpsnr_db": 32.61, "detail": 0.608, "session": "C"},
+    {"id": "noexcuse-plus", "name": "NoExcuse-SR FSR4+", "fps": 119.6, "ms": 3.5, "harness_4k_ms": 3.146, "harness_1440p_ms": 1.416, "psnr_db": 36.08, "tpsnr_db": 33.09, "detail": 0.782, "session": "A"},
+    {"id": "noexcuse-minus", "name": "NoExcuse-SR FSR4-", "fps": 136.9, "ms": 2.46, "harness_4k_ms": 2.213, "harness_1440p_ms": 1.07, "psnr_db": 35.17, "tpsnr_db": 32.22, "detail": 0.57, "session": "A"},
+    {"id": "noexcuse-lite", "name": "NoExcuse-SR FSR4- Lite", "fps": 145.8, "ms": 2.03, "harness_4k_ms": 1.776, "harness_1440p_ms": 0.908, "psnr_db": 34.96, "tpsnr_db": 32.02, "detail": 0.528, "session": "A"},
+    {"id": "this", "name": "fsr4-override (this build)", "fps": 146.5, "ms": 1.99, "harness_4k_ms": 1.968, "harness_1440p_ms": 0.905, "psnr_db": 35.74, "tpsnr_db": 32.77, "detail": 0.603, "session": "B"}
+  ],
+  "motion": [
+    {"id": "wires_slow", "name": "Thin wires, slow pan", "unit": "change", "performance": {"official": 2.94, "beta3": 16.096, "this": 2.808}, "balanced": {"official": 3.66, "beta3": 9.444, "this": 3.237}},
+    {"id": "wires_fast", "name": "Thin wires, fast pan", "unit": "change", "performance": {"official": 3.93, "beta3": 16.111, "this": 5.056}, "balanced": {"official": 4.02, "beta3": 10.604, "this": 3.832}},
+    {"id": "wires_sky", "name": "Dark wires against the sky", "unit": "change", "performance": {"official": null, "beta3": 13.895, "this": 6.519}, "balanced": {"official": null, "beta3": 9.033, "this": 4.676}},
+    {"id": "wires_own", "name": "Dark wires with their own motion", "unit": "change", "performance": {"official": 34.6, "beta3": 32.439, "this": 23.033}, "balanced": {"official": null, "beta3": 15.558, "this": 9.839}},
+    {"id": "stripes", "name": "Fine stripes", "unit": "change", "performance": {"official": 1.23, "beta3": 5.444, "this": 3.96}, "balanced": {"official": 1.62, "beta3": 3.452, "this": 2.265}},
+    {"id": "railing", "name": "Railing bars", "unit": "change", "performance": {"official": 0.581, "beta3": 0.617, "this": 0.255}, "balanced": {"official": 1.038, "beta3": 1.021, "this": 0.345}},
+    {"id": "background", "name": "Moving background", "unit": "change", "performance": {"official": 0.19, "beta3": 0.314, "this": 0.242}, "balanced": {"official": 0.212, "beta3": 0.264, "this": 0.232}},
+    {"id": "ghost", "name": "Ghost outline behind a moving object", "unit": "error", "performance": {"official": 4.05, "beta3": 6.142, "this": 4.028}, "balanced": {"official": 4.87, "beta3": 6.96, "this": 5.374}},
+    {"id": "uncovered", "name": "Areas just uncovered", "unit": "psnr_db", "performance": {"official": 33.16, "beta3": 31.822, "this": 32.587}, "balanced": {"official": 33.67, "beta3": 32.387, "this": 33.682}},
+    {"id": "brightness", "name": "Brightness of the wires (true: 199.6)", "unit": "brightness", "performance": {"official": 189.6, "beta3": 140.169, "this": 182.527}, "balanced": {"official": 191.3, "beta3": 164.99, "this": 175.952}}
+  ],
+  "costs": [
+    {"name": "Frame after a sudden drop of light: too bright by (of 255)", "mode": "performance", "beta3": 0.314, "this": 0.56},
+    {"name": "Lag behind a fade in a pan, mid gray (frames)", "mode": "balanced", "beta3": 1.322, "this": 1.382},
+    {"name": "Dark wires with their own motion: error (of 255)", "mode": "performance", "beta3": 57.338, "this": 59.415},
+    {"name": "Railing with the gaps between its bars: PSNR (dB)", "mode": "performance", "beta3": 36.782, "this": 36.364},
+    {"name": "Foliage flicker (of 255)", "mode": "balanced", "beta3": 10.868, "this": 11.022}
+  ]
+}

@@ -28,7 +28,7 @@ in the first commit of this repository. Changes by alosarjos; the git history ha
 
 | Date | Change | Files in `research/lossy-beta/` |
 |---|---|---|
-| 2026-12-12 | Keeps its own passes when the game chains version descriptors (Cyberpunk 2077) | `fsr4_lossy_beta.cpp` |
+| 2026-12-12 | Keeps its own passes when the game chains version descriptors, as Cyberpunk 2077 does | `fsr4_lossy_beta.cpp` |
 | 2026-12-12 | Uses the rewritten model passes of cyboman's `exact` build | `build.sh`, `use_exact_overrides.py` (new) |
 | 2026-12-12 | Extra compiler flags for diagnostic builds | `build.sh` |
 | 2026-12-22 | The five motion rules | `fsr4_lossy_beta.cpp`, `shaders/final.hlsl`, `shaders/motion_depth.hlsl` (new), `build.sh`, `order.txt` |

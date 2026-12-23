@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="358" viewBox="0 0 860 358" role="img" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Upscaler time per frame and frame rate, 1080p to 4K, RX 7800 XT</title>
+<text x="20" y="30" font-size="17" fill="#f0f6fc" text-anchor="start" font-weight="600">Upscaler time per frame</text>
+<text x="20" y="51" font-size="13" fill="#9198a1" text-anchor="start" font-weight="400">milliseconds on an RX 7800 XT, 1080p → 4K, less is better</text>
+<text x="840" y="51" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">FPS in the sample</text>
+<text x="178" y="88" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">cyboman beta 3</text>
+<rect x="190" y="70" width="242.09" height="26" rx="4" fill="#8b8ff8"/>
+<text x="422.09" y="88" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">1.96</text>
+<text x="840" y="88" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">146.7</text>
+<text x="178" y="126" font-size="13" fill="#f0f6fc" text-anchor="end" font-weight="700">fsr4-override</text>
+<rect x="190" y="108" width="245.8" height="26" rx="4" fill="#2dd4bf"/>
+<text x="425.8" y="126" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">1.99</text>
+<text x="840" y="126" font-size="13" fill="#f0f6fc" text-anchor="end" font-weight="700">146.5</text>
+<text x="178" y="164" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">NoExcuse FSR4- Lite</text>
+<rect x="190" y="146" width="250.74" height="26" rx="4" fill="#66707b"/>
+<text x="430.74" y="164" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">2.03</text>
+<text x="840" y="164" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">145.8</text>
+<text x="178" y="202" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">NoExcuse FSR4-</text>
+<rect x="190" y="184" width="303.85" height="26" rx="4" fill="#66707b"/>
+<text x="483.85" y="202" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">2.46</text>
+<text x="840" y="202" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">136.9</text>
+<text x="178" y="240" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">cyboman exact</text>
+<rect x="190" y="222" width="402.66" height="26" rx="4" fill="#66707b"/>
+<text x="582.66" y="240" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">3.26</text>
+<text x="840" y="240" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">123.0</text>
+<text x="178" y="278" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">NoExcuse FSR4+</text>
+<rect x="190" y="260" width="432.3" height="26" rx="4" fill="#66707b"/>
+<text x="612.3" y="278" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">3.50</text>
+<text x="840" y="278" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">119.6</text>
+<text x="178" y="316" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">AMD 4.1.2 (official)</text>
+<rect x="190" y="298" width="520.0" height="26" rx="4" fill="#66707b"/>
+<text x="700.0" y="316" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">4.21</text>
+<text x="840" y="316" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">110.0</text>
+</svg>
