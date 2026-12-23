@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // AMD's sharpening (RCAS of FidelityFX Super Resolution 1, Copyright (c) Advanced Micro Devices, Inc., MIT license, see NOTICE.md) as the FSR 4 DLL runs it: on the tone-mapped picture, then the
-// inverse tone mapping. Added: LoneDots. A pixel that stands out from all four neighbours is brought back to within a small step of the nearest one, before the sharpening would raise it further.
+// inverse tone mapping. Added: LoneDots. A pixel that stands out from all four neighbours is brought back to within a step of the nearest one (a smaller step takes distant detail away), before the sharpening would raise it further.
 Texture2D<float4> tIn : register(t18); RWTexture2D<float4> uOut : register(u11);
 #ifdef AE
 Texture2D<float> tExp : register(t17);
