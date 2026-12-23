@@ -1,6 +1,6 @@
 # 2. Motion: thin detail that stays
 
-*December 22, 2026. Outcome: the `medium` version, first published as fsr4-override 0.0.1.*
+*December 22, 2026. Outcome: the `medium` version, first published as fsr4-override 0.0.1. Two of its rules were [changed on December 23](#the-fix-for-3d-walks); the numbers before that section are those of 0.0.1.*
 
 The complaint that started it: hanging cables in CONTROL Resonant that sparkle when the camera moves. The goal was less flicker on thin detail for at most 0.1 ms at 4K. [HOW-IT-WORKS.md](../HOW-IT-WORKS.md) explains the pipeline that this page talks about.
 *Change* is how much a detail changes between frames once its motion is taken out, in levels of 255. All percentages are against the same source without the rules (today's `fast`), 1080p → 4K unless noted.
@@ -90,7 +90,7 @@ The scenes of this round were pans and moving objects. The 3D scenes of the next
 | | walk | fast walk | tilt | sprint | standing still |
 |---|--:|--:|--:|--:|--:|
 | `fast`: no rules | 29.23 (350) | 29.93 (492) | 29.40 (276) | 28.28 (416) | 29.87 (237) |
-| **`medium`** | 28.84 (425) | 29.77 (555) | 28.95 (402) | 27.93 (716) | 30.17 (327) |
+| **`medium` 0.0.1** | 28.84 (425) | 29.77 (555) | 28.95 (402) | 27.93 (716) | 30.17 (327) |
 | `medium` without `ThinHistory` | 28.76 (410) | 29.70 (535) | 28.92 (397) | 27.94 (693) | 29.89 (303) |
 | `medium` without `Uncovered` | 28.92 (406) | 29.63 (517) | 28.96 (375) | 27.85 (725) | 30.15 (314) |
 | `medium` without `LineLock` | 28.85 (409) | 29.79 (521) | 28.96 (402) | 27.94 (687) | 29.98 (247) |
@@ -101,7 +101,44 @@ The scenes of this round were pans and moving objects. The 3D scenes of the next
   motion, but when the camera moves forward everything near moves against what is behind it, so it also acts around leaves and mesh.
 - **What the rules buy there** is little: thin things change 3 to 14 % less from frame to frame in those four scenes. When the camera stands still, `medium` is ahead of `fast`.
 
-So the rules are worth the most in pans and around thin things that move by themselves, and cost accuracy in a walk. Limiting these two rules in a walk is the next thing to try. Until then, `Steady=0` or `Outlines=0` turns either of them off.
+So the rules were worth the most in pans and around thin things that move by themselves, and cost accuracy in a walk.
+
+## The fix for 3D walks
+
+The parts of both rules were tried one by one on the five scenes above, on top of `quality`:
+
+- **`Outlines` does two things.** Following the motion of the nearer thing helps in a walk too (0.08 to 0.13 dB). What hurt was the other part, trusting the history by at least 0.7: without it, 0.22 to 0.49 dB came back in the four scenes with a moving camera.
+- **`Steady` hurt for the same reason.** In a walk nearly everything moves by fractions of a pixel. Each read of the history between its pixels blurs it, and both rules hold on to it all the same.
+
+So both now look at how far between its pixels the history was read. On whole pixels nothing changes. In the middle of four pixels, `Outlines` asks for a trust of 0.35 instead of 0.7, and `Steady` keeps a quarter of its strength.
+
+| Variant tried | Result |
+|---|---|
+| `Outlines` without its trust limit | +0.22 to +0.49 dB in the walks, but dark wires with their own motion change 15 % more |
+| The limit only where the samples miss the line | the same |
+| The limit only on lines | +0.16 to +0.56 dB, but just-uncovered areas lose 0.25 dB and the wires change 4 % more |
+| The limit only on thin things, told by the depth | +0.05 to +0.19 dB, and more time in the depth pass |
+| The same, told by the sign of the depth step | up to 3 dB worse in just-uncovered areas |
+| `Outlines` without following the nearer motion | 0.08 to 0.13 dB worse in the walks, and the wires change 25 % more |
+| **Both rules by the place of the read** | **+0.27 to +0.44 dB in the walks, and the wires as steady as before** |
+
+A stronger dependence in `Steady` gave another 0.01 to 0.04 dB and let cables change a little more, a weaker one the opposite. The middle was kept.
+
+**Check on scenes that were not used for this.** Six more 3D scenes were made for it, and run only after the choice. PSNR in dB and, in brackets, specks per million:
+
+| | walk | walk and turn | run | walk and look up | creeping | standing still |
+|---|--:|--:|--:|--:|--:|--:|
+| `fast`: no rules | 28.84 (419) | 28.66 (375) | 29.24 (382) | 28.79 (310) | 29.56 (336) | 29.71 (276) |
+| `medium` 0.0.1 | 28.42 (518) | 28.33 (560) | 28.74 (526) | 28.34 (427) | 29.51 (392) | 29.85 (400) |
+| **`medium`** | 28.83 (466) | 28.74 (447) | 29.21 (445) | 28.69 (369) | 29.66 (385) | 29.92 (395) |
+| **`quality`** | 28.88 (454) | 28.81 (450) | 29.26 (449) | 28.73 (364) | 29.72 (359) | 29.96 (352) |
+
+- **`medium` went from up to 0.50 dB behind `fast` to at most 0.10 dB behind it**, and `quality` is at most 0.05 dB behind. Thin things still change 3 to 10 % less than with `fast`.
+- **There are still more specks than with `fast`**, 7 to 28 % with `quality`, and fewer than before in the walks.
+- **The time is the same** within 0.01 ms.
+- **What it costs:** two new flat scenes have cables that move on their own by fractions of a pixel. There they change up to 9 % more per frame than with 0.0.1 (still 17 % less than with `fast` when they move fast) and are 6 to 9 % closer to the truth. In both, `fast` stays closer to it at 4K Performance:
+  by 10 % for fast cables and by 32 % for slow ones, against 20 and 41 % before.
+- In the scenes that move by whole pixels hardly anything changes, so the tables above still hold. The largest difference: 4 to 5 % more specks around dark wires with their own motion in 4K Balanced.
 
 ## A real game
 

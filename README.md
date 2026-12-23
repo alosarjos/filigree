@@ -32,13 +32,13 @@ One DLL holds all three. Pick one with `Preset` in `cyboman-fsr4.ini`:
 | `Preset` | What it does | Upscaler | FPS | PSNR | Fine detail |
 |---|---|--:|--:|--:|--:|
 | `fast` | No rules: the picture of cyboman's beta 3, bit for bit | 1.91 ms | 148.4 | 35.62 dB | 0.608 |
-| `medium` | Five **motion rules**: thin detail holds still when things move | 1.99 ms | 146.7 | 35.74 dB | 0.605 |
-| **`quality`** (default) | The motion rules and four **detail rules**: sharper as well | **2.07 ms** | **144.9** | **36.03 dB** | **0.714** |
+| `medium` | Five **motion rules**: thin detail holds still when things move | 2.00 ms | 146.8 | 35.74 dB | 0.609 |
+| **`quality`** (default) | The motion rules and four **detail rules**: sharper as well | **2.08 ms** | **144.9** | **36.03 dB** | **0.714** |
 | *AMD FSR 4.1.2, to compare* | *The official DLL* | *4.21 ms* | *110.3* | *35.95 dB* | *0.822* |
 
 RX 7800 XT, AMD's FSR sample, 1080p → 4K, camera moving. PSNR is the closeness to native 4K, fine detail is the sharpness left (1 = native).
 
-**In short:** `quality` takes 51 % less upscaler time than AMD's FSR 4.1.2 and gives 31 % more frames. In this scene it is as close to native 4K as AMD's picture, though not as sharp. In 3D scenes with a known true picture AMD's is still the better one, and while the camera walks even `fast` is a little closer to it than `medium` and `quality`: there the rules trade some accuracy for steadiness.
+**In short:** `quality` takes 51 % less upscaler time than AMD's FSR 4.1.2 and gives 31 % more frames. In this scene it is as close to native 4K as AMD's picture, though not as sharp. In 3D scenes with a known true picture AMD's is still the better one.
 
 ## See the difference
 
@@ -66,7 +66,7 @@ RX 7800 XT, AMD's FSR sample, 1080p → 4K, camera moving. PSNR is the closeness
 ## Download
 
 > [!NOTE]
-> The latest release, **0.0.1**, still has the project's old name, `fsr4-override`, and contains only what is now `medium`. Its files, folder and log lines are named after the old name too; its `INSTALL.txt` has the right steps. For the three versions,
+> The latest release, **0.0.1**, still has the project's old name, `fsr4-override`, and contains only an earlier form of what is now `medium`. Its files, folder and log lines are named after the old name too; its `INSTALL.txt` has the right steps. For the three versions,
 > [build `main` yourself](#build-it-yourself) until the next release.
 
 Get the archive for your setup from the **[releases page](https://github.com/alosarjos/filigree/releases)**:
@@ -143,7 +143,7 @@ game, a GPU with shader model 6.6 and the Microsoft Visual C++ runtime (2015-202
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/speed-dark.svg">
-  <img alt="Upscaler time per frame: Filigree fast 1.91 ms, cyboman beta 3 1.97, medium 1.99, NoExcuse FSR4- Lite 2.02, quality 2.07, NoExcuse FSR4- 2.47, cyboman exact 3.27, NoExcuse FSR4+ 3.50, AMD 4.1.2 4.21" src="docs/img/speed-light.svg" width="860">
+  <img alt="Upscaler time per frame: Filigree fast 1.91 ms, cyboman beta 3 1.97, medium 2.00, NoExcuse FSR4- Lite 2.02, quality 2.08, NoExcuse FSR4- 2.47, cyboman exact 3.27, NoExcuse FSR4+ 3.50, AMD 4.1.2 4.21" src="docs/img/speed-light.svg" width="860">
 </picture>
 
 <picture>
@@ -160,10 +160,10 @@ game, a GPU with shader model 6.6 and the Microsoft Visual C++ runtime (2015-202
 | NoExcuse-SR `FSR4-` | 137.0 | 2.47 ms | 35.17 dB | 32.21 dB | 0.570 | 0.732 |
 | NoExcuse-SR `FSR4- Lite` | 146.1 | 2.02 ms | 34.95 dB | 32.01 dB | 0.529 | 0.748 |
 | Filigree `fast` | 148.4 | 1.91 ms | 35.62 dB | 32.61 dB | 0.608 | 0.707 |
-| Filigree `medium` | 146.7 | 1.99 ms | 35.74 dB | 32.73 dB | 0.605 | 0.695 |
-| **Filigree `quality`** | **144.9** | **2.07 ms** | **36.03 dB** | **33.04 dB** | **0.714** | **0.663** |
+| Filigree `medium` | 146.8 | 2.00 ms | 35.74 dB | 32.73 dB | 0.609 | 0.695 |
+| **Filigree `quality`** | **144.9** | **2.08 ms** | **36.03 dB** | **33.04 dB** | **0.714** | **0.663** |
 
-*tPSNR* compares the changes between frames, *detail error* is how far the finest detail is from native's (0 = the same). All rows are from one session. Keep in mind:
+*tPSNR* compares the changes between frames, *detail error* is how far the finest detail is from native's (0 = the same). `medium` and `quality` were measured in a second session on the same day, after [a change to two rules](docs/research/2-motion.md#the-fix-for-3d-walks); `fast` ran in both and took the same time. Keep in mind:
 
 - The native reference uses AMD's model, which favors AMD, cyboman and this build over NoExcuse-SR.
 - One card and one scene.
@@ -172,19 +172,19 @@ game, a GPU with shader model 6.6 and the Microsoft Visual C++ runtime (2015-202
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/motion-dark.svg">
-  <img alt="Flicker and ghosting with cyboman beta 3 as 100, for medium, quality and AMD 4.1.2: wires in a slow pan 17, 17 and 18, in a fast pan 31, 31 and 24, thin lines in a sub-pixel pan 56, 46 and 64, fine stripes 73, 68 and 23, railing 41, 40 and 94, ghost outline 66, 66 and 66" src="docs/img/motion-light.svg" width="860">
+  <img alt="Flicker and ghosting with cyboman beta 3 as 100, for medium, quality and AMD 4.1.2: wires in a slow pan 17, 17 and 18, in a fast pan 31, 31 and 24, thin lines in a sub-pixel pan 54, 44 and 64, fine stripes 73, 68 and 23, railing 41, 40 and 94, ghost outline 66, 66 and 66" src="docs/img/motion-light.svg" width="860">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/detail-dark.svg">
-  <img alt="PSNR gain over cyboman beta 3 in dB, for medium, quality and AMD 4.1.2: slow sub-pixel pan +0.13, +0.97 and +0.80, fast sub-pixel pan +0.12, +0.82 and +0.49, standing still in 3D +0.30, +0.39 and +1.78, 3D turn −0.23, −0.12 and +0.71, 3D walk −0.39, −0.30 and +0.49, 3D sprint −0.36, −0.36 and +0.67" src="docs/img/detail-light.svg" width="860">
+  <img alt="PSNR gain over cyboman beta 3 in dB, for medium, quality and AMD 4.1.2: slow sub-pixel pan +0.14, +0.94 and +0.80, fast sub-pixel pan +0.13, +0.80 and +0.49, standing still in 3D +0.35, +0.46 and +1.78, 3D turn +0.04, +0.15 and +0.71, 3D walk −0.03, +0.04 and +0.49, 3D sprint +0.06, +0.08 and +0.67" src="docs/img/detail-light.svg" width="860">
 </picture>
 
 These are synthetic scenes whose true picture is known. AMD's bars were measured with cyboman's `exact`, which gives the same picture. NoExcuse-SR was not measured here.
 
 - **`quality` gains the most when things move by fractions of a pixel**, as in slow pans. There it is ahead of AMD's picture.
-- **In 3D scenes AMD's picture is closer to the truth**, by 0.7 to 1.6 dB than `quality`.
-- **There the rules cut both ways.** Against `fast`, `quality` gains up to 0.5 dB when the camera stands or creeps and in most turns, and loses up to 0.4 dB when it walks, runs or tilts. Thin things change less from frame to frame in all of these scenes, but there are more specks. [Two of the motion rules cause most of it](docs/research/2-motion.md#what-these-scenes-did-not-show).
+- **In 3D scenes AMD's picture is closer to the truth**, by 0.1 to 1.4 dB than `quality`.
+- **Against `fast`, `quality` gains up to 0.7 dB there** and loses 0.05 dB at worst. Thin things change less from frame to frame in nearly all of these scenes, but there are more specks. Until 0.0.1 the motion rules lost up to 0.5 dB while the camera walked: [how that was fixed](docs/research/2-motion.md#the-fix-for-3d-walks).
 
 **What the rules cost.** With `medium` and `quality`, the picture is slightly too bright right after a sudden drop of light (0.56 and 0.56 levels of 255, 0.31 without rules), and dark wires that move against their background flicker less but end up
 a little further from the true picture.

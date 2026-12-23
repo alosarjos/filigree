@@ -15,74 +15,74 @@
 <line x1="48" y1="108.0" x2="840" y2="108.0" stroke="#3d444d" stroke-width="1" opacity="0.6"/>
 <text x="40" y="112.0" font-size="11" fill="#9198a1" text-anchor="end" font-weight="400">+2</text>
 <text x="131.0" y="366" font-size="13" fill="#f0f6fc" text-anchor="middle" font-weight="600">Pans by fractions of a pixel</text>
-<rect x="58" y="265.42" width="20" height="10.58" rx="2" fill="#38bdf8"/>
-<text x="68" y="259.42" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.1</text>
-<rect x="81" y="194.18" width="20" height="81.82" rx="2" fill="#2dd4bf"/>
-<text x="91" y="188.18" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+1.0</text>
+<rect x="58" y="264.41" width="20" height="11.59" rx="2" fill="#38bdf8"/>
+<text x="68" y="258.41" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.1</text>
+<rect x="81" y="196.79" width="20" height="79.21" rx="2" fill="#2dd4bf"/>
+<text x="91" y="190.79" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.9</text>
 <rect x="104" y="208.46" width="20" height="67.54" rx="2" fill="#66707b"/>
 <text x="114" y="202.46" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.8</text>
 <text x="91" y="344" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400">slow</text>
-<rect x="135" y="266.17" width="20" height="9.83" rx="2" fill="#38bdf8"/>
-<text x="145" y="260.17" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.1</text>
-<rect x="158" y="207.12" width="20" height="68.88" rx="2" fill="#2dd4bf"/>
-<text x="168" y="201.12" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.8</text>
+<rect x="135" y="265.25" width="20" height="10.75" rx="2" fill="#38bdf8"/>
+<text x="145" y="259.25" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.1</text>
+<rect x="158" y="208.63" width="20" height="67.37" rx="2" fill="#2dd4bf"/>
+<text x="168" y="202.63" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.8</text>
 <rect x="181" y="234.5" width="20" height="41.5" rx="2" fill="#66707b"/>
 <text x="191" y="228.5" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.5</text>
 <text x="168" y="344" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400">fast</text>
 <text x="530.0" y="366" font-size="13" fill="#f0f6fc" text-anchor="middle" font-weight="600">3D scenes</text>
-<rect x="226" y="251.14" width="20" height="24.86" rx="2" fill="#38bdf8"/>
-<text x="236" y="245.14" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.3</text>
-<rect x="249" y="243.07" width="20" height="32.93" rx="2" fill="#2dd4bf"/>
-<text x="259" y="237.07" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.4</text>
+<rect x="226" y="246.52" width="20" height="29.48" rx="2" fill="#38bdf8"/>
+<text x="236" y="240.52" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.4</text>
+<rect x="249" y="237.61" width="20" height="38.39" rx="2" fill="#2dd4bf"/>
+<text x="259" y="231.61" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.5</text>
 <rect x="272" y="126.14" width="20" height="149.86" rx="2" fill="#66707b"/>
 <text x="282" y="120.14" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+1.8</text>
 <text x="259" y="344" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400">standing</text>
-<rect x="303" y="253.49" width="20" height="22.51" rx="2" fill="#38bdf8"/>
-<text x="313" y="247.49" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.3</text>
-<rect x="326" y="242.4" width="20" height="33.6" rx="2" fill="#2dd4bf"/>
-<text x="336" y="236.4" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.4</text>
+<rect x="303" y="241.64" width="20" height="34.36" rx="2" fill="#38bdf8"/>
+<text x="313" y="235.64" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.4</text>
+<rect x="326" y="230.89" width="20" height="45.11" rx="2" fill="#2dd4bf"/>
+<text x="336" y="224.89" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.5</text>
 <rect x="349" y="183.85" width="20" height="92.15" rx="2" fill="#66707b"/>
 <text x="359" y="177.85" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+1.1</text>
 <text x="336" y="344" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400">creeping</text>
-<rect x="380" y="276.0" width="20" height="1" rx="2" fill="#38bdf8"/>
-<text x="390" y="270.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.0</text>
-<rect x="403" y="265.42" width="20" height="10.58" rx="2" fill="#2dd4bf"/>
-<text x="413" y="259.42" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.1</text>
+<rect x="380" y="269.28" width="20" height="6.72" rx="2" fill="#38bdf8"/>
+<text x="390" y="263.28" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.1</text>
+<rect x="403" y="259.12" width="20" height="16.88" rx="2" fill="#2dd4bf"/>
+<text x="413" y="253.12" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.2</text>
 <rect x="426" y="202.25" width="20" height="73.75" rx="2" fill="#66707b"/>
 <text x="436" y="196.25" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.9</text>
 <text x="413" y="344" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400">fast turn</text>
-<rect x="457" y="276.0" width="20" height="19.49" rx="2" fill="#38bdf8"/>
-<text x="467" y="309.49" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−0.2</text>
-<rect x="480" y="276.0" width="20" height="9.91" rx="2" fill="#2dd4bf"/>
-<text x="490" y="299.91" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−0.1</text>
+<rect x="457" y="272.3" width="20" height="3.7" rx="2" fill="#38bdf8"/>
+<text x="467" y="266.3" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.0</text>
+<rect x="480" y="263.65" width="20" height="12.35" rx="2" fill="#2dd4bf"/>
+<text x="490" y="257.65" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.1</text>
 <rect x="503" y="216.11" width="20" height="59.89" rx="2" fill="#66707b"/>
 <text x="513" y="210.11" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.7</text>
 <text x="490" y="344" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400">turn</text>
-<rect x="534" y="276.0" width="20" height="13.44" rx="2" fill="#38bdf8"/>
-<text x="544" y="303.44" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−0.2</text>
-<rect x="557" y="276.0" width="20" height="10.58" rx="2" fill="#2dd4bf"/>
-<text x="567" y="300.58" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−0.1</text>
+<rect x="534" y="265.67" width="20" height="10.33" rx="2" fill="#38bdf8"/>
+<text x="544" y="259.67" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.1</text>
+<rect x="557" y="263.9" width="20" height="12.1" rx="2" fill="#2dd4bf"/>
+<text x="567" y="257.9" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.1</text>
 <rect x="580" y="154.87" width="20" height="121.13" rx="2" fill="#66707b"/>
 <text x="590" y="148.87" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+1.4</text>
 <text x="567" y="344" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400">fast walk</text>
-<rect x="611" y="276.0" width="20" height="32.68" rx="2" fill="#38bdf8"/>
-<text x="621" y="322.68" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−0.4</text>
-<rect x="634" y="276.0" width="20" height="25.45" rx="2" fill="#2dd4bf"/>
-<text x="644" y="315.45" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−0.3</text>
+<rect x="611" y="276.0" width="20" height="2.6" rx="2" fill="#38bdf8"/>
+<text x="621" y="292.6" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.0</text>
+<rect x="634" y="272.47" width="20" height="3.53" rx="2" fill="#2dd4bf"/>
+<text x="644" y="266.47" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.0</text>
 <rect x="657" y="234.42" width="20" height="41.58" rx="2" fill="#66707b"/>
 <text x="667" y="228.42" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.5</text>
 <text x="644" y="344" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400">walk</text>
-<rect x="688" y="276.0" width="20" height="37.13" rx="2" fill="#38bdf8"/>
-<text x="698" y="327.13" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−0.4</text>
-<rect x="711" y="276.0" width="20" height="28.64" rx="2" fill="#2dd4bf"/>
-<text x="721" y="318.64" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−0.3</text>
+<rect x="688" y="276.0" width="20" height="5.88" rx="2" fill="#38bdf8"/>
+<text x="698" y="295.88" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−0.1</text>
+<rect x="711" y="274.07" width="20" height="1.93" rx="2" fill="#2dd4bf"/>
+<text x="721" y="268.07" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.0</text>
 <rect x="734" y="236.6" width="20" height="39.4" rx="2" fill="#66707b"/>
 <text x="744" y="230.6" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.5</text>
 <text x="721" y="344" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400">tilt</text>
-<rect x="765" y="276.0" width="20" height="29.99" rx="2" fill="#38bdf8"/>
-<text x="775" y="319.99" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−0.4</text>
-<rect x="788" y="276.0" width="20" height="30.32" rx="2" fill="#2dd4bf"/>
-<text x="798" y="320.32" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−0.4</text>
+<rect x="765" y="270.96" width="20" height="5.04" rx="2" fill="#38bdf8"/>
+<text x="775" y="264.96" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.1</text>
+<rect x="788" y="269.62" width="20" height="6.38" rx="2" fill="#2dd4bf"/>
+<text x="798" y="263.62" font-size="11" fill="#f0f6fc" text-anchor="middle" font-weight="700" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.1</text>
 <rect x="811" y="219.97" width="20" height="56.03" rx="2" fill="#66707b"/>
 <text x="821" y="213.97" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" stroke="#0d1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+0.7</text>
 <text x="798" y="344" font-size="12" fill="#9198a1" text-anchor="middle" font-weight="400">sprint</text>

@@ -80,6 +80,8 @@ weights were **not** used. All 12 passes and the last layers are AMD's.
 
 ## Result against `medium`
 
+Measured before [the fix for 3D walks](2-motion.md#the-fix-for-3d-walks), which came later and improved both versions. The current numbers are in [BENCHMARKS.md](../BENCHMARKS.md).
+
 | | Limit | Measured | |
 |---|---|---|---|
 | All detail rules off | bit-identical | bit-identical at 4K and 1440p | pass |
@@ -102,7 +104,7 @@ weights were **not** used. All 12 passes and the last layers are AMD's.
 
 ## Still open
 
-- Limit `Steady` and `Outlines` in a walk. In 3D scenes with a walking, running or tilting camera they put `medium` and `quality` up to 0.4 dB behind `fast`: [the numbers](2-motion.md#what-these-scenes-did-not-show).
+- Cables that drift slowly against their background are further from the truth with the motion rules than without: [the numbers](2-motion.md#the-fix-for-3d-walks).
 - Train the last layers with more 3D material and test them in the full loop.
 - Hold back lone dots in games that don't use FSR's sharpening. A pass of its own costs 8 %, too much.
 - Judge the version by eye in several games.

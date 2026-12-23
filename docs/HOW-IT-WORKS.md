@@ -64,12 +64,15 @@ history shows at a place, instead of having to guess it from colors.
 | `ThinHistory` | Limits the history only next to something with a different motion and on broken values, not everywhere something moves |
 | `Uncovered` | If last frame's depth says that something nearer stood at the place the history comes from, that history is not trusted |
 | `LineLock` | Counts for how many frames a line has been seen, in the history's spare fourth channel. After two it is kept while the samples miss it |
-| `Steady` | The picture takes the new samples one frame later than the history does, so what the next frame would take back is mostly not shown. It also gives back the detail lost by reading the history between its pixels. Flat areas are left out, so that they follow the light at once |
-| `Outlines` | If a nearer thing with its own motion lies beside the pixel, and last frame's depth shows it where that motion comes from, the pixel follows the thing's motion. The history is then trusted by at least 0.7, if the light agrees |
+| `Steady` | The picture takes the new samples one frame later than the history does, so what the next frame would take back is mostly not shown. It also gives back the detail lost by reading the history between its pixels. Flat areas are left out, so that they follow the light at once. The further between its pixels the history was read, the less of this: a quarter is left in the middle of four pixels |
+| `Outlines` | If a nearer thing with its own motion lies beside the pixel, and last frame's depth shows it where that motion comes from, the pixel follows the thing's motion. The history is then trusted by at least 0.7, if the light agrees, and by at least 0.35 where it was read in the middle of four pixels |
+
+`Steady` and `Outlines` hold on to the history, and that is only right while the history is good. When the camera walks, everything moves by fractions of a pixel, each read blurs the history a little more, and holding on to it costs accuracy. That is why both give way there:
+[how this was found](research/2-motion.md#the-fix-for-3d-walks).
 
 With sharpening on, the sharpening pass used to read the history, which undid any rule that shows something other than what it stores. It now reads a picture of its own.
 
-The effect of single rules at 4K, in frame-to-frame change against the same build without rules:
+The effect of single rules at 4K, in frame-to-frame change against the same build without rules. In these scenes everything moves by whole pixels:
 
 | Rule | Wires with the background | Dark wires on the sky | Dark wires with their own motion | Other effects |
 |---|--:|--:|--:|---|
@@ -105,13 +108,13 @@ What each rule does on its own, added to `medium` (AMD's sample and scenes with 
 
 | | `medium` | + `FineHistory` | + `Renew` | + `Trust` | + `LoneDots` | `quality` |
 |---|--:|--:|--:|--:|--:|--:|
-| Sample: PSNR, dB | 35.73 | 35.88 | 35.85 | 35.75 | 35.73 | 36.03 |
-| Sample: detail | 0.603 | 0.655 | 0.668 | 0.595 | 0.607 | 0.712 |
-| Sample: detail error | 0.697 | 0.677 | 0.684 | 0.697 | 0.697 | 0.665 |
-| Sample: specks | 13.0 | 11.3 | 15.2 | 11.5 | 12.9 | 12.6 |
-| Slow sub-pixel pan: PSNR, dB | 29.70 | 30.48 | 29.79 | 29.68 | 29.71 | 30.61 |
-| The same with thin lines: PSNR, dB | 23.97 | 25.86 | 23.99 | 24.03 | 23.98 | 26.01 |
-| 3D walk: PSNR, dB | 28.92 | 28.96 | 28.96 | 28.91 | 28.93 | 29.01 |
+| Sample: PSNR, dB | 35.74 | 35.90 | 35.84 | 35.76 | 35.74 | 36.03 |
+| Sample: detail | 0.609 | 0.658 | 0.673 | 0.601 | 0.613 | 0.714 |
+| Sample: detail error | 0.695 | 0.675 | 0.684 | 0.694 | 0.695 | 0.663 |
+| Sample: specks | 13.1 | 11.4 | 16.0 | 12.3 | 12.3 | 12.7 |
+| Slow sub-pixel pan: PSNR, dB | 29.72 | 30.46 | 29.80 | 29.70 | 29.73 | 30.58 |
+| The same with thin lines: PSNR, dB | 24.02 | 25.88 | 24.04 | 24.08 | 24.03 | 26.02 |
+| 3D walk: PSNR, dB | 29.27 | 29.31 | 29.31 | 29.26 | 29.29 | 29.35 |
 | Thin wires, slow pan: change | 3.47 | 3.47 | 3.47 | 3.44 | 3.49 | 3.46 |
 
 - `FineHistory` brings most of the gain in slow pans and on thin lines.
@@ -127,6 +130,8 @@ What each rule does on its own, added to `medium` (AMD's sample and scenes with 
 | Ignoring very small changes | The picture at rest gets calmer, but mid grays lag 6 to 47 % longer behind a fade |
 | More trust in the history on all thin detail | Smears: fine stripes get up to 31 % worse |
 | 0.92 instead of 0.7 trust in `Outlines` | Cables 57 % steadier, but with over a thousand stray specks per million pixels |
+| `Outlines` with full trust also between the pixels | Up to 0.5 dB further from the truth when the camera walks |
+| `Outlines` without its trust limit | The best in 3D walks, but dark wires with their own motion change 15 % more per frame |
 | `Outlines` in very fast turns | Rough edges, so it switches itself off above 1/60 of the picture per frame |
 | Full tests in the final pass, without the stored depth | 0.27 ms instead of 0.10 |
 | A network grid between output / 2.7 and output / 2.9 | More detail, but not closer to the reference |
@@ -141,7 +146,8 @@ The full lists, with numbers: [motion](research/2-motion.md), [detail](research/
 
 - The jitter pattern, the texture detail and the quality of the motion vectors are up to the game.
 - Telling a wire from noise better than the network does would need a network trained for it.
-- In 3D scenes AMD's picture, with its finer grid, is still 0.7 to 1.6 dB closer to the truth. While the camera walks, runs or tilts there, `fast` is closer to it as well: see [what the rules cost](BENCHMARKS.md#what-the-rules-cost).
+- In 3D scenes AMD's picture, with its finer grid, is still 0.1 to 1.4 dB closer to the truth.
+- Cables that drift slowly against their background, by fractions of a pixel, end up further from the truth with the rules than without: see [what the rules cost](BENCHMARKS.md#what-the-rules-cost).
 - DLSS's transformer models look at the whole frame and at several frames. That doesn't fit in this design or its time budget.
 
 ## Sources

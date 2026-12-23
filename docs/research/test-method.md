@@ -30,9 +30,11 @@ Every scene is 40 frames long and only the last 8 are scored, once the history h
 | `rest` | Nothing moves: what still changes is noise |
 | `fade`, `fadepan`, `flashpan` | The light changes slowly, or drops at once |
 | `subslow`, `subfast`, `subwires` | Pans by fractions of a pixel, the last one with thin lines. They show the detail that is lost when the history is read between its pixels |
+| `subpar`, `subdrift` | The same with cables nearer than the picture that move on their own, also by fractions of a pixel: fast, or slowly |
 | `walk3d`, `turn3d`, `side3d` | A ray-traced 3D scene with walls, columns, wire mesh, cables, leaves and a moving crate. The camera walks, turns, or walks sideways |
 
-Eight more 3D scenes (`val/`, Performance size) use other layouts and movements: slow and fast walks, walking backwards, a very fast turn, a tilt, standing still. They were made at the end, to check the finished rules on scenes that had not been used to choose them.
+Eight more 3D scenes (`val/`, Performance size) use other layouts and movements: slow and fast walks, walking backwards, a very fast turn, a tilt, standing still. They were made to check the finished rules on scenes that had not been used to choose them. Five of them later served to find [the fix for 3D walks](2-motion.md#the-fix-for-3d-walks), so six more were made (`val2/`, *held out* in the tables): a walk, a walk with a turn, a run, a walk with a look
+up, creeping, and standing still. They were run only once the fix was chosen.
 
 In the 3D scenes a render pixel is one sample at its jittered centre, as in a game, and the true picture has 25 samples per output pixel. Motion vectors and depth are exact.
 
