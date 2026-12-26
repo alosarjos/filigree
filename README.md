@@ -72,8 +72,6 @@ Get the archive for your setup from the **[releases page](https://github.com/alo
 | `…-proton-wineland.tar.xz` | Linux, with Proton Wineland | This is how it was tested |
 | `…-optiscaler.7z` | Windows or Linux, with OptiScaler | **Not tested** |
 
-The latest release, 0.1.0, is still built on beta 3: its `fast` has beta 3's picture and its log says `4.1.2-beta3-cyboman`. Its `medium` and `quality` give the same picture as the ones described here. To have beta 4 now, [build it yourself](#build-it-yourself).
-
 `SHA256SUMS` has the checksums of both. Each archive has an `INSTALL.txt` with the steps below.
 
 <details open>
