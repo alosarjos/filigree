@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
-<title>Quality against upscaler time for nine FSR 4 variants</title>
+<title>Quality against upscaler time for ten FSR 4 variants</title>
 <text x="20" y="30" font-size="17" fill="#1f2328" text-anchor="start" font-weight="600">What the speed costs</text>
 <text x="20" y="51" font-size="13" fill="#59636e" text-anchor="start" font-weight="400">picture against native 4K anti-aliasing, camera moving; up and to the left is better</text>
 <text x="20" y="86" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">PSNR (dB)</text>
@@ -32,7 +32,7 @@
 <text x="291.33" y="114.29" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4+</text>
 <text x="182.17" y="284.57" font-size="12" fill="#59636e" text-anchor="start" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4-</text>
 <text x="129.67" y="322.29" font-size="12" fill="#59636e" text-anchor="start" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4- Lite</text>
-<text x="103.83" y="224.43" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">fast (= beta 3)</text>
+<text x="105.0" y="224.43" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">fast (= beta 4)</text>
 <text x="127.33" y="186.86" font-size="12" fill="#1f2328" text-anchor="start" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">medium</text>
 <text x="136.67" y="137.14" font-size="12" fill="#1f2328" text-anchor="start" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Filigree quality</text>
 <circle cx="374.17" cy="146.86" r="5.5" fill="#8b98a5" stroke="#ffffff" stroke-width="1.5"/>
@@ -40,7 +40,7 @@
 <circle cx="291.33" cy="126.29" r="5.5" fill="#8b98a5" stroke="#ffffff" stroke-width="1.5"/>
 <circle cx="171.17" cy="280.57" r="5.5" fill="#8b98a5" stroke="#ffffff" stroke-width="1.5"/>
 <circle cx="118.67" cy="318.29" r="5.5" fill="#8b98a5" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="105.83" cy="203.43" r="7" fill="#7c83f7" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="107.0" cy="203.43" r="7" fill="#7c83f7" stroke="#ffffff" stroke-width="1.5"/>
 <circle cx="116.33" cy="182.86" r="7" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
 <circle cx="125.67" cy="133.14" r="7" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
 <text x="445" y="86" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">Fine detail kept (1 = as sharp as native)</text>
@@ -67,7 +67,7 @@
 <text x="716.33" y="194.6" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4+</text>
 <text x="607.17" y="306.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4-</text>
 <text x="554.67" y="330.6" font-size="12" fill="#59636e" text-anchor="start" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NoExcuse FSR4- Lite</text>
-<text x="522.83" y="267.2" font-size="12" fill="#1f2328" text-anchor="start" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">fast (= beta 3)</text>
+<text x="524.0" y="267.2" font-size="12" fill="#1f2328" text-anchor="start" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">fast (= beta 4)</text>
 <text x="552.33" y="287.6" font-size="12" fill="#1f2328" text-anchor="start" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">medium</text>
 <text x="561.67" y="219.6" font-size="12" fill="#1f2328" text-anchor="start" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Filigree quality</text>
 <circle cx="799.17" cy="150.8" r="5.5" fill="#8b98a5" stroke="#ffffff" stroke-width="1.5"/>
@@ -75,7 +75,7 @@
 <circle cx="716.33" cy="173.6" r="5.5" fill="#8b98a5" stroke="#ffffff" stroke-width="1.5"/>
 <circle cx="596.17" cy="302.0" r="5.5" fill="#8b98a5" stroke="#ffffff" stroke-width="1.5"/>
 <circle cx="543.67" cy="326.6" r="5.5" fill="#8b98a5" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="530.83" cy="279.2" r="7" fill="#7c83f7" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="532.0" cy="279.2" r="7" fill="#7c83f7" stroke="#ffffff" stroke-width="1.5"/>
 <circle cx="541.33" cy="278.6" r="7" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
 <circle cx="550.67" cy="215.6" r="7" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
 </svg>

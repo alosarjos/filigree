@@ -18,7 +18,8 @@ THEMES = {
                  night='#0f1a20', wire='#5eead4'),
 }
 OURS = ('fast', 'medium', 'quality')
-LABEL = {'amd': 'AMD 4.1.2 (official)', 'exact': 'cyboman exact', 'beta3': 'cyboman beta 3', 'noexcuse-plus': 'NoExcuse FSR4+', 'noexcuse-minus': 'NoExcuse FSR4-',
+BETAS = ('beta3', 'beta4')
+LABEL = {'amd': 'AMD 4.1.2 (official)', 'exact': 'cyboman exact', 'beta4': 'cyboman beta 4', 'beta3': 'cyboman beta 3', 'noexcuse-plus': 'NoExcuse FSR4+', 'noexcuse-minus': 'NoExcuse FSR4-',
          'noexcuse-lite': 'NoExcuse FSR4- Lite', 'fast': 'Filigree fast', 'medium': 'Filigree medium', 'quality': 'Filigree quality'}
 
 
@@ -83,13 +84,13 @@ def speed(theme):
 
 
 def tradeoff(theme):
-    s = Svg(860, 400, theme, 'Quality against upscaler time for nine FSR 4 variants')
+    s = Svg(860, 400, theme, 'Quality against upscaler time for ten FSR 4 variants')
     s.text(20, 30, 'What the speed costs', 17, weight=600)
     s.text(20, 51, 'picture against native 4K anti-aliasing, camera moving; up and to the left is better', 13, 'dim')
     # label side per variant: (dx, dy, anchor)
     right, up, down = (11, 4, 'start'), (0, -12, 'middle'), (0, 21, 'middle')
-    panels = [('PSNR (dB)', 'psnr_db', 34.8, 36.2, 0.2, '%.1f', {'amd': up, 'exact': down, 'noexcuse-plus': up, 'fast': (-2, 21, 'middle'), 'beta3': right}),
-              ('Fine detail kept (1 = as sharp as native)', 'detail', 0.5, 0.9, 0.1, '%.1f', {'fast': (-8, -12, 'start'), 'beta3': (11, 9, 'start'), 'medium': (11, 9, 'start'), 'amd': up, 'exact': up, 'noexcuse-plus': down})]
+    panels = [('PSNR (dB)', 'psnr_db', 34.8, 36.2, 0.2, '%.1f', {'amd': up, 'exact': down, 'noexcuse-plus': up, 'fast': (-2, 21, 'middle')}),
+              ('Fine detail kept (1 = as sharp as native)', 'detail', 0.5, 0.9, 0.1, '%.1f', {'fast': (-8, -12, 'start'), 'medium': (11, 9, 'start'), 'amd': up, 'exact': up, 'noexcuse-plus': down})]
     for k, (name, key, lo, hi, step, fmt, side) in enumerate(panels):
         x0, y0, w, h = 58 + 425 * k, 104, 350, 240
         X = lambda ms: x0 + (ms - 1.5) / 3.0 * w
@@ -103,12 +104,12 @@ def tradeoff(theme):
             s.text(X(ms), y0 + h + 18, f'{ms:g}', 11, 'dim', 'middle')
         s.text(x0 + w / 2, y0 + h + 38, 'upscaler time (ms)', 12, 'dim', 'middle')
         for r in DATA['sample']:
-            if r['id'] == 'beta3': continue      # the same picture as fast, bit for bit, 0.05 ms slower: one point
+            if r['id'] in BETAS: continue      # beta 4 is the same picture as fast, bit for bit, and beta 3 scores the same here: one point
             mine = r['id'] in OURS
             dx, dy, anchor = side.get(r['id'], right)
-            s.label(X(r['ms']) + dx, Y(r[key]) + dy, {'fast': 'fast (= beta 3)', 'medium': 'medium', 'quality': 'Filigree quality'}.get(r['id'], LABEL[r['id']]), 12, 'text' if mine else 'dim', anchor, 700 if mine else 400)
+            s.label(X(r['ms']) + dx, Y(r[key]) + dy, {'fast': 'fast (= beta 4)', 'medium': 'medium', 'quality': 'Filigree quality'}.get(r['id'], LABEL[r['id']]), 12, 'text' if mine else 'dim', anchor, 700 if mine else 400)
         for r in sorted(DATA['sample'], key=lambda r: r['id'] in OURS):
-            if r['id'] != 'beta3': s.circle(X(r['ms']), Y(r[key]), 7 if r['id'] in OURS else 5.5, color(r['id']), stroke=s.c['bg'], stroke_width=1.5)
+            if r['id'] not in BETAS: s.circle(X(r['ms']), Y(r[key]), 7 if r['id'] in OURS else 5.5, color(r['id']), stroke=s.c['bg'], stroke_width=1.5)
     s.save(f'tradeoff-{theme}')
 
 
@@ -117,7 +118,7 @@ def motion(theme):
            ('railing', 'Railing', 'bars in front'), ('ghost', 'Ghost outline', 'behind an object')]
     s = Svg(860, 372, theme, 'Flicker of thin detail in motion for the three versions of Filigree and AMD FSR 4.1.2')
     s.text(20, 30, 'Flicker and ghosting in motion', 17, weight=600)
-    s.text(20, 51, 'cyboman beta 3 (= fast) is 100, less is better; synthetic scenes with a known true picture, 1080p → 4K', 13, 'dim')
+    s.text(20, 51, 'cyboman beta 4 (= fast) is 100, less is better; synthetic scenes with a known true picture, 1080p → 4K', 13, 'dim')
     legend(s, 20, 68, OURS + ('amd',), LABEL)
     y0, h = 318, 172
     for v in (0, 50, 100):
@@ -139,9 +140,9 @@ def detail(theme):
     groups = [('Pans by fractions of a pixel', [('perf/subslow', 'slow'), ('perf/subfast', 'fast')]),
               ('3D scenes', [('val/still', 'standing'), ('val/creep', 'creeping'), ('val/whip', 'fast turn'), ('val/bturn', 'turn'), ('val/bwalk', 'fast walk'), ('perf/walk3d', 'walk'), ('val/tilt', 'tilt'), ('val/sprint', 'sprint')])]
     keys, lo, hi, y0, h = ('medium', 'quality', 'amd'), -0.5, 2, 318, 210
-    s = Svg(860, 384, theme, 'Distance to the true picture in motion: gain over cyboman beta 3 in dB, for medium, quality and AMD FSR 4.1.2')
+    s = Svg(860, 384, theme, 'Distance to the true picture in motion: gain over cyboman beta 4 in dB, for medium, quality and AMD FSR 4.1.2')
     s.text(20, 30, 'How close to the true picture, in motion', 17, weight=600)
-    s.text(20, 51, 'PSNR gain over cyboman beta 3 (= fast) in dB, more is better; 1080p → 4K, sharpening off', 13, 'dim')
+    s.text(20, 51, 'PSNR gain over cyboman beta 4 (= fast) in dB, more is better; 1080p → 4K, sharpening off', 13, 'dim')
     legend(s, 20, 68, keys, LABEL)
     Y = lambda v: y0 - (v - lo) / (hi - lo) * h
     for v in (0, 1, 2):
@@ -164,7 +165,7 @@ def detail(theme):
 
 
 def banner(theme):
-    s = Svg(1280, 320, theme, 'Filigree, an unofficial build of cyboman’s FSR 4 beta 3')
+    s = Svg(1280, 320, theme, 'Filigree, an unofficial build of cyboman’s FSR 4 beta 4')
     s.rect(0.5, 0.5, 1279, 319, 'night', 18, stroke=s.c['line'])
     s.out.append('<clipPath id="c"><rect width="1280" height="320" rx="18"/></clipPath><g clip-path="url(#c)">')
     # a wire drawn on a grid that gets finer from left to right: cells the wire touches are filled
@@ -186,7 +187,7 @@ def banner(theme):
     s.text(64, 128, 'Filigree', 78, weight=800, letter_spacing=-1.5)
     s.text(66, 176, 'FSR 4 at half the cost on an RX 7800 XT,', 25, 'dim')
     s.text(66, 208, 'with rules that keep thin detail in the picture', 25, 'dim')
-    s.text(66, 258, 'unofficial build of cyboman’s FSR 4 beta 3', 19, 'quality', weight=600)
+    s.text(66, 258, 'unofficial build of cyboman’s FSR 4 beta 4', 19, 'quality', weight=600)
     s.save(f'banner-{theme}')
 
 

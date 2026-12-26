@@ -5,7 +5,7 @@
 | [How it works](HOW-IT-WORKS.md) | One frame through the upscaler, why thin detail flickers and fine texture blurs, and what each rule does |
 | [Benchmarks](BENCHMARKS.md) | Speed, picture and costs of the three versions next to AMD, cyboman and NoExcuse-SR |
 | [Research notes](research/README.md) | The experiments behind each version, including the ones that failed, the test method and the related work |
-| [For cyboman](FOR-CYBOMAN.md) | What was changed in cyboman's beta 3, commit by commit, and which parts could go back into it |
+| [For cyboman](FOR-CYBOMAN.md) | What was changed in cyboman's beta, commit by commit, and which parts could go back into it |
 | [Release notes](releases) | What changed in each version |
 
 ## Data

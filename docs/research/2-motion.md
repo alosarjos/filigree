@@ -3,7 +3,7 @@
 *December 22, 2026. Outcome: the `medium` version, first published as fsr4-override 0.0.1. Two of its rules were [changed on December 23](#the-fix-for-3d-walks); the numbers before that section are those of 0.0.1.*
 
 The complaint that started it: hanging cables in CONTROL Resonant that sparkle when the camera moves. The goal was less flicker on thin detail for at most 0.1 ms at 4K. [HOW-IT-WORKS.md](../HOW-IT-WORKS.md) explains the pipeline that this page talks about.
-*Change* is how much a detail changes between frames once its motion is taken out, in levels of 255. All percentages are against the same source without the rules (today's `fast`), 1080p → 4K unless noted.
+*Change* is how much a detail changes between frames once its motion is taken out, in levels of 255. All percentages are against the same source without the rules (`fast` in 0.1.0, the picture of beta 3), 1080p → 4K unless noted.
 
 ## Finding the cause
 

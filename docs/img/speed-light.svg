@@ -1,42 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="398" viewBox="0 0 860 398" role="img" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="432" viewBox="0 0 860 432" role="img" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <title>Upscaler time per frame and frame rate, 1080p to 4K, RX 7800 XT</title>
 <text x="20" y="30" font-size="17" fill="#1f2328" text-anchor="start" font-weight="600">Upscaler time per frame</text>
 <text x="20" y="51" font-size="13" fill="#59636e" text-anchor="start" font-weight="400">milliseconds on an RX 7800 XT, 1080p → 4K, less is better</text>
 <text x="840" y="51" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">FPS in the sample</text>
 <text x="178" y="87" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700">Filigree fast</text>
-<rect x="190" y="70" width="235.91" height="24" rx="4" fill="#7c83f7"/>
-<text x="415.91" y="87" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">1.91</text>
-<text x="840" y="87" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700">148.4</text>
+<rect x="190" y="70" width="237.15" height="24" rx="4" fill="#7c83f7"/>
+<text x="417.15" y="87" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">1.92</text>
+<text x="840" y="87" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700">148.2</text>
 <text x="178" y="121" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">cyboman beta 3</text>
 <rect x="190" y="104" width="243.33" height="24" rx="4" fill="#8b98a5"/>
 <text x="423.33" y="121" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">1.97</text>
 <text x="840" y="121" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">147.1</text>
-<text x="178" y="155" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700">Filigree medium</text>
-<rect x="190" y="138" width="247.03" height="24" rx="4" fill="#0284c7"/>
-<text x="427.03" y="155" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">2.00</text>
-<text x="840" y="155" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700">146.8</text>
-<text x="178" y="189" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">NoExcuse FSR4- Lite</text>
-<rect x="190" y="172" width="249.5" height="24" rx="4" fill="#8b98a5"/>
-<text x="429.5" y="189" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">2.02</text>
-<text x="840" y="189" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">146.1</text>
-<text x="178" y="223" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700">Filigree quality</text>
-<rect x="190" y="206" width="256.91" height="24" rx="4" fill="#0d9488"/>
-<text x="436.91" y="223" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">2.08</text>
-<text x="840" y="223" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700">144.9</text>
-<text x="178" y="257" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">NoExcuse FSR4-</text>
-<rect x="190" y="240" width="305.08" height="24" rx="4" fill="#8b98a5"/>
-<text x="485.08" y="257" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">2.47</text>
-<text x="840" y="257" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">137.0</text>
-<text x="178" y="291" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">cyboman exact</text>
-<rect x="190" y="274" width="403.9" height="24" rx="4" fill="#8b98a5"/>
-<text x="583.9" y="291" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">3.27</text>
-<text x="840" y="291" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">123.2</text>
-<text x="178" y="325" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">NoExcuse FSR4+</text>
-<rect x="190" y="308" width="432.3" height="24" rx="4" fill="#8b98a5"/>
-<text x="612.3" y="325" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">3.50</text>
-<text x="840" y="325" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">119.8</text>
-<text x="178" y="359" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">AMD 4.1.2 (official)</text>
-<rect x="190" y="342" width="520.0" height="24" rx="4" fill="#8b98a5"/>
-<text x="700.0" y="359" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">4.21</text>
-<text x="840" y="359" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">110.3</text>
+<text x="178" y="155" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">cyboman beta 4</text>
+<rect x="190" y="138" width="244.56" height="24" rx="4" fill="#8b98a5"/>
+<text x="424.56" y="155" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">1.98</text>
+<text x="840" y="155" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">147.2</text>
+<text x="178" y="189" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700">Filigree medium</text>
+<rect x="190" y="172" width="247.03" height="24" rx="4" fill="#0284c7"/>
+<text x="427.03" y="189" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">2.00</text>
+<text x="840" y="189" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700">146.6</text>
+<text x="178" y="223" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">NoExcuse FSR4- Lite</text>
+<rect x="190" y="206" width="249.5" height="24" rx="4" fill="#8b98a5"/>
+<text x="429.5" y="223" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">2.02</text>
+<text x="840" y="223" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">146.1</text>
+<text x="178" y="257" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700">Filigree quality</text>
+<rect x="190" y="240" width="256.91" height="24" rx="4" fill="#0d9488"/>
+<text x="436.91" y="257" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">2.08</text>
+<text x="840" y="257" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700">144.6</text>
+<text x="178" y="291" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">NoExcuse FSR4-</text>
+<rect x="190" y="274" width="305.08" height="24" rx="4" fill="#8b98a5"/>
+<text x="485.08" y="291" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">2.47</text>
+<text x="840" y="291" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">137.0</text>
+<text x="178" y="325" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">cyboman exact</text>
+<rect x="190" y="308" width="403.9" height="24" rx="4" fill="#8b98a5"/>
+<text x="583.9" y="325" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">3.27</text>
+<text x="840" y="325" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">123.2</text>
+<text x="178" y="359" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">NoExcuse FSR4+</text>
+<rect x="190" y="342" width="432.3" height="24" rx="4" fill="#8b98a5"/>
+<text x="612.3" y="359" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">3.50</text>
+<text x="840" y="359" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">119.8</text>
+<text x="178" y="393" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">AMD 4.1.2 (official)</text>
+<rect x="190" y="376" width="520.0" height="24" rx="4" fill="#8b98a5"/>
+<text x="700.0" y="393" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">4.21</text>
+<text x="840" y="393" font-size="13" fill="#59636e" text-anchor="end" font-weight="400">110.3</text>
 </svg>

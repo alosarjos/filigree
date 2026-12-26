@@ -33,14 +33,14 @@ are in the [research notes](research/README.md).
 | | Network grid at 4K | Final pass |
 |---|---|---|
 | AMD 4.1.2 and cyboman's `exact` | 1920x1080 | AMD's, which never limits the history |
-| cyboman's beta 3 | 1280x720 (output / 3) | cyboman's. The history is limited to the 3x3 new samples around the pixel, ± 0.08, wherever something moves more than a quarter of a pixel |
-| Filigree `fast` | 1280x720 | cyboman's beta 4: as beta 3, but a bright line in the history that is 5 pixels long or longer is not limited |
+| cyboman's beta 3, the base of 0.1.0 | 1280x720 (output / 3) | cyboman's. The history is limited to the 3x3 new samples around the pixel, ± 0.08, wherever something moves more than a quarter of a pixel |
+| cyboman's beta 4 and Filigree `fast` | 1280x720 | as beta 3, but a bright line in the history that is 5 pixels long or longer is not limited |
 | Filigree `medium` | 1280x720 | as beta 3, plus the five motion rules |
 | Filigree `quality` | 1280x720 | as beta 3, plus the motion rules and the four detail rules |
 
 All three are the same DLL. The `Preset` key picks the rules that are on, and each rule has a key of its own that wins over it. The network is AMD's in every version, with the same weights.
 
-The coarser grid is where beta 3 gets its speed. Limiting the history is the usual way to stop trails. It is also what hurts thin detail.
+The coarser grid is where cyboman's beta gets its speed. Limiting the history is the usual way to stop trails. It is also what hurts thin detail.
 
 ## Why thin detail flickers
 
@@ -152,7 +152,7 @@ The full lists, with numbers: [motion](research/2-motion.md), [detail](research/
 
 ## Sources
 
-- cyboman's [source and notes](https://github.com/zgauthier2000/fsr4-shader-performance-overrides/tree/7f6b85189d37c462a7db14bc7c1f3f3f36d1987b/research/lossy-beta) and reference scenes.
+- cyboman's [source and notes](https://github.com/zgauthier2000/fsr4-shader-performance-overrides/tree/a05b1a2ae002dcda5568778c22ccd59d0867a094/research/lossy-beta) and reference scenes.
 - AMD's [FSR 2](https://github.com/GPUOpen-Effects/FidelityFX-FSR2) and [FSR 3.1](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/blob/v1.1.4/docs/techniques/super-resolution-upscaler.md) documentation: locks that keep thin lines from being limited. `LineLock` and `ThinHistory` follow that idea.
 - Brian Karis, [High Quality Temporal Supersampling](https://de45xmedrsdbp.cloudfront.net/Resources/files/TemporalAA_small-59732822.pdf) (2014): taking less of the new frame when the history is close to its limit. A starting point for `Steady`.
 - NVIDIA's [DLSS programming guide](https://github.com/NVIDIA/DLSS/blob/main/doc/DLSS_Programming_Guide_Release.pdf): what thin lines need from a game's motion vectors.

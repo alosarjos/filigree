@@ -4,7 +4,7 @@ How Filigree got to its three versions: what was measured, what was tried, what 
 
 | Page | Question | Outcome |
 |---|---|---|
-| [1. Speed](1-speed.md) | Can cyboman's beta 3 run faster with the same picture? | Yes, 3.4 % at 4K, bit for bit the same picture. This is **`fast`** |
+| [1. Speed](1-speed.md) | Can cyboman's beta 3 run faster with the same picture? | Yes, 3.4 % at 4K, bit for bit the same picture. This is **`fast`**, which has beta 4's picture since the move to beta 4 |
 | [2. Motion](2-motion.md) | Why does thin detail flicker in motion, and can the last pass fix it? | Five rules, −29 to −83 % flicker on wires for 0.1 ms, and later a fix for 3D walks. This is **`medium`** |
 | [3. Detail](3-detail.md) | Can the picture be sharper *and* closer to the reference for 5 % more time? | Four rules, +0.29 dB and 18 % more fine detail for about 4 %. This is **`quality`** |
 | [Test method](test-method.md) | How is all of this measured, and how far can the numbers be trusted? | Programs, scenes, metrics, pass criteria and known weaknesses |
@@ -16,8 +16,8 @@ The results of the current versions are in [BENCHMARKS.md](../BENCHMARKS.md), an
 
 | File | Contents |
 |---|---|
-| [`data/benchmarks.json`](../data/benchmarks.json) | Speed and picture of nine variants, measured on one day. The README, BENCHMARKS.md and the charts take their numbers from it |
-| [`data/scenes.tsv`](../data/scenes.tsv) | Every metric of every synthetic scene for `fast`, `medium`, `quality` and AMD's picture |
+| [`data/benchmarks.json`](../data/benchmarks.json) | Speed and picture of ten variants, measured on two days. The README, BENCHMARKS.md and the charts take their numbers from it |
+| [`data/scenes.tsv`](../data/scenes.tsv) | Every metric of every synthetic scene for beta 3, `fast`, `medium`, `quality` and AMD's picture |
 | [`data/experiments.tsv`](../data/experiments.tsv) | The experiments of the detail round, one line each, with the reason for keeping or dropping them |
 
 ## What was learned

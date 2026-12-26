@@ -1,13 +1,14 @@
-# For cyboman: what Filigree does with your beta 3
+# For cyboman: what Filigree does with your beta
 
 This page is for the author of [fsr4-shader-performance-overrides](https://github.com/zgauthier2000/fsr4-shader-performance-overrides). It says what was changed in your source, why, what came of it, and which parts could be of use to you. It assumes you know your code.
 Everybody else will be better off with [How it works](HOW-IT-WORKS.md).
 
 **In short**
 
-- **Base:** `research/lossy-beta/` at your commit `a05b1a2`, beta 4, without `vulkan/`. The [first commit](https://github.com/alosarjos/filigree/commit/fba6036) here is that folder at `7f6b851`, beta 3, unmodified. The comparisons on this page are with beta 3.
+- **Base:** `research/lossy-beta/` at your commit `a05b1a2`, beta 4, without `vulkan/`. The [first commit](https://github.com/alosarjos/filigree/commit/fba6036) here is that folder at `7f6b851`, beta 3, unmodified. The results on this page are measured against beta 4.
 - **Size:** 232 lines added and 28 removed in 7 files. Most of it is in `final.hlsl` and one new 17-line pass.
-- **Two changes keep your picture bit for bit:** a fix for games that chain version descriptors, and the model passes of your `exact` build. Together: 1.97 → 1.91 ms in AMD's sample at 4K Performance.
+- **Two changes keep your picture bit for bit:** a fix for games that chain version descriptors, and the model passes of your `exact` build. Together: 1.98 → 1.92 ms in AMD's sample at 4K Performance.
+- **Your thin-line exception is in `fast`, but not with the rules:** `ThinHistory` already keeps those lines, and adding `thinLine()` to it moved 1 of 484 values by more than 5 %.
 - **Nine rules in the final pass change it:** thin detail flickers less in motion, and fine texture is sharper. All nine take 0.18 ms at 4K.
 - **The network, its weights and its grid are yours and AMD's**, untouched.
 
@@ -61,9 +62,9 @@ git diff fba6036 FETCH_HEAD -- research/lossy-beta       # the whole diff
 
 ## The nine rules
 
-| Rule | What beta 3 does | What the rule does |
+| Rule | What your beta does | What the rule does |
 |---|---|---|
-| `ThinHistory` | Clamps the history to the 3x3 new samples ± 0.08 wherever something moves more than a quarter of a pixel. A wire that the samples miss is cut out | Clamps only beside different motion and on broken values. It is close to what you did in the lossy build (`65dd72d`, `a543776`, `4cf6f07`), but told by last frame's depth |
+| `ThinHistory` | Clamps the history to the 3x3 new samples ± 0.08 wherever something moves more than a quarter of a pixel. A wire that the samples miss is cut out, except, since beta 4, a bright one at least 5 pixels long | Clamps only beside different motion and on broken values. It is close to what you did in the lossy build (`65dd72d`, `a543776`, `4cf6f07`), but told by last frame's depth |
 | `Uncovered` | Leaves just-uncovered areas to the clamp and the network's trust | No trust where last frame's depth shows that something nearer stood there |
 | `LineLock` | | A line seen on two frames is kept while the samples miss it |
 | `Steady` | Shows the new history at once | Shows the new samples one frame later than it stores them, except in flat areas |
@@ -83,31 +84,32 @@ What led to them, from replacing one stage of your final pass at a time by its b
 
 RX 7800 XT, Mesa 26.3.3, Proton. AMD's sample at 1080p → 4K, sharpening on, against NativeAA:
 
-| | Your beta 3 | `fast` | `medium`: + motion rules | `quality`: + detail rules |
+| | Your beta 4 | `fast` | `medium`: + motion rules | `quality`: + detail rules |
 |---|--:|--:|--:|--:|
-| Upscaler | 1.97 ms | 1.91 ms | 2.00 ms | 2.08 ms |
-| PSNR | 35.60 dB | 35.62 dB | 35.74 dB | 36.03 dB |
-| Detail (1 = native) | 0.609 | 0.608 | 0.609 | 0.714 |
-| Error of the finest detail (0 = none) | 0.709 | 0.707 | 0.695 | 0.663 |
-| Specks per million | 13.4 | 13.4 | 13.1 | 12.7 |
+| Upscaler | 1.98 ms | 1.92 ms | 2.00 ms | 2.08 ms |
+| PSNR | 35.62 dB | 35.62 dB | 35.74 dB | 36.03 dB |
+| Detail (1 = native) | 0.608 | 0.608 | 0.609 | 0.714 |
+| Error of the finest detail (0 = none) | 0.707 | 0.707 | 0.695 | 0.663 |
+| Specks per million | 13.1 | 13.7 | 13.1 | 12.8 |
 
-The 0.02 dB between the first two is how far two captures of the same picture can differ. Synthetic scenes at 1080p → 4K, sharpening off. *Change* is how much a detail changes per frame along its motion, in levels of 255:
+The first two are the same picture: the specks show how far two captures of it can differ. Synthetic scenes at 1080p → 4K, sharpening off. *Change* is how much a detail changes per frame along its motion, in levels of 255:
 
-| | `fast` = beta 3 | `medium` | `quality` | Your `exact` |
-|---|--:|--:|--:|--:|
-| Thin wires, slow pan: change | 16.10 | 2.81 | 2.80 | 2.94 |
-| Thin wires, fast pan: change | 16.11 | 5.06 | 5.04 | 3.92 |
-| Dark wires with their own motion: change | 32.44 | 23.03 | 22.95 | 34.56 |
-| Thin lines, pan by fractions of a pixel: change | 26.33 | 14.29 | 11.48 | 16.96 |
-| Areas just uncovered: PSNR | 31.82 dB | 32.59 dB | 32.55 dB | 33.16 dB |
-| Slow pan by fractions of a pixel: PSNR | 29.29 dB | 29.43 dB | 30.24 dB | 30.10 dB |
+| | Beta 3 | Beta 4 = `fast` | `medium` | `quality` | Your `exact` |
+|---|--:|--:|--:|--:|--:|
+| Thin wires, slow pan: brightness (true: 199.6) | 140.2 | 180.4 | 182.5 | 182.3 | 189.6 |
+| Thin wires, slow pan: change | 16.10 | 4.94 | 2.81 | 2.80 | 2.94 |
+| Thin wires, fast pan: change | 16.11 | 6.34 | 5.06 | 5.04 | 3.92 |
+| Dark wires with their own motion: change | 32.44 | 32.44 | 23.03 | 22.95 | 34.56 |
+| Thin lines, pan by fractions of a pixel: change | 26.33 | 23.35 | 14.29 | 11.48 | 16.96 |
+| Areas just uncovered: PSNR | 31.82 dB | 31.71 dB | 32.59 dB | 32.55 dB | 33.16 dB |
+| Slow pan by fractions of a pixel: PSNR | 29.29 dB | 29.30 dB | 29.43 dB | 30.24 dB | 30.10 dB |
 
 **What got worse against your picture:**
 
-- 37 of 318 measured values are more than 5 % worse with `quality`, 159 are better and 122 the same. Most of the worse ones are specks.
-- After a sudden drop of light there are 373 specks per million instead of 115.
+- 41 of 318 measured values are more than 5 % worse with `quality`, 149 are better and 128 the same. Most of the worse ones are specks.
+- After a sudden drop of light there are 373 specks per million instead of 119.
 - Cables that drift slowly against their background are further from the truth: an error of 9.03 instead of 6.90.
-- In 3D scenes with a walking camera the gain is close to nothing: −0.05 to +0.25 dB in six scenes that were not used to choose the rules. `exact` is still 0.1 to 1.4 dB closer to the truth than `quality` in all the 3D scenes.
+- In 3D scenes the gain is close to nothing: −0.10 to +0.15 dB in six scenes that were not used to choose the rules. `exact` is still 0.1 to 1.4 dB closer to the truth than `quality` in all the 3D scenes.
 
 Every number and how it was measured: [benchmarks](BENCHMARKS.md), [test method](research/test-method.md). The metrics for wires, ghosts, foliage, particles, rain and fades follow yours.
 
@@ -115,12 +117,12 @@ Every number and how it was measured: [benchmarks](BENCHMARKS.md), [test method]
 
 In the order in which it seems worth your time:
 
-1. **The version descriptors** (`8f4efcb`). Cyberpunk 2077 chains `0x2000e` when it creates the upscaler, and SDK 2.x games may chain `0x1000b`. Beta 3 takes either for an unknown description and gives the whole context to the `exact` DLL, so the game never runs the beta. The fix copies these links and
+1. **The version descriptors** (`8f4efcb`). Cyberpunk 2077 chains `0x2000e` when it creates the upscaler, and SDK 2.x games may chain `0x1000b`. Your beta takes either for an unknown description and gives the whole context to the `exact` DLL, so the game never runs the beta. The fix copies these links and
    passes them on if the `exact` context is needed later. Unknown types still fall back. In Cyberpunk the log now shows `own passes`.
 2. **`exact`'s model passes** (`4690b4a`). Eight of the twelve have a rewrite in `windows/prebuilt/fsr4-overrides`. A build step swaps them in by container hash. It saves 63 µs per frame at 4K, 50 of them in pass 11, and the frames are identical.
 3. **Six samples for the history** (`FineHistory`). The largest single gain in the picture: alone on top of `medium`, +0.16 dB in the sample, +0.74 dB in a slow pan by fractions of a pixel and +1.86 dB with thin lines. It doesn't need the depth pass. It does keep stray dots alive, so it needs something that wears them away.
 4. **Last frame's depth in a small texture.** The motion rules without it took 0.27 ms, with it 0.10 ms, and left fewer stray specks.
-5. **Sharpening that reads the history.** Harmless in beta 3, where the two are the same picture. It matters as soon as a rule shows something other than what it stores.
+5. **Sharpening that reads the history.** Harmless in your beta, where the two are the same picture. It matters as soon as a rule shows something other than what it stores.
 
 ## What was tried and failed
 
