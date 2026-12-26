@@ -136,7 +136,7 @@ With numbers: [speed](research/1-speed.md), [motion](research/2-motion.md), [det
 
 ## Things noticed in the source tree
 
-- **`prepass/` is missing.** `build.sh` copies `prepass/*.dxil` and the README lists the folder, but `*.dxil` is in the repository's `.gitignore` and the folder has no exception there, so a fresh clone doesn't build. Here [a script](../scripts/extract-ourpre.py) takes the four files out of your released DLL.
+- **`prepass/` was missing in beta 3,** so a fresh clone didn't build. Beta 4 has the four files; they are the same as the ones in your released DLLs.
 - **The shaders can be reproduced, the DLL can't quite.** With DXC 1.9.2609 all 102 embedded files equal those of your release. The C++ part came out different with the four versions of llvm-mingw tried (20261020, 20261104, 20261117 and 20261202), though the picture is the same. The version you use would be good to have in the README.
 
 ## Not tested

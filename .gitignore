@@ -2,6 +2,4 @@
 /downloads/
 /build/
 /dist/
-# Taken from cyboman's release by scripts/extract-ourpre.py, not in their source tree either
-/research/lossy-beta/prepass/
 __pycache__/

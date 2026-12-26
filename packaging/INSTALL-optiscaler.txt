@@ -1,11 +1,11 @@
 FILIGREE @VERSION@ - package for OptiScaler (Windows and Linux)
 https://github.com/alosarjos/filigree
 
-Unofficial build of cyboman's FSR 4 beta 3. Not made or endorsed by cyboman, AMD or OptiScaler: report bugs
+Unofficial build of cyboman's FSR 4 beta 4. Not made or endorsed by cyboman, AMD or OptiScaler: report bugs
 in the repository above, not to them.
 
 NOT TESTED: this package has not been run in a game. The DLL is the tested one of the Proton Wineland package
-without its version data; the install steps are the ones of cyboman's beta 3.
+without its version data; the install steps are the ones of cyboman's beta 4.
 
 NEVER USE IT IN ONLINE GAMES OR GAMES WITH ANTI-CHEAT. Modified game files can get an account banned.
 Lossy: the picture is not AMD's. Beta: it can crash or flicker, and behaves differently from game to game.
@@ -30,11 +30,11 @@ VERSIONS
 One build holds three versions; "Preset" in cyboman-fsr4.ini picks one (it is not the game's own quality mode):
   quality  the default: sharper, and thin detail is steadier in motion
   medium   steadier thin detail in motion, without the extra sharpness (the rules of fsr4-override 0.0.1, improved)
-  fast     cyboman's beta 3 as it is, with faster model passes
+  fast     cyboman's beta 4 as it is, with faster model passes
 Restart the game after a change.
 
 CHECK
-The version name in OptiScaler is still cyboman's, 4.1.2-beta3-cyboman. This build writes the line
+The version name in OptiScaler is still cyboman's, 4.1.2-beta4-cyboman. This build writes the line
 "Filigree: preset quality" (or medium, or fast) to cyboman-fsr4.log, next to the ini; cyboman's own does not.
 
 SETTINGS

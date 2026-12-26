@@ -1,6 +1,6 @@
 # Every file the build downloads: sha256, path below downloads/, URL. scripts/fetch.sh refuses anything that does not match.
-# cyboman's beta 3 release: the exact and Lite DLLs, and the beta DLL that holds the compiled prepass shaders
-62b88bf91cb70a0dccf69d5064a123ab18f998fe92538ae7953a48f4763f0139	cyboman-beta3.7z	https://github.com/zgauthier2000/fsr4-shader-performance-overrides/releases/download/beta-lossy-2026-12-05/fsr4.1.2-lossy-beta3-cyboman-2026-12-05.7z
+# cyboman's beta 4 release: the exact and Lite DLLs
+0414c770f65c3f3c845d8f5ed2ef110e060610b0af19bc960716244e45291231	cyboman-beta4.7z	https://github.com/zgauthier2000/fsr4-shader-performance-overrides/releases/download/beta-lossy-2026-12-26/fsr4.1.2-lossy-beta4-cyboman-2026-12-26.7z
 # AMD FidelityFX SDK 2.3.0 (commit 60f4ea8): the FSR 4.1.1 DLL the build takes AMD's shaders and weights from, and the API headers
 d0dcccc74a43c44ba435b7a369b456e0970d8a4464e4bd683119b374f2c9fb46	ffx-sdk-2.3.0/amd_fidelityfx_upscaler_dx12.dll	https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/60f4ea81909200d8542eca14dccb2628b763a9a3/Kits/FidelityFX/signedbin/amd_fidelityfx_upscaler_dx12.dll
 e1a9d1b559eaf75f4cb401f1c43a66e2f3dc9621abfeb58b9c6fac56443177fd	ffx-sdk-2.3.0/api/include/ffx_api.h	https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/60f4ea81909200d8542eca14dccb2628b763a9a3/Kits/FidelityFX/api/include/ffx_api.h

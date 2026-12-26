@@ -11,10 +11,7 @@ rm -rf "$b"
 mkdir -p "$b"/{dxc,llvm-mingw,cyboman,stamped}
 tar -C "$b/dxc" -xf "$dl/dxc.tar.gz"
 tar -C "$b/llvm-mingw" --strip-components=1 -xf "$dl/llvm-mingw.tar.xz"
-7z x -bso0 -bsp0 -o"$b/cyboman" "$dl/cyboman-beta3.7z"
-
-# the four compiled prepass shaders, missing from upstream's source tree
-python3 "$root/scripts/extract-ourpre.py" "$b/cyboman/amd_fidelityfx_upscaler_dx12.dll" "$src/prepass"
+7z x -bso0 -bsp0 -o"$b/cyboman" "$dl/cyboman-beta4.7z"
 
 amd=$dl/ffx-sdk-2.3.0/amd_fidelityfx_upscaler_dx12.dll
 DXC=$b/dxc MINGW=$b/llvm-mingw/bin FFXSDK=$dl/ffx-sdk-2.3.0 \

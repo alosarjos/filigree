@@ -1,7 +1,7 @@
 FILIGREE @VERSION@ - package for Proton Wineland (Linux)
 https://github.com/alosarjos/filigree
 
-Unofficial build of cyboman's FSR 4 beta 3. Not made or endorsed by cyboman or AMD: report bugs in the
+Unofficial build of cyboman's FSR 4 beta 4. Not made or endorsed by cyboman or AMD: report bugs in the
 repository above, not to them.
 
 NEVER USE IT IN ONLINE GAMES OR GAMES WITH ANTI-CHEAT. Modified game files can get an account banned.
@@ -30,7 +30,7 @@ VERSIONS
 One build holds three versions; "Preset" in cyboman-fsr4.ini picks one (it is not the game's own quality mode):
   quality  the default: sharper, and thin detail is steadier in motion
   medium   steadier thin detail in motion, without the extra sharpness (the rules of fsr4-override 0.0.1, improved)
-  fast     cyboman's beta 3 as it is, with faster model passes
+  fast     cyboman's beta 4 as it is, with faster model passes
 Restart the game after a change.
 
 CHECK
