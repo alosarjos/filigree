@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="398" viewBox="0 0 860 398" role="img" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Difference from the picture of AMD FSR 4.1.2 and fine detail next to it, 1080p to 4K, camera moving</title>
+<text x="20" y="30" font-size="17" fill="#f0f6fc" text-anchor="start" font-weight="600">Difference from AMD’s official FSR 4.1.2</text>
+<text x="20" y="51" font-size="13" fill="#9198a1" text-anchor="start" font-weight="400">RMS difference in levels of 255, same scene and scale, less is closer</text>
+<text x="840" y="51" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">fine detail (AMD = 100 %)</text>
+<text x="178" y="87" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">cyboman exact</text>
+<rect x="190" y="70" width="118.6" height="24" rx="4" fill="#66707b"/>
+<text x="298.6" y="87" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">1.04</text>
+<text x="840" y="87" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">100 %</text>
+<text x="178" y="121" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">NoExcuse FSR4+</text>
+<rect x="190" y="104" width="126.58" height="24" rx="4" fill="#66707b"/>
+<text x="306.58" y="121" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">1.11</text>
+<text x="840" y="121" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">95 %</text>
+<text x="178" y="155" font-size="13" fill="#f0f6fc" text-anchor="end" font-weight="700">Filigree quality</text>
+<rect x="190" y="138" width="237.19" height="24" rx="4" fill="#2dd4bf"/>
+<text x="417.19" y="155" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">2.08</text>
+<text x="840" y="155" font-size="13" fill="#f0f6fc" text-anchor="end" font-weight="700">87 %</text>
+<text x="178" y="189" font-size="13" fill="#f0f6fc" text-anchor="end" font-weight="700">Filigree medium</text>
+<rect x="190" y="172" width="258.86" height="24" rx="4" fill="#38bdf8"/>
+<text x="438.86" y="189" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">2.27</text>
+<text x="840" y="189" font-size="13" fill="#f0f6fc" text-anchor="end" font-weight="700">74 %</text>
+<text x="178" y="223" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">cyboman beta 4</text>
+<rect x="190" y="206" width="260.0" height="24" rx="4" fill="#66707b"/>
+<text x="440.0" y="223" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">2.28</text>
+<text x="840" y="223" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">74 %</text>
+<text x="178" y="257" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">cyboman beta 3</text>
+<rect x="190" y="240" width="260.0" height="24" rx="4" fill="#66707b"/>
+<text x="440.0" y="257" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">2.28</text>
+<text x="840" y="257" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">74 %</text>
+<text x="178" y="291" font-size="13" fill="#f0f6fc" text-anchor="end" font-weight="700">Filigree fast</text>
+<rect x="190" y="274" width="260.0" height="24" rx="4" fill="#8b8ff8"/>
+<text x="440.0" y="291" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">2.28</text>
+<text x="840" y="291" font-size="13" fill="#f0f6fc" text-anchor="end" font-weight="700">74 %</text>
+<text x="178" y="325" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">NoExcuse FSR4-</text>
+<rect x="190" y="308" width="331.84" height="24" rx="4" fill="#66707b"/>
+<text x="511.84" y="325" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">2.91</text>
+<text x="840" y="325" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">69 %</text>
+<text x="178" y="359" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">NoExcuse FSR4- Lite</text>
+<rect x="190" y="342" width="361.49" height="24" rx="4" fill="#66707b"/>
+<text x="541.49" y="359" font-size="13" fill="#0d1117" text-anchor="end" font-weight="700">3.17</text>
+<text x="840" y="359" font-size="13" fill="#9198a1" text-anchor="end" font-weight="400">64 %</text>
+</svg>

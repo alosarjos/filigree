@@ -5,7 +5,7 @@ Speed and picture of the three versions of Filigree next to AMD's FSR 4.1.2, cyb
 Every number here, in the README and in the charts is in [`data/benchmarks.json`](data/benchmarks.json); `scripts/charts.py` draws the charts from it. [`data/scenes.tsv`](data/scenes.tsv) has every metric of every synthetic scene. How each number is measured:
 [test method](research/test-method.md).
 
-**On this page:** [summary](#summary) · [setup](#setup) · [speed and picture](#speed-and-picture-in-amds-fsr-sample) · [thin detail in motion](#thin-detail-in-motion) · [closeness to the truth](#closeness-to-the-truth-in-motion) · [what each detail rule adds](#what-each-detail-rule-adds) · [costs](#what-the-rules-cost) · [beta 3 to beta 4](#from-beta-3-to-beta-4) · [limits](#limits)
+**On this page:** [summary](#summary) · [setup](#setup) · [speed and picture](#speed-and-picture-in-amds-fsr-sample) · [closeness to native and AMD](#closeness-to-native-and-to-amds-picture) · [thin detail in motion](#thin-detail-in-motion) · [closeness to the truth](#closeness-to-the-truth-in-motion) · [what each detail rule adds](#what-each-detail-rule-adds) · [costs](#what-the-rules-cost) · [beta 3 to beta 4](#from-beta-3-to-beta-4) · [limits](#limits)
 
 ## Summary
 
@@ -57,6 +57,27 @@ How to read it:
 - **The reference favors AMD's model.** NativeAA was rendered with `exact`. NoExcuse-SR starts from other weights, so a small gap in PSNR alone doesn't prove a worse picture.
 - **NoExcuse-SR's `FSR4+` and `Lite`** came out one frame late in the captures. Their frames were paired with the matching ones before scoring.
 - **Beta 3 and beta 4 score the same in this scene.** The 0.02 dB between them is how far two captures of one picture can differ. What beta 4 changed [shows on thin bright lines](#from-beta-3-to-beta-4).
+
+### Closeness to native and to AMD's picture
+
+Frames of the same camera move, compared twice: with native 4K and with AMD's FSR 4.1.2. The difference is the RMS over all pixels in levels of 255, so 0 is the same picture. The first column is the PSNR of the table above in another unit.
+
+| Variant | From native 4K | Detail, native = 1 | From AMD 4.1.2 | Detail, AMD = 1 |
+|---|--:|--:|--:|--:|
+| AMD FSR 4.1.2, official (INT8) | 4.06 | 0.822 | – | – |
+| cyboman `exact` | 4.06 | 0.822 | 1.04 | 1.000 |
+| cyboman beta 4, Full model | 4.22 | 0.608 | 2.28 | 0.740 |
+| cyboman beta 3, Full model | 4.23 | 0.609 | 2.28 | 0.740 |
+| NoExcuse-SR `FSR4+` | 4.01 | 0.784 | 1.11 | 0.953 |
+| NoExcuse-SR `FSR4-` | 4.45 | 0.570 | 2.91 | 0.694 |
+| NoExcuse-SR `FSR4- Lite` | 4.56 | 0.529 | 3.17 | 0.644 |
+| Filigree `fast` | 4.22 | 0.608 | 2.28 | 0.740 |
+| Filigree `medium` | 4.16 | 0.609 | 2.27 | 0.741 |
+| **Filigree `quality`** | **4.03** | **0.714** | **2.08** | **0.868** |
+
+- **Closer to AMD's picture doesn't mean better.** AMD's own is 4.06 from native, `quality` 4.03.
+- **About 1 is as close as this can show.** `exact` gives AMD's picture bit for bit when both get the same frames, but the sample doesn't draw exactly the same frames in every run: two captures of `quality` differ by 0.72.
+- The comparison with AMD uses new captures of every variant, all from 2026-12-26. Against native they repeat the published numbers to within 0.02 dB. Beta 3's column was taken with the `fast` of 0.1.0, which gives its picture bit for bit.
 
 ## Thin detail in motion
 

@@ -67,20 +67,33 @@ def legend(s, x, y, keys, names):
         x += 44 + 7.4 * len(names[key])
 
 
-def speed(theme):
-    rows = sorted(DATA['sample'], key=lambda r: r['ms'])
-    s = Svg(860, 92 + 34 * len(rows), theme, 'Upscaler time per frame and frame rate, 1080p to 4K, RX 7800 XT')
-    s.text(20, 30, 'Upscaler time per frame', 17, weight=600)
-    s.text(20, 51, 'milliseconds on an RX 7800 XT, 1080p → 4K, less is better', 13, 'dim')
-    s.text(840, 51, 'FPS in the sample', 13, 'dim', 'end')
-    x0, scale = 190, 520 / max(r['ms'] for r in rows)
-    for i, r in enumerate(rows):
+def bars(theme, file, name, title, sub, right, rows, key, scale, col):
+    s = Svg(860, 92 + 34 * len(rows), theme, name)
+    s.text(20, 30, title, 17, weight=600)
+    s.text(20, 51, sub, 13, 'dim')
+    s.text(840, 51, right, 13, 'dim', 'end')
+    x0 = 190
+    for i, r in enumerate(sorted(rows, key=lambda r: r[key])):
         y, mine = 70 + 34 * i, r['id'] in OURS
         s.text(x0 - 12, y + 17, LABEL[r['id']], 13, 'text' if mine else 'dim', 'end', 700 if mine else 400)
-        s.rect(x0, y, r['ms'] * scale, 24, color(r['id']), 4)
-        s.text(x0 + r['ms'] * scale - 10, y + 17, f"{r['ms']:.2f}", 13, 'onbar', 'end', 700)
-        s.text(840, y + 17, f"{r['fps']:.1f}", 13, 'text' if mine else 'dim', 'end', 700 if mine else 400)
-    s.save(f'speed-{theme}')
+        s.rect(x0, y, r[key] * scale, 24, color(r['id']), 4)
+        s.text(x0 + r[key] * scale - 10, y + 17, f'{r[key]:.2f}', 13, 'onbar', 'end', 700)
+        s.text(840, y + 17, col(r), 13, 'text' if mine else 'dim', 'end', 700 if mine else 400)
+    s.save(f'{file}-{theme}')
+
+
+def speed(theme):
+    rows = DATA['sample']
+    bars(theme, 'speed', 'Upscaler time per frame and frame rate, 1080p to 4K, RX 7800 XT', 'Upscaler time per frame', 'milliseconds on an RX 7800 XT, 1080p → 4K, less is better',
+         'FPS in the sample', rows, 'ms', 520 / max(r['ms'] for r in rows), lambda r: f"{r['fps']:.1f}")
+
+
+def closeness(theme):               # both charts on one scale
+    rows = DATA['sample']; scale = 520 / max(r['native_diff'] for r in rows)
+    bars(theme, 'native', 'Difference from native 4K and fine detail kept, 1080p to 4K, camera moving', 'Difference from native 4K', 'RMS difference in levels of 255, 1080p → 4K, camera moving, less is closer',
+         'fine detail (native = 100 %)', rows, 'native_diff', scale, lambda r: f"{r['detail'] * 100:.0f} %")
+    bars(theme, 'official', 'Difference from the picture of AMD FSR 4.1.2 and fine detail next to it, 1080p to 4K, camera moving', 'Difference from AMD’s official FSR 4.1.2',
+         'RMS difference in levels of 255, same scene and scale, less is closer', 'fine detail (AMD = 100 %)', [r for r in rows if r['id'] != 'amd'], 'amd_diff', scale, lambda r: f"{r['amd_detail'] * 100:.0f} %")
 
 
 def tradeoff(theme):
@@ -193,5 +206,5 @@ def banner(theme):
 
 os.makedirs(f'{ROOT}/docs/img', exist_ok=True)
 for t in THEMES:
-    for draw in (banner, speed, tradeoff, motion, detail):
+    for draw in (banner, speed, closeness, tradeoff, motion, detail):
         draw(t)

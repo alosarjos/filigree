@@ -143,6 +143,18 @@ game, a GPU with shader model 6.6 and the Microsoft Visual C++ runtime (2015-202
 </picture>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/native-dark.svg">
+  <img alt="RMS difference from native 4K in levels of 255: NoExcuse FSR4+ 4.01, quality 4.03, AMD 4.1.2 4.06, cyboman exact 4.06, medium 4.16, cyboman beta 4 4.22, Filigree fast 4.22, cyboman beta 3 4.23, NoExcuse FSR4- 4.45, NoExcuse FSR4- Lite 4.56" src="docs/img/native-light.svg" width="860">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/official-dark.svg">
+  <img alt="RMS difference from the picture of AMD FSR 4.1.2 in levels of 255: cyboman exact 1.04, NoExcuse FSR4+ 1.11, quality 2.08, medium 2.27, cyboman beta 4 2.28, cyboman beta 3 2.28, Filigree fast 2.28, NoExcuse FSR4- 2.91, NoExcuse FSR4- Lite 3.17" src="docs/img/official-light.svg" width="860">
+</picture>
+
+All ten are about equally far from native here, 4.0 to 4.6 levels. How much they differ from AMD's picture varies more: of the ones that take less than 3 ms, `quality` is the closest to it. About 1 is as close as this scene can show: `exact` gives AMD's own picture. [More about these two](docs/BENCHMARKS.md#closeness-to-native-and-to-amds-picture).
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/tradeoff-dark.svg">
   <img alt="PSNR and fine detail against upscaler time. The numbers are in the table below" src="docs/img/tradeoff-light.svg" width="860">
 </picture>
