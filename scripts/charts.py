@@ -97,32 +97,36 @@ def closeness(theme):               # both charts on one scale
 
 
 def tradeoff(theme):
-    s = Svg(860, 400, theme, 'Quality against upscaler time for ten FSR 4 variants')
-    s.text(20, 30, 'What the speed costs', 17, weight=600)
-    s.text(20, 51, 'picture against native 4K anti-aliasing, camera moving; up and to the left is better', 13, 'dim')
-    # label side per variant: (dx, dy, anchor)
-    right, up, down = (11, 4, 'start'), (0, -12, 'middle'), (0, 21, 'middle')
-    panels = [('PSNR (dB)', 'psnr_db', 34.8, 36.2, 0.2, '%.1f', {'amd': up, 'exact': down, 'noexcuse-plus': up, 'fast': (-2, 21, 'middle')}),
-              ('Fine detail kept (1 = as sharp as native)', 'detail', 0.5, 0.9, 0.1, '%.1f', {'fast': (-8, -12, 'start'), 'medium': (11, 9, 'start'), 'amd': up, 'exact': up, 'noexcuse-plus': down})]
-    for k, (name, key, lo, hi, step, fmt, side) in enumerate(panels):
-        x0, y0, w, h = 58 + 425 * k, 104, 350, 240
-        X = lambda ms: x0 + (ms - 1.5) / 3.0 * w
-        Y = lambda v: y0 + h - (v - lo) / (hi - lo) * h
-        s.text(x0 - 38, y0 - 18, name, 13, weight=600)
-        for i in range(round((hi - lo) / step) + 1):
-            v = lo + i * step
-            s.line(x0, Y(v), x0 + w, Y(v), stroke_width=1, opacity=0.6)
-            s.text(x0 - 8, Y(v) + 4, fmt % v, 11, 'dim', 'end')
-        for ms in (1.5, 2, 2.5, 3, 3.5, 4, 4.5):
-            s.text(X(ms), y0 + h + 18, f'{ms:g}', 11, 'dim', 'middle')
-        s.text(x0 + w / 2, y0 + h + 38, 'upscaler time (ms)', 12, 'dim', 'middle')
-        for r in DATA['sample']:
-            if r['id'] in BETAS: continue      # beta 4 is the same picture as fast, bit for bit, and beta 3 scores the same here: one point
-            mine = r['id'] in OURS
-            dx, dy, anchor = side.get(r['id'], right)
-            s.label(X(r['ms']) + dx, Y(r[key]) + dy, {'fast': 'fast (= beta 4)', 'medium': 'medium', 'quality': 'Filigree quality'}.get(r['id'], LABEL[r['id']]), 12, 'text' if mine else 'dim', anchor, 700 if mine else 400)
-        for r in sorted(DATA['sample'], key=lambda r: r['id'] in OURS):
-            if r['id'] not in BETAS: s.circle(X(r['ms']), Y(r[key]), 7 if r['id'] in OURS else 5.5, color(r['id']), stroke=s.c['bg'], stroke_width=1.5)
+    s = Svg(860, 470, theme, 'Fine detail kept against frame rate for FSR 4 variants, 1080p to 4K, RX 7800 XT')
+    s.text(20, 30, 'Quality against speed', 17, weight=600)
+    s.text(20, 51, 'AMD’s FSR sample on an RX 7800 XT, 1080p → 4K, camera moving; up and to the right is better', 13, 'dim')
+    x0, y0, w, h = 64, 100, 776, 308
+    X = lambda fps: x0 + (fps - 105) / 55 * w
+    Y = lambda v: y0 + h - (v - 0.5) / 0.4 * h
+    s.text(20, y0 - 18, 'fine detail kept (native = 100 %)', 12, 'dim')
+    for v in (0.5, 0.6, 0.7, 0.8, 0.9):
+        s.line(x0, Y(v), x0 + w, Y(v), stroke_width=1, opacity=0.6)
+        s.text(x0 - 8, Y(v) + 4, f'{v * 100:.0f} %', 11, 'dim', 'end')
+    for fps in range(110, 161, 10):
+        s.text(X(fps), y0 + h + 18, str(fps), 11, 'dim', 'middle')
+    s.text(x0 + w / 2, y0 + h + 40, 'FPS in the sample', 12, 'dim', 'middle')
+    rows = [r for r in DATA['sample'] if r['id'] not in BETAS]      # beta 4 is the same picture as fast, bit for bit, and beta 3 scores the same here: one point
+    best = [r for r in rows if not any(o['fps'] > r['fps'] and o['detail'] >= r['detail'] for o in rows)]
+    best.sort(key=lambda r: r['fps'])
+    for a, b in zip(best, best[1:]):
+        s.line(X(a['fps']), Y(a['detail']), X(b['fps']), Y(b['detail']), 'quality', stroke_width=2, stroke_dasharray='6 5', opacity=0.7)
+    s.label(X(159.5), Y(0.875), 'faster and sharper ↗', 13, 'quality', 'end', 600)
+    s.label(X(134.5) + 14, Y(0.78), 'on this line: nothing else is both faster and sharper', 12, 'quality')
+    # label place per variant: (dx, dy of the name, anchor)
+    right, left, up, down = (13, -10, 'start'), (-13, -10, 'end'), (0, -28, 'middle'), (0, 22, 'middle')
+    place = {'amd': up, 'exact': up, 'noexcuse-plus': down, 'noexcuse-minus': left, 'medium': left}
+    for r in sorted(rows, key=lambda r: r['id'] in OURS):
+        mine = r['id'] in OURS
+        dx, dy, anchor = place.get(r['id'], right)
+        x, y = X(r['fps']), Y(r['detail'])
+        s.label(x + dx, y + dy, LABEL[r['id']] + (' (= beta 4)' if r['id'] == 'fast' else ''), 13, 'text' if mine else 'dim', anchor, 700 if mine else 400)
+        s.label(x + dx, y + dy + 15, f"{r['fps']:.0f} FPS · {r['detail'] * 100:.0f} %", 11, 'dim', anchor)
+        s.circle(x, y, 8 if mine else 6, color(r['id']), stroke=s.c['bg'], stroke_width=1.5)
     s.save(f'tradeoff-{theme}')
 
 

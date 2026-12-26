@@ -138,6 +138,13 @@ game, a GPU with shader model 6.6 and the Microsoft Visual C++ runtime (2015-202
 ## How it compares
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/tradeoff-dark.svg">
+  <img alt="Fine detail kept, in percent of native, against FPS: AMD 4.1.2 82 % at 110 FPS, NoExcuse FSR4+ 78 % at 120 FPS, cyboman exact 82 % at 123 FPS, NoExcuse FSR4- 57 % at 137 FPS, quality 71 % at 145 FPS, NoExcuse FSR4- Lite 53 % at 146 FPS, medium 61 % at 147 FPS, cyboman beta 3 61 % at 147 FPS, cyboman beta 4 61 % at 147 FPS, Filigree fast 61 % at 148 FPS" src="docs/img/tradeoff-light.svg" width="860">
+</picture>
+
+**The next step up from `quality` is cyboman's `exact`:** AMD's picture, with 15 % fewer frames. The charts below show each side on its own.
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/speed-dark.svg">
   <img alt="Upscaler time per frame: Filigree fast 1.92 ms, cyboman beta 3 1.97, cyboman beta 4 1.98, medium 2.00, NoExcuse FSR4- Lite 2.02, quality 2.08, NoExcuse FSR4- 2.47, cyboman exact 3.27, NoExcuse FSR4+ 3.50, AMD 4.1.2 4.21" src="docs/img/speed-light.svg" width="860">
 </picture>
@@ -153,11 +160,6 @@ game, a GPU with shader model 6.6 and the Microsoft Visual C++ runtime (2015-202
 </picture>
 
 All ten are about equally far from native here, 4.0 to 4.6 levels. How much they differ from AMD's picture varies more: of the ones that take less than 3 ms, `quality` is the closest to it. About 1 is as close as this scene can show: `exact` gives AMD's own picture. [More about these two](docs/BENCHMARKS.md#closeness-to-native-and-to-amds-picture).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/tradeoff-dark.svg">
-  <img alt="PSNR and fine detail against upscaler time. The numbers are in the table below" src="docs/img/tradeoff-light.svg" width="860">
-</picture>
 
 | | FPS | Upscaler | PSNR | tPSNR | Detail | Detail error |
 |---|--:|--:|--:|--:|--:|--:|
