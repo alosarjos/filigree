@@ -5,7 +5,7 @@ Everybody else will be better off with [How it works](HOW-IT-WORKS.md).
 
 **In short**
 
-- **Base:** `research/lossy-beta/` at your commit `7f6b851`, beta 3. The [first commit](https://github.com/alosarjos/filigree/commit/fba6036) here is that folder, unmodified.
+- **Base:** `research/lossy-beta/` at your commit `a05b1a2`, beta 4, without `vulkan/`. The [first commit](https://github.com/alosarjos/filigree/commit/fba6036) here is that folder at `7f6b851`, beta 3, unmodified. The comparisons on this page are with beta 3.
 - **Size:** 232 lines added and 28 removed in 7 files. Most of it is in `final.hlsl` and one new 17-line pass.
 - **Two changes keep your picture bit for bit:** a fix for games that chain version descriptors, and the model passes of your `exact` build. Together: 1.97 → 1.91 ms in AMD's sample at 4K Performance.
 - **Nine rules in the final pass change it:** thin detail flickers less in motion, and fine texture is sharper. All nine take 0.18 ms at 4K.
@@ -18,9 +18,9 @@ Everybody else will be better off with [How it works](HOW-IT-WORKS.md).
 
 Your source and release notes ask developers not to base other projects on the beta while it can still change. Filigree does it anyway, so it is set up to keep the consequences here:
 
-- It is pinned to `7f6b851` and does not follow your branch. Nothing you change or remove can break it, and you need to keep nothing stable for it.
+- It is pinned to `a05b1a2` and does not follow your branch by itself. Nothing you change or remove can break it, and you need to keep nothing stable for it.
 - The README, the release notes and `NOTICE.md` call it an unofficial, modified build and send bug reports to [this repository](https://github.com/alosarjos/filigree/issues), not to you.
-- It has its own name. The version string is still your `4.1.2-beta3-cyboman`, and the log tells the two apart with the line `Filigree: preset …`.
+- It has its own name. The version string is still your `4.1.2-beta4-cyboman`, and the log tells the two apart with the line `Filigree: preset …`.
 
 If you want the name, the version string or the way your work is credited changed, please [open an issue](https://github.com/alosarjos/filigree/issues).
 

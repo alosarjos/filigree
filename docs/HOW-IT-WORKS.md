@@ -34,7 +34,7 @@ are in the [research notes](research/README.md).
 |---|---|---|
 | AMD 4.1.2 and cyboman's `exact` | 1920x1080 | AMD's, which never limits the history |
 | cyboman's beta 3 | 1280x720 (output / 3) | cyboman's. The history is limited to the 3x3 new samples around the pixel, ± 0.08, wherever something moves more than a quarter of a pixel |
-| Filigree `fast` | 1280x720 | as beta 3 |
+| Filigree `fast` | 1280x720 | cyboman's beta 4: as beta 3, but a bright line in the history that is 5 pixels long or longer is not limited |
 | Filigree `medium` | 1280x720 | as beta 3, plus the five motion rules |
 | Filigree `quality` | 1280x720 | as beta 3, plus the motion rules and the four detail rules |
 
@@ -80,7 +80,7 @@ The effect of single rules at 4K, in frame-to-frame change against the same buil
 | `Uncovered` | 0 | 0 | 0 | uncovered areas +0.84 dB, ghost outline −25 % |
 | All five, final version | −83 % | −53 % | −29 % | see [BENCHMARKS.md](BENCHMARKS.md) |
 
-The rules use shaders of their own. With `Preset=fast`, beta 3's shaders run, and the picture is bit for bit the same.
+The rules use shaders of their own. With `Preset=fast`, beta 4's shaders run, and the picture is bit for bit the same.
 
 ## Why the picture is soft
 

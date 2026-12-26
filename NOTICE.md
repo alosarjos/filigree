@@ -36,7 +36,7 @@ changes were merged later. Changes by alosarjos; the git history has the details
 | 2026-12-22 | The five motion rules | `fsr4_lossy_beta.cpp`, `shaders/final.hlsl`, `shaders/motion_depth.hlsl` (new), `build.sh`, `order.txt` |
 | 2026-12-23 | The four detail rules | `fsr4_lossy_beta.cpp`, `shaders/final.hlsl`, `shaders/sharpen.hlsl` (new), `build.sh`, `order.txt` |
 | 2026-12-23 | The `Preset` setting: `fast`, `medium` or `quality` | `fsr4_lossy_beta.cpp` |
-| 2026-12-26 | Beta 4's changes merged. Its exception for thin bright lines is not in the passes with the motion rules, which have their own | `build.sh`, `fsr4_lossy_beta.cpp`, `shaders/final.hlsl`, `shaders/final_skipped.hlsl`, `prepass/`, `README.md` |
+| 2026-12-26 | Beta 4's changes merged. Its exception for thin bright lines is not in the passes with Filigree's rules, where `ThinHistory` does that work | `build.sh`, `fsr4_lossy_beta.cpp`, `shaders/final.hlsl`, `shaders/final_skipped.hlsl`, `prepass/`, `README.md` |
 
 The version name the DLL reports is still cyboman's, `4.1.2-beta4-cyboman`. This build is recognised by the line `Filigree: preset …` in `cyboman-fsr4.log`.
 
